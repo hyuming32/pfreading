@@ -1,0 +1,1434 @@
+{
+  "domain": "face",
+  "title": "面相",
+  "school": "以《麻衣相法》《神相全編》《柳莊相法》為主。",
+  "notes": [
+    "宜在自然光下素顏觀察，臉部表情保持放鬆。",
+    "傳統看相重氣色與神韻，形狀宜合看，亦有所謂「相由心生」。",
+    "面相僅供娛樂參考。",
+    "痣相舊說稱黑亮如漆、紅如硃砂、凸起者為「善痣」，灰暗、扁平者為「惡痣」。"
+  ],
+  "groups": [
+    {
+      "id": "face-thirds",
+      "name": "三停",
+      "intro": "三停以髮際、眉、鼻頭及下巴分段，是傳統按年歲看臉部比例的方法。",
+      "parts": [
+        {
+          "id": "upper-third",
+          "name": "上停（早年 15–30 歲）",
+          "where": "髮際至眉間的整段前額。",
+          "region": "upper",
+          "select": "one",
+          "options": [
+            {
+              "id": "upper-third-1",
+              "label": "豐隆寬廣",
+              "tone": "good",
+              "topics": [
+                "career",
+                "family"
+              ],
+              "reading": "上停主早年，前額廣且飽滿在相書常配受教或長輩提攜之象。回看早年經驗時，可整理哪些資源曾幫助自己建立能力。"
+            },
+            {
+              "id": "upper-third-2",
+              "label": "均衡適中",
+              "tone": "neutral",
+              "topics": [
+                "career",
+                "family"
+              ],
+              "reading": "額形寬窄相宜常取早年循序累積之意。學習新事物時，可以把基本功排在固定時段，試看穩定練習能帶來什麼變化。"
+            },
+            {
+              "id": "upper-third-3",
+              "label": "短窄或凹陷",
+              "tone": "caution",
+              "topics": [
+                "career",
+                "family"
+              ],
+              "reading": "額部狹短在舊說取早年要自己摸索、較早接手實務。若要轉換方向，可以從短期課程或實際專案找出適合的入門方式。"
+            },
+            {
+              "id": "upper-third-4",
+              "label": "有疤痕紋路",
+              "tone": "caution",
+              "topics": [
+                "career",
+                "family"
+              ],
+              "reading": "上停有紋或痕，傳統常用來比喻早年操心。可回顧當時遇到的具體困難，分辨哪些習慣曾幫過自己、哪些已可以調整。"
+            }
+          ]
+        },
+        {
+          "id": "middle-third",
+          "name": "中停（中年 31–50 歲）",
+          "where": "從眉向下到鼻頭，包含兩顴。",
+          "region": "middle",
+          "select": "one",
+          "options": [
+            {
+              "id": "middle-third-1",
+              "label": "豐隆寬廣",
+              "tone": "good",
+              "topics": [
+                "career",
+                "wealth"
+              ],
+              "reading": "中停見鼻顴舒展，傳統取中年能主事且有資源可用。當職務增多時，可把分工和財務記錄整理清楚，照顧長期運作。"
+            },
+            {
+              "id": "middle-third-2",
+              "label": "均衡適中",
+              "tone": "neutral",
+              "topics": [
+                "career",
+                "wealth"
+              ],
+              "reading": "眉鼻距離與兩顴相稱，相書常配中年事務逐步安定。可定期回顧手頭工作，判斷哪些值得加深、哪些適合交接。"
+            },
+            {
+              "id": "middle-third-3",
+              "label": "短窄或凹陷",
+              "tone": "caution",
+              "topics": [
+                "career",
+                "wealth"
+              ],
+              "reading": "中停偏短或鼻顴陷，舊說常解作中年多靠自己協調。工作或家務同時增加時，可以找出能共享的人力與資源。"
+            },
+            {
+              "id": "middle-third-4",
+              "label": "有疤痕紋路",
+              "tone": "caution",
+              "topics": [
+                "career",
+                "wealth"
+              ],
+              "reading": "中段有顯眼紋痕，相法多取要在事務變動中調整節奏。遇職責更動，可先確認現有資源、截止時間與可以延後的部分。"
+            }
+          ]
+        },
+        {
+          "id": "lower-third",
+          "name": "下停（晚年 51 歲後）",
+          "where": "鼻頭以下到下巴底，包含人中、口與地閣。",
+          "region": "lower",
+          "select": "one",
+          "options": [
+            {
+              "id": "lower-third-1",
+              "label": "豐隆寬廣",
+              "tone": "good",
+              "topics": [
+                "family",
+                "wealth"
+              ],
+              "reading": "下停豐厚，傳統多取晚年根基充足、有人往來之象。想長久維持生活品質，可提早整理居住和社交安排。"
+            },
+            {
+              "id": "lower-third-2",
+              "label": "均衡適中",
+              "tone": "neutral",
+              "topics": [
+                "family",
+                "wealth"
+              ],
+              "reading": "口與地閣比例協調，在三停說取晚年平穩、日常自得。可替自己留一些能穩定維持的活動，照顧生活與親友往來。"
+            },
+            {
+              "id": "lower-third-3",
+              "label": "短窄或凹陷",
+              "tone": "caution",
+              "topics": [
+                "family",
+                "wealth"
+              ],
+              "reading": "下停偏短或下巴收窄，舊說談晚年要留意生活依靠。可及早討論居住地點與日常分工，讓選擇貼近實際需求。"
+            },
+            {
+              "id": "lower-third-4",
+              "label": "有疤痕紋路",
+              "tone": "caution",
+              "topics": [
+                "family",
+                "wealth"
+              ],
+              "reading": "下停見深紋或痕，傳統取家務與生活習慣有過轉折。整理往來與家中安排時，可先問清每個人目前能配合的時間。"
+            }
+          ]
+        },
+        {
+          "id": "thirds-ratio",
+          "name": "三停比例",
+          "where": "由髮際至下巴，休息正視時比較三段長度。",
+          "region": "upper",
+          "select": "one",
+          "options": [
+            {
+              "id": "thirds-ratio-1",
+              "label": "三停均等",
+              "tone": "good",
+              "topics": [
+                "career",
+                "family"
+              ],
+              "reading": "相書以三停相稱為行事與生活各階段分布均衡之象。可以回看求學、工作和家庭安排，找出自己想繼續保留的步調。"
+            },
+            {
+              "id": "thirds-ratio-2",
+              "label": "上停最長",
+              "tone": "neutral",
+              "topics": [
+                "career",
+                "family"
+              ],
+              "reading": "上停長常取早年學習、長輩資源較突出的象。可盤點早年常接觸的人與學問，想想有哪些技能在現階段還能運用。"
+            },
+            {
+              "id": "thirds-ratio-3",
+              "label": "中停最長",
+              "tone": "neutral",
+              "topics": [
+                "career",
+                "family"
+              ],
+              "reading": "眉至鼻的中停較長，舊說取中段歲月主事較多。可先安排持續進修與資源分配，讓職涯投入與日常時間相稱。"
+            },
+            {
+              "id": "thirds-ratio-4",
+              "label": "下停最長",
+              "tone": "neutral",
+              "topics": [
+                "career",
+                "family"
+              ],
+              "reading": "鼻下至地閣較長，古法常把生活重心放到較後階段。可藉此盤點長期居所與社交習慣，看看哪些安排有機會穩定延續。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "five-officers",
+      "name": "五官",
+      "intro": "耳、眉、眼、鼻、口在傳統各稱一官，觀形也會兼看整體神態。",
+      "parts": [
+        {
+          "id": "ear-form",
+          "name": "耳（采聽官）",
+          "where": "看耳尖高度、耳輪、耳垂與耳朵張開的角度。",
+          "region": "ears",
+          "select": "one",
+          "options": [
+            {
+              "id": "ear-form-1",
+              "label": "耳大垂珠",
+              "tone": "good",
+              "topics": [
+                "character",
+                "family"
+              ],
+              "reading": "耳大有垂珠在相書常稱耳珠朝口，取厚福、待人寬和之意。可用日常往來看看自己如何養成照顧與接受照顧的習慣。"
+            },
+            {
+              "id": "ear-form-2",
+              "label": "耳高過眉",
+              "tone": "good",
+              "topics": [
+                "character",
+                "family"
+              ],
+              "reading": "耳尖高過眉，傳統相書有主聰慧早發的說法。可回想自己從小常上手的事情，觀察何種練習最能維持學習興趣。"
+            },
+            {
+              "id": "ear-form-3",
+              "label": "輪廓分明貼腦",
+              "tone": "good",
+              "topics": [
+                "character",
+                "family"
+              ],
+              "reading": "輪廓完整而貼頭在耳相中常取自守、擅聽與做事有條理。交流時可以適度重述對方說的要點，確認彼此理解一致。"
+            },
+            {
+              "id": "ear-form-4",
+              "label": "耳薄無垂",
+              "tone": "caution",
+              "topics": [
+                "character",
+                "family"
+              ],
+              "reading": "耳肉較薄又少垂珠，舊說多取早年資源需自己累積。若要承擔新事務，可以先盤點現有支持，從可維持的小目標起步。"
+            },
+            {
+              "id": "ear-form-5",
+              "label": "招風耳",
+              "tone": "neutral",
+              "topics": [
+                "character",
+                "family"
+              ],
+              "reading": "外張的耳在舊法稱招風耳，常配自立、走動和喜接觸新環境。探索新地方時，可先安排明確日程和能聯繫的對象。"
+            },
+            {
+              "id": "ear-form-6",
+              "label": "耳色潤白",
+              "tone": "good",
+              "topics": [
+                "character",
+                "family"
+              ],
+              "reading": "相書喜耳色清潤，有「耳白於面」主清秀的說法。觀察時宜以同一光線比較，並把它當作傳統描述儀容的用語。"
+            }
+          ]
+        },
+        {
+          "id": "brow-form",
+          "name": "眉（保壽官）",
+          "where": "看兩眉的濃淡、弧度、眉頭與眉尾。",
+          "region": "brows",
+          "select": "one",
+          "options": [
+            {
+              "id": "brow-form-1",
+              "label": "一字眉",
+              "tone": "neutral",
+              "topics": [
+                "character",
+                "family"
+              ],
+              "reading": "眉形平直在傳統以處事直爽、重規矩為象。若和親近的人對話易顯急切，可先聽完對方如何看一件事，再說自己的判斷。"
+            },
+            {
+              "id": "brow-form-2",
+              "label": "柳葉眉",
+              "tone": "good",
+              "topics": [
+                "character",
+                "family"
+              ],
+              "reading": "細長彎順如柳葉，舊說配溫和與體察人情。要協調多方意見時，可以把各方關切的事分開記下，再找共同的部分。"
+            },
+            {
+              "id": "brow-form-3",
+              "label": "劍眉",
+              "tone": "good",
+              "topics": [
+                "character",
+                "family"
+              ],
+              "reading": "眉尾上挑如劍，相法常取敢做決斷、遇事有骨氣之意。需要保護團隊利益時，可以把立場與理由一同說明。"
+            },
+            {
+              "id": "brow-form-4",
+              "label": "新月眉",
+              "tone": "good",
+              "topics": [
+                "character",
+                "family"
+              ],
+              "reading": "新月眉弧線圓柔，在眉相常配親和與善調和。面對家人的不同節奏時，可以先討論大家都能接受的固定安排。"
+            },
+            {
+              "id": "brow-form-5",
+              "label": "八字眉（下垂）",
+              "tone": "neutral",
+              "topics": [
+                "character",
+                "family"
+              ],
+              "reading": "眉尾往下，傳統常取性情寬緩、不喜正面爭執。若心中其實有不同意見，可挑一個合適時間具體說出想調整的做法。"
+            },
+            {
+              "id": "brow-form-6",
+              "label": "濃密連心眉",
+              "tone": "caution",
+              "topics": [
+                "character",
+                "family"
+              ],
+              "reading": "眉頭相連常稱連心，古法有印堂受遮、掛慮較多的解讀。碰到難解的問題時，可列出確定的事和還需詢問的事。"
+            },
+            {
+              "id": "brow-form-7",
+              "label": "稀疏短淡",
+              "tone": "neutral",
+              "topics": [
+                "character",
+                "family"
+              ],
+              "reading": "短淡眉古法常連兄弟宮一起看，取手足往來淡而自立。想維持情分時，可以用日常問候約出彼此都舒服的聯繫頻率。"
+            }
+          ]
+        },
+        {
+          "id": "eye-form",
+          "name": "眼（監察官）",
+          "where": "平視時看眼裂輪廓、眼尾與眼白分布。",
+          "region": "eyes",
+          "select": "one",
+          "options": [
+            {
+              "id": "eye-form-1",
+              "label": "鳳眼",
+              "tone": "good",
+              "topics": [
+                "character",
+                "love"
+              ],
+              "reading": "鳳眼以眼形長、眼尾微挑為特徵，舊說常配內斂而有神。若平日較少開口，也可用簡潔具體的語句讓人知道立場。"
+            },
+            {
+              "id": "eye-form-2",
+              "label": "桃花眼",
+              "tone": "neutral",
+              "topics": [
+                "character",
+                "love"
+              ],
+              "reading": "眼形帶弧且神態含笑，在相書常取人緣與吸引力。相處中可直接確認彼此的期待，讓好感逐步變成清楚的共識。"
+            },
+            {
+              "id": "eye-form-3",
+              "label": "圓大眼",
+              "tone": "neutral",
+              "topics": [
+                "character",
+                "love"
+              ],
+              "reading": "圓眼常被舊說形容為情緒表達明快、對環境回應直接。遇重要話題時，可稍留停頓聽清對方的意思，再回應自己的感受。"
+            },
+            {
+              "id": "eye-form-4",
+              "label": "細長眼",
+              "tone": "neutral",
+              "topics": [
+                "character",
+                "love"
+              ],
+              "reading": "細長眼在傳統有善觀察、神氣內收的取象。需要提出建議時，可以選一個親眼見到的細節，說明自己的判斷由來。"
+            },
+            {
+              "id": "eye-form-5",
+              "label": "三白眼",
+              "tone": "caution",
+              "topics": [
+                "character",
+                "love"
+              ],
+              "reading": "平視時瞳仁三面見白，古相有目光銳利的說法。協商時可以先說自己關切的事，再口頭確認雙方對問題的理解。"
+            },
+            {
+              "id": "eye-form-6",
+              "label": "杏眼",
+              "tone": "good",
+              "topics": [
+                "character",
+                "love"
+              ],
+              "reading": "杏眼輪廓圓而兩端略收，相法常取神態明快、容易親近。初次合作可先聊清分工和聯繫方式，讓親切感延續到日常。"
+            },
+            {
+              "id": "eye-form-7",
+              "label": "深陷眼",
+              "tone": "neutral",
+              "topics": [
+                "character",
+                "love"
+              ],
+              "reading": "眼窩較深在舊相法往往配審思和慢熟。進入新環境時，可以先選一位熟悉流程的同伴請教，逐漸建立自在的交流方式。"
+            }
+          ]
+        },
+        {
+          "id": "nose-form",
+          "name": "鼻（審辨官）",
+          "where": "看山根至鼻梁、鼻準、鼻翼與鼻孔。",
+          "region": "nose",
+          "select": "one",
+          "options": [
+            {
+              "id": "nose-form-1",
+              "label": "懸膽鼻",
+              "tone": "good",
+              "topics": [
+                "wealth",
+                "career"
+              ],
+              "reading": "懸膽鼻以鼻準圓厚、鼻形如懸膽為徵，相書常以此稱財帛豐厚。可從實際收入和存款紀錄觀察積累是否符合自己的目標。"
+            },
+            {
+              "id": "nose-form-2",
+              "label": "直挺鼻",
+              "tone": "good",
+              "topics": [
+                "wealth",
+                "career"
+              ],
+              "reading": "鼻梁挺直在鼻相常取做事有主意、能循序經營。擔任主事者時可安排定期核對成果，讓計畫隨條件改變得到修正。"
+            },
+            {
+              "id": "nose-form-3",
+              "label": "蒜頭鼻",
+              "tone": "neutral",
+              "topics": [
+                "wealth",
+                "career"
+              ],
+              "reading": "鼻頭寬圓如蒜，傳統多取務實與重日常資源；鼻翼厚時亦配庫藏之象。需要管理開銷時，可先掌握幾筆最大的固定支出。"
+            },
+            {
+              "id": "nose-form-4",
+              "label": "鷹勾鼻",
+              "tone": "neutral",
+              "topics": [
+                "wealth",
+                "career"
+              ],
+              "reading": "鼻端尖彎在舊說常取精於權衡、對條件敏感。商談合作時，可以明說利益與責任怎樣分配，也讓對方保有討論空間。"
+            },
+            {
+              "id": "nose-form-5",
+              "label": "鼻孔外露",
+              "tone": "caution",
+              "topics": [
+                "wealth",
+                "career"
+              ],
+              "reading": "鼻孔從正面較易看見，古法有所謂財庫外露，取花用流轉快。可以按月整理經常性支出，預留一筆可自由使用的額度。"
+            },
+            {
+              "id": "nose-form-6",
+              "label": "鼻梁有節",
+              "tone": "caution",
+              "topics": [
+                "wealth",
+                "career"
+              ],
+              "reading": "鼻梁隆節在相書常取中年行事有轉折。遇到條件突變時，可先把原有計畫拆開，確認哪些工作能接續、哪些要重談。"
+            }
+          ]
+        },
+        {
+          "id": "mouth-form",
+          "name": "口（出納官）",
+          "where": "放鬆閉口後看唇形、唇厚與嘴角。",
+          "region": "mouth",
+          "select": "one",
+          "options": [
+            {
+              "id": "mouth-form-1",
+              "label": "方口唇紅",
+              "tone": "good",
+              "topics": [
+                "character",
+                "family"
+              ],
+              "reading": "方口唇色明潤在傳統取言語可信、待人有分寸。談及承諾時可把交付範圍和時間說清，讓信用落在具體行動上。"
+            },
+            {
+              "id": "mouth-form-2",
+              "label": "櫻桃小口",
+              "tone": "neutral",
+              "topics": [
+                "character",
+                "family"
+              ],
+              "reading": "古法以小而圓潤的口形取說話含蓄、神態秀氣。需要表達需求時，可先用簡短一句說清想得到什麼樣的協助。"
+            },
+            {
+              "id": "mouth-form-3",
+              "label": "厚唇",
+              "tone": "neutral",
+              "topics": [
+                "character",
+                "family"
+              ],
+              "reading": "唇厚在相書常被讀作情分濃、願意照料。付出較多時，可向親近的人說明自己也需要的休息或幫忙。"
+            },
+            {
+              "id": "mouth-form-4",
+              "label": "薄唇",
+              "tone": "neutral",
+              "topics": [
+                "character",
+                "family"
+              ],
+              "reading": "薄唇古法多配言辭精簡、善辨。若擔心直述讓對方難以理解，可以先簡述背景，再說出自己要討論的那一點。"
+            },
+            {
+              "id": "mouth-form-5",
+              "label": "嘴角上揚（仰月口）",
+              "tone": "good",
+              "topics": [
+                "character",
+                "family"
+              ],
+              "reading": "仰月口兩角向上，舊說配親切和善、言語容易讓人接近。在團體裡可邀平日較安靜的人分享自己的看法。"
+            },
+            {
+              "id": "mouth-form-6",
+              "label": "嘴角下垂（覆船口）",
+              "tone": "caution",
+              "topics": [
+                "character",
+                "family"
+              ],
+              "reading": "覆船口的嘴角自然向下，傳統取言談較嚴整之象。若交流氣氛顯得緊繃，可先說明原意，再問對方聽到的重點。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "palaces",
+      "name": "十二宮",
+      "intro": "宮位是相書用來談生活各面向的臉部位置，可和五官合看。",
+      "parts": [
+        {
+          "id": "life-palace",
+          "name": "命宮（印堂）",
+          "where": "兩眉眉頭中間。",
+          "region": "yintang",
+          "select": "one",
+          "options": [
+            {
+              "id": "life-palace-1",
+              "label": "飽滿明潤",
+              "tone": "good",
+              "topics": [
+                "character"
+              ],
+              "reading": "印堂開闊明淨，相書以命宮得展取心胸舒朗、遇事容易展開。開始新事務時，可先釐清目標，給自己一些試行空間。"
+            },
+            {
+              "id": "life-palace-2",
+              "label": "平常適中",
+              "tone": "neutral",
+              "topics": [
+                "character"
+              ],
+              "reading": "印堂寬窄適中，傳統取思慮有度。碰到多種說法時，可把眼下需要確定的事情按重要性排列，再逐項核對。"
+            },
+            {
+              "id": "life-palace-3",
+              "label": "凹陷或狹窄",
+              "tone": "caution",
+              "topics": [
+                "character"
+              ],
+              "reading": "印堂狹窄或微陷，舊說常配思慮集中、掛懷較深。若手頭事情多，可以先釐清哪些要自己處理，哪些可交由他人分擔。"
+            },
+            {
+              "id": "life-palace-4",
+              "label": "暗沉有紋或痣",
+              "tone": "caution",
+              "topics": [
+                "character"
+              ],
+              "reading": "印堂見直紋或色暗，古法多取操勞有阻。若近期常要處理臨時事務，可在每天行程中留出一段機動時間。"
+            }
+          ]
+        },
+        {
+          "id": "wealth-palace",
+          "name": "財帛宮（鼻準）",
+          "where": "鼻端隆起的鼻頭。",
+          "region": "nosetip",
+          "select": "one",
+          "options": [
+            {
+              "id": "wealth-palace-1",
+              "label": "飽滿明潤",
+              "tone": "good",
+              "topics": [
+                "wealth"
+              ],
+              "reading": "鼻準豐而明潤，相書常以財帛宮厚取資源易於積累。可按月核對實際結餘，再看要把多少留給長期目標。"
+            },
+            {
+              "id": "wealth-palace-2",
+              "label": "平常適中",
+              "tone": "neutral",
+              "topics": [
+                "wealth"
+              ],
+              "reading": "鼻準平和，財帛宮取收支平穩的象。每隔一段時間可回顧固定成本是否變動，使預算能反映目前的生活。"
+            },
+            {
+              "id": "wealth-palace-3",
+              "label": "凹陷或狹窄",
+              "tone": "caution",
+              "topics": [
+                "wealth"
+              ],
+              "reading": "鼻準削薄，舊說以庫藏較窄比喻經營須費心。計畫大額支出時可先估算後續成本，再查實自己可負擔的範圍。"
+            },
+            {
+              "id": "wealth-palace-4",
+              "label": "暗沉有紋或痣",
+              "tone": "caution",
+              "topics": [
+                "wealth"
+              ],
+              "reading": "鼻準有暗色、紋或痣，古法常取資源往來易起波折。共同付款或分攤之前，把付款期限和金額核對一次可減少誤會。"
+            }
+          ]
+        },
+        {
+          "id": "siblings-palace",
+          "name": "兄弟宮（眉）",
+          "where": "兩眉整體，尤其觀眉長及眉尾聚散。",
+          "region": "brows",
+          "select": "one",
+          "options": [
+            {
+              "id": "siblings-palace-1",
+              "label": "飽滿明潤",
+              "tone": "good",
+              "topics": [
+                "family"
+              ],
+              "reading": "眉具光澤且舒展，兄弟宮舊說取手足有照應之意。兄弟姊妹住得遠時，可以挑容易維持的方式定期更新近況。"
+            },
+            {
+              "id": "siblings-palace-2",
+              "label": "平常適中",
+              "tone": "neutral",
+              "topics": [
+                "family"
+              ],
+              "reading": "眉勢適中，傳統多解手足各有生活而往來有度。若要安排共同家務，可事先確認誰擅長什麼，以及各自能配合的時間。"
+            },
+            {
+              "id": "siblings-palace-3",
+              "label": "凹陷或狹窄",
+              "tone": "caution",
+              "topics": [
+                "family"
+              ],
+              "reading": "眉勢短窄在相書常讀作手足緣淡、各自發展。想增加互動可以從簡單問候開始，讓見面頻率逐漸配合彼此習慣。"
+            },
+            {
+              "id": "siblings-palace-4",
+              "label": "暗沉有紋或痣",
+              "tone": "caution",
+              "topics": [
+                "family"
+              ],
+              "reading": "眉中見斷紋或痣，相法有手足往來時密時疏的解讀。共同討論家事時，宜把幾項待決的內容先交給各人查閱。"
+            }
+          ]
+        },
+        {
+          "id": "property-palace",
+          "name": "田宅宮（眉眼間）",
+          "where": "眉毛與眼睛之間的上眼瞼一帶。",
+          "region": "tianzhai",
+          "select": "one",
+          "options": [
+            {
+              "id": "property-palace-1",
+              "label": "飽滿明潤",
+              "tone": "good",
+              "topics": [
+                "wealth",
+                "family"
+              ],
+              "reading": "眉眼相隔寬舒，田宅宮古說取居處寬穩、有營置之象。比較住處時可同時衡量採光、動線與每月可負擔的成本。"
+            },
+            {
+              "id": "property-palace-2",
+              "label": "平常適中",
+              "tone": "neutral",
+              "topics": [
+                "wealth",
+                "family"
+              ],
+              "reading": "眉眼距適中，在舊法多取居住安排可循序完成。若想改善房間，可先詢問同住者最想改動哪一處，再一起盤點經費。"
+            },
+            {
+              "id": "property-palace-3",
+              "label": "凹陷或狹窄",
+              "tone": "caution",
+              "topics": [
+                "wealth",
+                "family"
+              ],
+              "reading": "眉眼逼近或上眼瞼較凹，田宅宮常取居處有拘束。若同住空間易起摩擦，可先約定收納區域和公共空間使用時段。"
+            },
+            {
+              "id": "property-palace-4",
+              "label": "暗沉有紋或痣",
+              "tone": "caution",
+              "topics": [
+                "wealth",
+                "family"
+              ],
+              "reading": "眉眼間見暗色、紋痕或痣，舊說常聯想到居所變動。租住或轉換住所之前，可把交接、搬運和支出逐項記下。"
+            }
+          ]
+        },
+        {
+          "id": "children-palace",
+          "name": "男女宮（淚堂、臥蠶）",
+          "where": "下眼瞼下方的淚堂與臥蠶。",
+          "region": "leitang",
+          "select": "one",
+          "options": [
+            {
+              "id": "children-palace-1",
+              "label": "飽滿明潤",
+              "tone": "good",
+              "topics": [
+                "family"
+              ],
+              "reading": "淚堂飽滿明潤，男女宮在舊說常取子女或晚輩有親近之象。相處時可留出固定時間聽他們分享感興趣的日常。"
+            },
+            {
+              "id": "children-palace-2",
+              "label": "平常適中",
+              "tone": "neutral",
+              "topics": [
+                "family"
+              ],
+              "reading": "淚堂平和在傳統常解作與晚輩互動平實。若彼此忙碌，可以選大家可配合的方式維持問候，慢慢培養熟悉感。"
+            },
+            {
+              "id": "children-palace-3",
+              "label": "凹陷或狹窄",
+              "tone": "caution",
+              "topics": [
+                "family"
+              ],
+              "reading": "淚堂凹陷傳統常聯想到照料晚輩要費心。若同時需要兼顧工作和照顧責任，可先商量由誰分擔哪些具體事項。"
+            },
+            {
+              "id": "children-palace-4",
+              "label": "暗沉有紋或痣",
+              "tone": "caution",
+              "topics": [
+                "family"
+              ],
+              "reading": "眼下紋多或有痣，在男女宮舊說多取牽掛晚輩。可先詢問晚輩希望得到哪種幫助，讓關心能配合對方的需要。"
+            }
+          ]
+        },
+        {
+          "id": "helpers-palace",
+          "name": "奴僕宮（地閣兩旁）",
+          "where": "下巴左右通往下頜的部位。",
+          "region": "nupu",
+          "select": "one",
+          "options": [
+            {
+              "id": "helpers-palace-1",
+              "label": "飽滿明潤",
+              "tone": "good",
+              "topics": [
+                "family",
+                "career"
+              ],
+              "reading": "地閣兩旁豐潤，古人稱奴僕宮得勢，取同伴或屬員願支持之意。現代可看自己有沒有把資訊和功勞公平地分享給夥伴。"
+            },
+            {
+              "id": "helpers-palace-2",
+              "label": "平常適中",
+              "tone": "neutral",
+              "topics": [
+                "family",
+                "career"
+              ],
+              "reading": "地閣兩側平和，舊說多取協力關係循序建立。接手團隊時，可以先觀察每個人習慣的分工，再談需要調整的地方。"
+            },
+            {
+              "id": "helpers-palace-3",
+              "label": "凹陷或狹窄",
+              "tone": "caution",
+              "topics": [
+                "family",
+                "career"
+              ],
+              "reading": "地閣兩旁收窄，傳統常以助力需慢慢培養來理解。要求別人幫忙前，可把範圍和期限說清，讓對方能自在評估。"
+            },
+            {
+              "id": "helpers-palace-4",
+              "label": "暗沉有紋或痣",
+              "tone": "caution",
+              "topics": [
+                "family",
+                "career"
+              ],
+              "reading": "兩頦有紋或痣時，古法常聯想協力過程多調整。遇到交接落差，可以把每一項責任寫清楚，再約時間確認進度。"
+            }
+          ]
+        },
+        {
+          "id": "partners-palace",
+          "name": "妻妾宮（魚尾、奸門）",
+          "where": "眼尾外側延向太陽穴一帶。",
+          "region": "yuwei",
+          "select": "one",
+          "options": [
+            {
+              "id": "partners-palace-1",
+              "label": "飽滿明潤",
+              "tone": "good",
+              "topics": [
+                "love"
+              ],
+              "reading": "魚尾舒展明潤，舊稱妻妾宮平順，取伴侶相處和洽。現代可把焦點放在能持續的共同安排，例如週末想一起做的活動。"
+            },
+            {
+              "id": "partners-palace-2",
+              "label": "平常適中",
+              "tone": "neutral",
+              "topics": [
+                "love"
+              ],
+              "reading": "眼尾平常適中，傳統多讀作情分由相處慢慢累積。可定期聊聊彼此對日常生活的感受，讓小事有及時調整的機會。"
+            },
+            {
+              "id": "partners-palace-3",
+              "label": "凹陷或狹窄",
+              "tone": "caution",
+              "topics": [
+                "love"
+              ],
+              "reading": "眼尾凹窄在相書常取伴侶各自忙碌、相處要磨合。若兩人步調不同，可以各列一件最希望對方配合的事，再商量界線。"
+            },
+            {
+              "id": "partners-palace-4",
+              "label": "暗沉有紋或痣",
+              "tone": "caution",
+              "topics": [
+                "love"
+              ],
+              "reading": "魚尾紋深或有痣，舊說常取情事有掛心。遇到重複的摩擦，可挑氣氛平和的時間談具體事件，給彼此說明的機會。"
+            }
+          ]
+        },
+        {
+          "id": "wellness-palace",
+          "name": "疾厄宮（山根）",
+          "where": "兩眼之間鼻梁起處。",
+          "region": "shangen",
+          "select": "one",
+          "options": [
+            {
+              "id": "wellness-palace-1",
+              "label": "飽滿明潤",
+              "tone": "good",
+              "topics": [
+                "health"
+              ],
+              "reading": "山根為疾厄宮，豐隆明潤在古法取日常元氣充足之象。可藉此留意自己有哪些能維持體力的習慣，把它們安排進生活。"
+            },
+            {
+              "id": "wellness-palace-2",
+              "label": "平常適中",
+              "tone": "neutral",
+              "topics": [
+                "health"
+              ],
+              "reading": "山根高低適中，在傳統以精力平穩的取象來談。可以記錄勞累與恢復情形，找出適合自己的休息間隔。"
+            },
+            {
+              "id": "wellness-palace-3",
+              "label": "凹陷或狹窄",
+              "tone": "caution",
+              "topics": [
+                "health"
+              ],
+              "reading": "山根凹陷在舊法常配精力易有起落的象。日程緊密時，可把費力的活動錯開，保留充裕的休息與用餐時間。"
+            },
+            {
+              "id": "wellness-palace-4",
+              "label": "暗沉有紋或痣",
+              "tone": "caution",
+              "topics": [
+                "health"
+              ],
+              "reading": "山根見橫紋、暗色或痣，古法多取身心勞頓。可以回顧最近的生活變化，從自己能掌握的作息安排慢慢調整。"
+            }
+          ]
+        },
+        {
+          "id": "travel-palace",
+          "name": "遷移宮（額角驛馬）",
+          "where": "前額左右近髮際的額角。",
+          "region": "yima",
+          "select": "one",
+          "options": [
+            {
+              "id": "travel-palace-1",
+              "label": "飽滿明潤",
+              "tone": "good",
+              "topics": [
+                "career",
+                "family"
+              ],
+              "reading": "額角豐潤，驛馬在舊說取出外易得助力。若準備到外地工作，可以先整理聯絡方式和生活動線，讓抵達後較快安頓。"
+            },
+            {
+              "id": "travel-palace-2",
+              "label": "平常適中",
+              "tone": "neutral",
+              "topics": [
+                "career",
+                "family"
+              ],
+              "reading": "額角平和，遷移宮常解作移動與安居之間有餘裕。可先試走通勤路線，再比較時間和居住成本。"
+            },
+            {
+              "id": "travel-palace-3",
+              "label": "凹陷或狹窄",
+              "tone": "caution",
+              "topics": [
+                "career",
+                "family"
+              ],
+              "reading": "額角凹窄在傳統多取出外要先探路。安排遠行時，可以提早確認交通轉乘與備用路徑，減少臨時奔波。"
+            },
+            {
+              "id": "travel-palace-4",
+              "label": "暗沉有紋或痣",
+              "tone": "caution",
+              "topics": [
+                "career",
+                "family"
+              ],
+              "reading": "額角有黯色、紋或痣，舊說聯想到行程多轉折。若要經過未去過的地方，可先保留一段緩衝時間和通訊的安排。"
+            }
+          ]
+        },
+        {
+          "id": "office-palace",
+          "name": "官祿宮（額中央）",
+          "where": "前額中軸、印堂上方。",
+          "region": "guanlu",
+          "select": "one",
+          "options": [
+            {
+              "id": "office-palace-1",
+              "label": "飽滿明潤",
+              "tone": "good",
+              "topics": [
+                "career"
+              ],
+              "reading": "額中明潤飽滿，官祿宮古說取職務可擔當、容易被看見。可定期整理交付成果，讓合作的人了解實際進展。"
+            },
+            {
+              "id": "office-palace-2",
+              "label": "平常適中",
+              "tone": "neutral",
+              "topics": [
+                "career"
+              ],
+              "reading": "額中形勢平穩，傳統常讀作職業循序精進。可以挑一項現在用得到的技能，安排每週一段時間練習。"
+            },
+            {
+              "id": "office-palace-3",
+              "label": "凹陷或狹窄",
+              "tone": "caution",
+              "topics": [
+                "career"
+              ],
+              "reading": "額中偏窄或凹，官祿宮舊說常取職務需靠實績慢慢開展。可先找一件能在短期做出變化的工作，累積可核對的成果。"
+            },
+            {
+              "id": "office-palace-4",
+              "label": "暗沉有紋或痣",
+              "tone": "caution",
+              "topics": [
+                "career"
+              ],
+              "reading": "額中出現深紋或痣，傳統常配工作牽掛與反覆調整。可定期和合作方確認優先順序，把已過時的要求從清單移開。"
+            }
+          ]
+        },
+        {
+          "id": "fortune-palace",
+          "name": "福德宮（天倉）",
+          "where": "眉尾上方、近額側的天倉。",
+          "region": "tiancang",
+          "select": "one",
+          "options": [
+            {
+              "id": "fortune-palace-1",
+              "label": "飽滿明潤",
+              "tone": "good",
+              "topics": [
+                "wealth",
+                "character"
+              ],
+              "reading": "天倉豐潤在傳統取日常享用充足、知足有餘。可把資源留給自己和家人真正需要、也願意持續使用的事物。"
+            },
+            {
+              "id": "fortune-palace-2",
+              "label": "平常適中",
+              "tone": "neutral",
+              "topics": [
+                "wealth",
+                "character"
+              ],
+              "reading": "天倉平和在舊法多取心境和用度有節。可以回顧每週的日常安排，看看哪些活動實際讓自己得到休息。"
+            },
+            {
+              "id": "fortune-palace-3",
+              "label": "凹陷或狹窄",
+              "tone": "caution",
+              "topics": [
+                "wealth",
+                "character"
+              ],
+              "reading": "天倉凹窄常被舊說用來比喻安適感得慢慢建立。若休息總被其他事情擠走，可先為一項喜愛的活動保留短時段。"
+            },
+            {
+              "id": "fortune-palace-4",
+              "label": "暗沉有紋或痣",
+              "tone": "caution",
+              "topics": [
+                "wealth",
+                "character"
+              ],
+              "reading": "眉尾上方見暗紋或痣，福德宮舊說多取心中掛念仍多。可以列出反覆想到的事項，依急緩安排具體處理時間。"
+            }
+          ]
+        },
+        {
+          "id": "parents-palace",
+          "name": "父母宮（日月角）",
+          "where": "額中上方兩側，靠眉頭上行。",
+          "region": "riyue",
+          "select": "one",
+          "options": [
+            {
+              "id": "parents-palace-1",
+              "label": "飽滿明潤",
+              "tone": "good",
+              "topics": [
+                "family"
+              ],
+              "reading": "日月角豐而明潤，父母宮傳統取有長輩照應之意。若感念親人曾給的支持，可用平常熟悉的方式表達感謝。"
+            },
+            {
+              "id": "parents-palace-2",
+              "label": "平常適中",
+              "tone": "neutral",
+              "topics": [
+                "family"
+              ],
+              "reading": "日月角平和，常以與長輩來往朴實解讀。要安排探望或照應，可以先問對方最想要的時間和方式。"
+            },
+            {
+              "id": "parents-palace-3",
+              "label": "凹陷或狹窄",
+              "tone": "caution",
+              "topics": [
+                "family"
+              ],
+              "reading": "日月角凹窄，舊法多取長輩與自己各有生活、助力要另尋。若有照顧需求，可以把可支援的親友與資源先記下。"
+            },
+            {
+              "id": "parents-palace-4",
+              "label": "暗沉有紋或痣",
+              "tone": "caution",
+              "topics": [
+                "family"
+              ],
+              "reading": "日月角見暗色或紋痣，父母宮舊說多取容易為長輩掛心。可透過日常聯絡了解實際需要，再商量家人怎麼分工。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "moles",
+      "name": "痣相",
+      "intro": "依可見位置勾選，可同時選擇多處。左右相同位置合併為一項。",
+      "parts": [
+        {
+          "id": "forehead",
+          "name": "額眉痣",
+          "where": "從髮際往下至眉毛與額角。",
+          "region": "mole-forehead",
+          "select": "many",
+          "options": [
+            {
+              "id": "yintang",
+              "label": "印堂",
+              "tone": "neutral",
+              "topics": [
+                "career",
+                "family"
+              ],
+              "reading": "印堂痣在舊說因處命宮而主心事容易聚在一處，也有善痣主聰敏的說法。遇煩瑣事務可先處理能立刻完成的一件。"
+            },
+            {
+              "id": "guanlu",
+              "label": "額中",
+              "tone": "neutral",
+              "topics": [
+                "career",
+                "family"
+              ],
+              "reading": "額中在官祿宮，痣相多從職志和長輩期許來談。若兩者不同，可以說明工作選擇的理由與要投入的時間。"
+            },
+            {
+              "id": "brow",
+              "label": "眉中（草裡藏珠）",
+              "tone": "good",
+              "topics": [
+                "career",
+                "family"
+              ],
+              "reading": "眉中痣若隱於眉內，傳統稱「草裡藏珠」，取才智或可用資源藏在平常之意。可把擅長的事情做成實際成果來分享。"
+            },
+            {
+              "id": "browtail",
+              "label": "眉尾",
+              "tone": "neutral",
+              "topics": [
+                "career",
+                "family"
+              ],
+              "reading": "眉尾配兄弟人際，痣相常取有情分也各有去處。想維護舊朋友的來往，可以先約一件雙方時間都能負擔的小事。"
+            },
+            {
+              "id": "hairline",
+              "label": "髮際",
+              "tone": "neutral",
+              "topics": [
+                "career",
+                "family"
+              ],
+              "reading": "髮際牽涉早年與出入環境，善痣古說有藏福之象。可回頭看看成長過程中自在的環境，找出能延續到現在的習慣。"
+            },
+            {
+              "id": "temple",
+              "label": "額角",
+              "tone": "neutral",
+              "topics": [
+                "career",
+                "family"
+              ],
+              "reading": "額角為驛馬，舊法常以痣取出入機會多、外地經驗豐富。出發前可先把必要證件與聯絡資料集中，讓行程更從容。"
+            }
+          ]
+        },
+        {
+          "id": "eyes",
+          "name": "眼周與顴部痣",
+          "where": "從眼瞼、眼頭、眼尾往下看到顴部。",
+          "region": "mole-eyes",
+          "select": "many",
+          "options": [
+            {
+              "id": "yuwei",
+              "label": "眼尾",
+              "tone": "neutral",
+              "topics": [
+                "love",
+                "family"
+              ],
+              "reading": "魚尾痣在舊說常連伴侶互動與牽掛，位置靠近妻妾宮。相處時可以把真正困擾自己的事情說具體，方便一起協調。"
+            },
+            {
+              "id": "leitang",
+              "label": "淚堂",
+              "tone": "neutral",
+              "topics": [
+                "love",
+                "family"
+              ],
+              "reading": "淚堂痣俗稱淚痣，舊說多配感情細膩、掛念親人或晚輩。想關心一個人時，可以先問候近況，依對方意願提供協助。"
+            },
+            {
+              "id": "cheekbone",
+              "label": "顴骨",
+              "tone": "neutral",
+              "topics": [
+                "love",
+                "family"
+              ],
+              "reading": "顴為權柄之象，顴痣在古法多與在人群中的主導或牽制同看。協調工作時可以把權責分得清楚，讓別人也有參與的空間。"
+            },
+            {
+              "id": "inner-eye",
+              "label": "眼頭",
+              "tone": "neutral",
+              "topics": [
+                "love",
+                "family"
+              ],
+              "reading": "眼頭痣靠近山根，在部分相法用來談親近關係中的牽掛。彼此有疑問時，可以找個能安心對話的時段把原因說清楚。"
+            },
+            {
+              "id": "eyelid",
+              "label": "上眼瞼",
+              "tone": "neutral",
+              "topics": [
+                "love",
+                "family"
+              ],
+              "reading": "上眼瞼屬田宅宮，舊書常以這裡的痣連到居所或家務變動。要調整住居時，可先問同住者最希望兼顧的條件。"
+            },
+            {
+              "id": "cheek",
+              "label": "面頰",
+              "tone": "neutral",
+              "topics": [
+                "love",
+                "family"
+              ],
+              "reading": "面頰痣在舊相法常隨顴頰一起觀，取人情往來和生活忙碌之象。聚會安排可以照顧自己與他人都能維持的頻率。"
+            }
+          ]
+        },
+        {
+          "id": "nose-mouth",
+          "name": "鼻口痣",
+          "where": "沿鼻梁、鼻翼往下到人中和唇周。",
+          "region": "mole-nose-mouth",
+          "select": "many",
+          "options": [
+            {
+              "id": "shangen",
+              "label": "山根",
+              "tone": "caution",
+              "topics": [
+                "wealth",
+                "family"
+              ],
+              "reading": "山根痣因位在疾厄宮，舊說常以奔波、體力起伏取象。可照自己實際感受規畫通勤和活動，讓累積的疲勞有時間緩解。"
+            },
+            {
+              "id": "nosetip",
+              "label": "鼻頭",
+              "tone": "neutral",
+              "topics": [
+                "wealth",
+                "family"
+              ],
+              "reading": "鼻頭痣在財帛宮舊說常取錢財出入顯眼。若支出項目很多，可把每月固定費用列清，再看還有多少能彈性運用。"
+            },
+            {
+              "id": "nostril",
+              "label": "鼻翼",
+              "tone": "neutral",
+              "topics": [
+                "wealth",
+                "family"
+              ],
+              "reading": "鼻翼稱蘭臺、廷尉，有財庫的取象，鼻翼痣古法常連到收存方式。可檢查帳目和票據是否放在容易找到的地方。"
+            },
+            {
+              "id": "philtrum",
+              "label": "人中",
+              "tone": "neutral",
+              "topics": [
+                "wealth",
+                "family"
+              ],
+              "reading": "人中痣在相書多從家務、親子情分來看。家裡事情增多時，可先問清目前各人最需要的支援，再安排能接手的部分。"
+            },
+            {
+              "id": "lip",
+              "label": "唇上",
+              "tone": "neutral",
+              "topics": [
+                "wealth",
+                "family"
+              ],
+              "reading": "唇上痣民間常稱食祿痣，取重滋味、常有飲食往來之意。可與親友挑一頓大家都方便的餐敘，享受平常的相聚。"
+            },
+            {
+              "id": "mouthcorner",
+              "label": "嘴角",
+              "tone": "neutral",
+              "topics": [
+                "wealth",
+                "family"
+              ],
+              "reading": "嘴角痣有口福與善言的傳統說法，也常一併觀察出納官。溝通有關錢或家務的事時，可以把需求說成能照做的安排。"
+            }
+          ]
+        },
+        {
+          "id": "ear-jaw",
+          "name": "耳與下頜痣",
+          "where": "看兩耳耳輪、耳珠及下巴兩側。",
+          "region": "mole-ear-jaw",
+          "select": "many",
+          "options": [
+            {
+              "id": "chin",
+              "label": "下巴",
+              "tone": "good",
+              "topics": [
+                "family",
+                "wealth"
+              ],
+              "reading": "地閣主晚年居處，下巴有明潤痣在舊說配晚景有人照應。可有意維持日常往來，讓熟悉的社交和生活安排長久延續。"
+            },
+            {
+              "id": "earlobe",
+              "label": "耳垂",
+              "tone": "good",
+              "topics": [
+                "family",
+                "wealth"
+              ],
+              "reading": "耳垂痣若色潤，民間常以「耳珠藏福」取親緣和資源充足之意。可留意自己受惠於哪些人，找合適機會以行動回應。"
+            },
+            {
+              "id": "helix",
+              "label": "耳輪",
+              "tone": "neutral",
+              "topics": [
+                "family",
+                "wealth"
+              ],
+              "reading": "耳輪取外緣守護之象，耳輪痣在舊說常配早年活動多。可整理求學或工作初期走過的地方，想想哪些經驗可再利用。"
+            },
+            {
+              "id": "jaw",
+              "label": "下頜側",
+              "tone": "neutral",
+              "topics": [
+                "family",
+                "wealth"
+              ],
+              "reading": "下頜側近奴僕宮，舊法常用來談同伴互助的反覆。若需要穩定協作，可以先明定聯絡管道與分工，一段時間後一起回顧。"
+            },
+            {
+              "id": "tragus",
+              "label": "耳屏",
+              "tone": "neutral",
+              "topics": [
+                "family",
+                "wealth"
+              ],
+              "reading": "耳屏屬采聽官一帶，民間有以小痣取聽聞廣、留意消息之說。遇到新消息時，可以先問清楚對方親歷的部分。"
+            },
+            {
+              "id": "earback",
+              "label": "耳背（圖示於耳外側）",
+              "tone": "neutral",
+              "topics": [
+                "family",
+                "wealth"
+              ],
+              "reading": "藏在耳背的痣屬隱處，民間常按隱痣取資源不顯於外之象。可盤點平日較少提及、遇事卻能幫上忙的技能和人脈。"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

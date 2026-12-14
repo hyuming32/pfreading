@@ -1,0 +1,1382 @@
+{
+  "domain": "palm",
+  "title": "手相",
+  "school": "以《神相全編》《麻衣相法》中式手相為主，線名附註西式通稱；掌丘採西式七丘並註明對應八卦宮位。",
+  "notes": [
+    "現代通行看法以非慣用手看先天傾向，慣用手看後天發展。",
+    "傳統另有「男左女右」的取手法，各派用法不同。",
+    "請在光線充足、手掌自然放鬆時觀察；掌紋會隨年歲變化。"
+  ],
+  "groups": [
+    {
+      "id": "hand-shape",
+      "name": "手型",
+      "intro": "五行手型合看掌形、指形與骨肉，取最接近的整體形態。",
+      "parts": [
+        {
+          "id": "elements",
+          "name": "五行手型",
+          "where": "把手自然伸開，先看掌形，再比對指端與掌肉。",
+          "region": "shape",
+          "select": "one",
+          "options": [
+            {
+              "id": "elements-1",
+              "label": "金形手（方掌方指、骨肉相稱）",
+              "tone": "good",
+              "topics": [
+                "character",
+                "career"
+              ],
+              "reading": "相法以掌指方正、骨肉相稱為金形，取有規矩、重信用之意。遇到新工作，可把標準說清楚，再保留調整做法的空間。"
+            },
+            {
+              "id": "elements-2",
+              "label": "木形手（瘦長、指節明顯）",
+              "tone": "neutral",
+              "topics": [
+                "character",
+                "career"
+              ],
+              "reading": "木形取枝幹伸展之象，傳統多讀作肯鑽研、重條理，做事講究先立根基。若常反覆推敲，可先交出一個可討論的版本。"
+            },
+            {
+              "id": "elements-3",
+              "label": "水形手（圓潤柔軟、肉厚）",
+              "tone": "neutral",
+              "topics": [
+                "character",
+                "career"
+              ],
+              "reading": "水形手在五行取象中象徵應變、人情周到，常被用來形容善於察言觀色的人。合作時說清自己的界線，會更容易維持互信。"
+            },
+            {
+              "id": "elements-4",
+              "label": "火形手（掌尖指尖、色紅潤）",
+              "tone": "neutral",
+              "topics": [
+                "character",
+                "career"
+              ],
+              "reading": "古法以火形的尖銳與紅潤配行事爽快、反應敏捷。開新局時可用這股衝勁起步，也可約定複核時間，讓同伴跟得上進度。"
+            },
+            {
+              "id": "elements-5",
+              "label": "土形手（厚實粗短、掌硬）",
+              "tone": "good",
+              "topics": [
+                "character",
+                "career"
+              ],
+              "reading": "厚掌短指在土形說中取敦厚、耐勞之意，擅長把眼前事務落實。若日常變化多，可從一項低成本的小試驗練習轉換做法。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "digit-shapes",
+      "name": "指型",
+      "intro": "比較各指時讓手放鬆，兩手有差異時可各自觀察。",
+      "parts": [
+        {
+          "id": "digit-ratio",
+          "name": "掌指比例",
+          "where": "沿中指從指根量至指尖，與指根到腕橫紋的掌長比較。",
+          "region": "fingers",
+          "select": "one",
+          "options": [
+            {
+              "id": "digit-ratio-1",
+              "label": "指長於掌",
+              "tone": "neutral",
+              "topics": [
+                "character"
+              ],
+              "reading": "傳統把長指配細心與多思，常用來形容留意過程和細節的作風。工作量多時先辨別真正影響品質的細節，就容易排定先後。"
+            },
+            {
+              "id": "digit-ratio-2",
+              "label": "指長與掌長相當",
+              "tone": "good",
+              "topics": [
+                "character"
+              ],
+              "reading": "掌指等長在比例說中取骨肉相稱、詳略得宜之象，可聯想到既願推敲也肯落實。合作時可先對齊目標，再一起確認步驟。"
+            },
+            {
+              "id": "digit-ratio-3",
+              "label": "掌長於指",
+              "tone": "neutral",
+              "topics": [
+                "character"
+              ],
+              "reading": "掌長指短常被解作務實，遇事偏向先做再修。開始前花一點時間說明分工和交付條件，往往能讓這種行動力更容易發揮。"
+            },
+            {
+              "id": "digit-ratio-4",
+              "label": "指長接近掌長但略短",
+              "tone": "neutral",
+              "topics": [
+                "character"
+              ],
+              "reading": "指略短而掌形舒展，可依掌重行動、指主分辨的傳統取象，讀作重實用又肯微調。可用小批次試作累積判斷的依據。"
+            }
+          ]
+        },
+        {
+          "id": "thumb-form",
+          "name": "拇指",
+          "where": "觀察拇指自然張開時的粗細、長短與關節活動。",
+          "region": "thumb",
+          "select": "one",
+          "options": [
+            {
+              "id": "thumb-form-1",
+              "label": "粗壯有力",
+              "tone": "good",
+              "topics": [
+                "character"
+              ],
+              "reading": "拇指在西式掌相中配意志與判斷，粗壯有力多讀作遇事肯承擔。需要集體決策時，可先讓成員提出疑慮，再由自己做取捨。"
+            },
+            {
+              "id": "thumb-form-2",
+              "label": "細長",
+              "tone": "neutral",
+              "topics": [
+                "character"
+              ],
+              "reading": "拇指細長有以理服人、善思量的傳統解讀。討論時可把心中的判斷依據拆成幾條，讓別人知道如何一起補足資訊。"
+            },
+            {
+              "id": "thumb-form-3",
+              "label": "柔軟後彎",
+              "tone": "neutral",
+              "topics": [
+                "character"
+              ],
+              "reading": "伸展時拇指可自然後彎，常被掌相說成好商量、適應性強。工作或約會先說出自己的偏好，兩方都比較容易安排。"
+            },
+            {
+              "id": "thumb-form-4",
+              "label": "僵直不彎",
+              "tone": "caution",
+              "topics": [
+                "character"
+              ],
+              "reading": "拇指挺直在掌相裡多配堅持原則，過度用力時容易僵持。遇到不同意見，可先區分必守的底線與能調整的做法。"
+            }
+          ]
+        },
+        {
+          "id": "index-ring",
+          "name": "食指與無名指比較",
+          "where": "手指自然併攏，從掌心一側比較食指、無名指指尖。",
+          "region": "fingers",
+          "select": "one",
+          "options": [
+            {
+              "id": "index-ring-1",
+              "label": "食指較長",
+              "tone": "neutral",
+              "topics": [
+                "career",
+                "character"
+              ],
+              "reading": "食指配木星，長於無名指常被讀作重擔當、有帶頭意願。想主導一項事務時，先問清成員所需資源，比直接催進度有效。"
+            },
+            {
+              "id": "index-ring-2",
+              "label": "兩指等長",
+              "tone": "good",
+              "topics": [
+                "career",
+                "character"
+              ],
+              "reading": "木星指與太陽指齊長，傳統取主事意願與表現欲平衡之象。在團隊裡可試著在提出方向之後，也為其他人留出發揮機會。"
+            },
+            {
+              "id": "index-ring-3",
+              "label": "無名指較長",
+              "tone": "neutral",
+              "topics": [
+                "career",
+                "character"
+              ],
+              "reading": "太陽指較長在掌相說中偏向表現、審美與好嘗試。遇到令人興奮的機會，可先界定可承擔的成本，再決定投入多少。"
+            },
+            {
+              "id": "index-ring-4",
+              "label": "指根高低不同，指尖僅略有差距",
+              "tone": "neutral",
+              "topics": [
+                "career",
+                "character"
+              ],
+              "reading": "相法看指長也兼看指根與指勢。兩指只差少許，可將木星主擔當、太陽主展現一起參照，從實際做事方式比較兩者。"
+            }
+          ]
+        },
+        {
+          "id": "digit-gaps",
+          "name": "指縫",
+          "where": "四指自然併攏，從掌面查看指縫透光位置。",
+          "region": "fingers",
+          "select": "one",
+          "options": [
+            {
+              "id": "digit-gaps-1",
+              "label": "併攏無縫",
+              "tone": "good",
+              "topics": [
+                "wealth",
+                "character"
+              ],
+              "reading": "相書常以指密取守財之象，現代可讀作重收支規畫和留餘裕。用簡單的記帳方式回顧支出，可以看見實際的累積情形。"
+            },
+            {
+              "id": "digit-gaps-2",
+              "label": "指縫多處漏光",
+              "tone": "caution",
+              "topics": [
+                "wealth",
+                "character"
+              ],
+              "reading": "掌相有所謂指縫漏財，常用來形容花用爽快。可先留固定緊急預備金，再安排日常交際與興趣的預算，花用時會更從容。"
+            },
+            {
+              "id": "digit-gaps-3",
+              "label": "只有食指旁透光",
+              "tone": "neutral",
+              "topics": [
+                "wealth",
+                "character"
+              ],
+              "reading": "食指配木星，食指旁獨有縫隙可按指勢取象，偏向自主安排資源。和別人共用經費之前，宜先說好各自可決定的範圍。"
+            },
+            {
+              "id": "digit-gaps-4",
+              "label": "只有小指旁透光",
+              "tone": "neutral",
+              "topics": [
+                "wealth",
+                "character"
+              ],
+              "reading": "小指配水星，掌相常把小指外張和交際、商談的自由度並看。若談費用或期限，可把口頭約定整理成簡單的文字。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "major-lines",
+      "name": "三大線",
+      "intro": "三大線亦稱天、人、地三紋。先辨主線再看局部形態。",
+      "parts": [
+        {
+          "id": "life-course",
+          "name": "生命線（地紋）・走勢",
+          "where": "自拇指與食指之間起，環繞拇指根部的金星丘。",
+          "region": "life",
+          "select": "one",
+          "options": [
+            {
+              "id": "life-course-1",
+              "label": "長而深、弧度飽滿",
+              "tone": "good",
+              "topics": [
+                "health",
+                "character"
+              ],
+              "reading": "相書以地紋深長、環拱明朗取精力與韌性充足之象。可拿來反思自己何時最有活力，並維持合適的運動與休息節奏。"
+            },
+            {
+              "id": "life-course-2",
+              "label": "弧線緊貼拇指根部",
+              "tone": "neutral",
+              "topics": [
+                "health",
+                "character"
+              ],
+              "reading": "地紋小弧包住的金星丘較窄，掌相多解作珍惜精力、活動範圍較有節制。想添新興趣時，可由短時且容易持續的活動開始。"
+            },
+            {
+              "id": "life-course-3",
+              "label": "線短但清晰",
+              "tone": "neutral",
+              "topics": [
+                "health",
+                "character"
+              ],
+              "reading": "相法觀地紋也重清晰和連貫，短而清常用來比喻重效率、偏好集中做事。可觀察連續投入多久最舒服，安排適當停頓。"
+            },
+            {
+              "id": "life-course-4",
+              "label": "線淺而綿細",
+              "tone": "caution",
+              "topics": [
+                "health",
+                "character"
+              ],
+              "reading": "地紋淺細在傳統常取精力易受環境牽動之象。忙碌時可以安排固定休息時段，把過度密集的行程分散到幾天完成。"
+            }
+          ]
+        },
+        {
+          "id": "life-marks",
+          "name": "生命線・特殊紋",
+          "where": "沿生命線找分支、並行細線及局部紋形。",
+          "region": "life",
+          "select": "many",
+          "options": [
+            {
+              "id": "life-marks-1",
+              "label": "分岔",
+              "tone": "neutral",
+              "topics": [
+                "health",
+                "character"
+              ],
+              "reading": "地紋分支常被解作生活路徑分流，向上的支線尤其有拓展的象徵。面對同時出現的方向，可以先試行一項再比較感受。"
+            },
+            {
+              "id": "life-marks-2",
+              "label": "島紋",
+              "tone": "caution",
+              "topics": [
+                "health",
+                "character"
+              ],
+              "reading": "地紋圈成小島，在手相中常象徵某段節奏受到牽制。若近期行程難以調度，可檢查哪些承諾能延期，替休息留出固定時間。"
+            },
+            {
+              "id": "life-marks-3",
+              "label": "斷裂",
+              "tone": "caution",
+              "topics": [
+                "health",
+                "character"
+              ],
+              "reading": "地紋中途斷開在古法多讀作生活變動，有接續線時常另取轉機之意。碰到環境轉換，可分段規畫，提早盤點身邊的支持。"
+            },
+            {
+              "id": "life-marks-4",
+              "label": "鎖鏈狀",
+              "tone": "caution",
+              "topics": [
+                "health",
+                "character"
+              ],
+              "reading": "串珠狀地紋被視為精力時有起伏的象徵。與其把事情集中在同一天，可以把費力任務分散，記下哪種節奏較好維持。"
+            },
+            {
+              "id": "life-marks-5",
+              "label": "雙重生命線",
+              "tone": "good",
+              "topics": [
+                "health",
+                "character"
+              ],
+              "reading": "地紋內側若有平行線，常被稱作副生命線或火星線，掌相取有助力、肯撐持之意。可留意自己有哪些穩定的支持和習慣。"
+            },
+            {
+              "id": "life-marks-6",
+              "label": "末端分支流向月丘",
+              "tone": "neutral",
+              "topics": [
+                "health",
+                "character"
+              ],
+              "reading": "地紋尾支斜向掌外側月丘，在掌相裡常聯想到遷動、遠遊或想換生活環境。可先用短期停留感受新地方的日常。"
+            }
+          ]
+        },
+        {
+          "id": "head-course",
+          "name": "智慧線（人紋）・走勢",
+          "where": "由虎口附近向掌中央橫走，觀察起點和末端。",
+          "region": "head",
+          "select": "one",
+          "options": [
+            {
+              "id": "head-course-1",
+              "label": "平直橫過",
+              "tone": "good",
+              "topics": [
+                "character",
+                "career"
+              ],
+              "reading": "人紋平直常取務實、循序推理之象，遇事偏好可核對的依據。做複雜決策時，可把條件寫出來，確認哪些資料還缺。"
+            },
+            {
+              "id": "head-course-2",
+              "label": "末端下垂入月丘",
+              "tone": "good",
+              "topics": [
+                "character",
+                "career"
+              ],
+              "reading": "月丘配想像，人紋垂入月丘常用來說明聯想豐富、善感受情境。創作時可以先自由發想，再用提綱收束想法。"
+            },
+            {
+              "id": "head-course-3",
+              "label": "短至中指下",
+              "tone": "neutral",
+              "topics": [
+                "character",
+                "career"
+              ],
+              "reading": "傳統把短而清楚的人紋配果決、重眼前要點，常用來形容處理問題迅速。重要議題可另留時間複核長期影響。"
+            },
+            {
+              "id": "head-course-4",
+              "label": "與生命線起點相連",
+              "tone": "neutral",
+              "topics": [
+                "character",
+                "career"
+              ],
+              "reading": "人紋與地紋同起在相法裡常象徵起步審慎、先觀環境。碰到陌生事務，可把事前查證限定在明確時間內，再選一小步開始。"
+            },
+            {
+              "id": "head-course-5",
+              "label": "與生命線起點分開",
+              "tone": "neutral",
+              "topics": [
+                "character",
+                "career"
+              ],
+              "reading": "人紋與地紋分開常讀作自主、敢試新做法。想快速起步時，可以先試可回頭的一步，並設好適合停下檢查的時點。"
+            }
+          ]
+        },
+        {
+          "id": "head-marks",
+          "name": "智慧線・特殊紋",
+          "where": "沿智慧線看末端分岔、交叉與局部線形。",
+          "region": "head",
+          "select": "many",
+          "options": [
+            {
+              "id": "head-marks-1",
+              "label": "末端二岔",
+              "tone": "good",
+              "topics": [
+                "character",
+                "career"
+              ],
+              "reading": "人紋分成一平一直落的兩枝，常稱作作家叉，取實際與想像能並行。寫作或企畫時可先盤點事實，再換角度表達。"
+            },
+            {
+              "id": "head-marks-2",
+              "label": "島紋",
+              "tone": "caution",
+              "topics": [
+                "character",
+                "career"
+              ],
+              "reading": "人紋的小圈在掌相裡常取一段事務盤結、注意容易分散之象。若事情同時湧入，可先把要點寫下，分批處理。"
+            },
+            {
+              "id": "head-marks-3",
+              "label": "斷裂",
+              "tone": "caution",
+              "topics": [
+                "character",
+                "career"
+              ],
+              "reading": "人紋斷而續行在傳統解讀裡有思路換軌、做法改變之意。交接新職務時，可以把舊做法與新條件一起記錄，便於回顧。"
+            },
+            {
+              "id": "head-marks-4",
+              "label": "交叉細紋",
+              "tone": "neutral",
+              "topics": [
+                "character",
+                "career"
+              ],
+              "reading": "細紋橫過人紋常用來形容受多項外務牽動。若想讓工作集中，可把零碎訊息安排到固定時間回覆，再回到主要任務。"
+            }
+          ]
+        },
+        {
+          "id": "heart-course",
+          "name": "感情線（天紋）・走勢",
+          "where": "從小指下方掌緣往食指或中指方向找上方主線。",
+          "region": "heart",
+          "select": "one",
+          "options": [
+            {
+              "id": "heart-course-1",
+              "label": "延伸至食指下",
+              "tone": "good",
+              "topics": [
+                "love",
+                "character"
+              ],
+              "reading": "天紋走向木星丘，在掌相常讀作重承諾、對感情有理想。兩人建立關係時，可以多談理想如何落在陪伴與分工上。"
+            },
+            {
+              "id": "heart-course-2",
+              "label": "止於中指下",
+              "tone": "neutral",
+              "topics": [
+                "love",
+                "character"
+              ],
+              "reading": "天紋止在土星丘附近，多被解作感情表達含蓄、重實際相處。若心意常藏在做事裡，也可試著說出一件自己感激的事。"
+            },
+            {
+              "id": "heart-course-3",
+              "label": "末端上揚",
+              "tone": "good",
+              "topics": [
+                "love",
+                "character"
+              ],
+              "reading": "天紋抬升有感情願意外露、樂於回應的取象。想照顧彼此時，可先問對方當下需要陪伴、傾聽或具體協助。"
+            },
+            {
+              "id": "heart-course-4",
+              "label": "平直而短",
+              "tone": "neutral",
+              "topics": [
+                "love",
+                "character"
+              ],
+              "reading": "短直天紋常解作重界線、情緒表達簡明。相處上遇到誤會，可以直說哪件事讓自己不舒服，再一起討論具體改法。"
+            }
+          ]
+        },
+        {
+          "id": "heart-marks",
+          "name": "感情線・特殊紋",
+          "where": "留意天紋末端分岔與線旁附屬細紋。",
+          "region": "heart",
+          "select": "many",
+          "options": [
+            {
+              "id": "heart-marks-1",
+              "label": "分岔",
+              "tone": "good",
+              "topics": [
+                "love",
+                "family"
+              ],
+              "reading": "天紋上方分出數支，在傳統常取能顧到理想和日常之象。有不同需求時，可各提一項最在意的安排，再一起擬定做法。"
+            },
+            {
+              "id": "heart-marks-2",
+              "label": "島紋",
+              "tone": "caution",
+              "topics": [
+                "love",
+                "family"
+              ],
+              "reading": "天紋小島多被讀作情感有反覆牽掛。若有同一個議題常談不清，可約定相對安靜的時間，把各自在意的事情一次說完。"
+            },
+            {
+              "id": "heart-marks-3",
+              "label": "鎖鏈",
+              "tone": "caution",
+              "topics": [
+                "love",
+                "family"
+              ],
+              "reading": "串珠狀天紋常配情緒細膩、對互動敏感。若一句話反覆掛心，可直接確認對方的意思，讓想像和已知情況分開。"
+            },
+            {
+              "id": "heart-marks-4",
+              "label": "細紋多",
+              "tone": "neutral",
+              "topics": [
+                "love",
+                "family"
+              ],
+              "reading": "天紋旁小支線較多在手相裡常象徵情分廣、在意周遭反應。可以先確認哪些關係需要優先維護，也讓自己有獨處的時間。"
+            }
+          ]
+        },
+        {
+          "id": "simian",
+          "name": "斷掌",
+          "where": "同看智慧線與感情線是否合成一道長橫紋。",
+          "region": "head",
+          "select": "one",
+          "options": [
+            {
+              "id": "simian-1",
+              "label": "無",
+              "tone": "neutral",
+              "topics": [
+                "character",
+                "love"
+              ],
+              "reading": "天紋與人紋分明是常見掌相，相法分別以兩道主線談情感與思路。可比較自己在工作和親近關係中是否採取不同的表達方式。"
+            },
+            {
+              "id": "simian-2",
+              "label": "完全斷掌（智慧線與感情線合一）",
+              "tone": "neutral",
+              "topics": [
+                "character",
+                "love"
+              ],
+              "reading": "兩大橫紋合一，俗稱斷掌，傳統多取想法與感情投入集中之意。若對議題很有立場，可在回應前先確認別人怎麼理解。"
+            },
+            {
+              "id": "simian-3",
+              "label": "半斷掌",
+              "tone": "neutral",
+              "topics": [
+                "character",
+                "love"
+              ],
+              "reading": "主紋似相接而仍有支線分出，常稱半斷掌，讀作有主見且會視情境調整。遇到異議時，可以先聽對方最在意哪一點。"
+            },
+            {
+              "id": "simian-4",
+              "label": "悉尼線",
+              "tone": "neutral",
+              "topics": [
+                "character",
+                "love"
+              ],
+              "reading": "悉尼線指延長到小指側掌緣的智慧線，感情線仍可分辨。掌相常以長人紋象徵思慮周密，重大決定可訂一個收束時間。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "minor-lines",
+      "name": "輔助線",
+      "intro": "輔助線深淺與位置差異較大，先看大方向再看支紋。",
+      "parts": [
+        {
+          "id": "fate-course",
+          "name": "事業線（玉柱紋）",
+          "where": "掌心往中指下方的縱線。",
+          "region": "fate",
+          "select": "one",
+          "options": [
+            {
+              "id": "fate-course-1",
+              "label": "明顯清晰",
+              "tone": "good",
+              "topics": [
+                "career"
+              ],
+              "reading": "玉柱紋從掌中清楚向上，在相法取職志明確、能長期積累之意。可按階段留下工作成果，往後更容易看清自己的軌跡。"
+            },
+            {
+              "id": "fate-course-2",
+              "label": "淡弱或斷續",
+              "tone": "caution",
+              "topics": [
+                "career"
+              ],
+              "reading": "玉柱紋斷續常被解作方向有數次調整。遇到職務變動，可以先記下每段累積的技能，找出哪些能力能帶到新角色。"
+            },
+            {
+              "id": "fate-course-3",
+              "label": "不明顯或沒有",
+              "tone": "neutral",
+              "topics": [
+                "career"
+              ],
+              "reading": "玉柱紋少見時，傳統通常兼看掌形和人紋，將職務路徑視為較有彈性。可以從曾做成的事情找出反覆出現的興趣。"
+            },
+            {
+              "id": "fate-course-4",
+              "label": "由月丘向上",
+              "tone": "neutral",
+              "topics": [
+                "career"
+              ],
+              "reading": "事業線由月丘起，在西式掌相常配外界資源與人脈。做需要跨組合作的工作時，可約定聯繫節奏，讓支援更容易接續。"
+            }
+          ]
+        },
+        {
+          "id": "sun-course",
+          "name": "太陽線",
+          "where": "無名指下方朝太陽丘的縱線。",
+          "region": "sun",
+          "select": "one",
+          "options": [
+            {
+              "id": "sun-course-1",
+              "label": "明顯清晰",
+              "tone": "good",
+              "topics": [
+                "career",
+                "wealth"
+              ],
+              "reading": "太陽線清楚常取作品獲賞識、才藝逐步被看見之意。可有規律地整理作品和回饋，讓長期投入留下具體記錄。"
+            },
+            {
+              "id": "sun-course-2",
+              "label": "淡弱或斷續",
+              "tone": "neutral",
+              "topics": [
+                "career",
+                "wealth"
+              ],
+              "reading": "太陽線斷續在掌相裡常象徵肯定時多時少。若作品需要時間養成，可替自己訂能掌握的進度，並向熟悉領域的人請教。"
+            },
+            {
+              "id": "sun-course-3",
+              "label": "不明顯或沒有",
+              "tone": "neutral",
+              "topics": [
+                "career",
+                "wealth"
+              ],
+              "reading": "未見太陽線時，相法仍會參照太陽丘和主線來談表現方式。可試著把完成的事寫成簡短紀錄，看看自己偏好的呈現方式。"
+            },
+            {
+              "id": "sun-course-4",
+              "label": "多條短線",
+              "tone": "neutral",
+              "topics": [
+                "career",
+                "wealth"
+              ],
+              "reading": "太陽丘上有數道細線，傳統常取才趣多樣，有多個可發揮方向。忙碌時可先集中一項作品做完，讓其他點子各有留存。"
+            }
+          ]
+        },
+        {
+          "id": "health-course",
+          "name": "健康線（水星線）",
+          "where": "從掌下部斜向小指下方的細線。",
+          "region": "health",
+          "select": "one",
+          "options": [
+            {
+              "id": "health-course-1",
+              "label": "明顯清晰",
+              "tone": "neutral",
+              "topics": [
+                "health"
+              ],
+              "reading": "水星線在西式掌相也稱健康線，清楚者常被取作能留心日常節奏。可透過實際睡眠與活動記錄，了解自己何時需要休息。"
+            },
+            {
+              "id": "health-course-2",
+              "label": "淡弱或斷續",
+              "tone": "caution",
+              "topics": [
+                "health"
+              ],
+              "reading": "水星線時隱時現，傳統有作息易被外務打亂的讀法。可以把固定用餐和休息排入行程，逐步調整容易過度忙碌的時段。"
+            },
+            {
+              "id": "health-course-3",
+              "label": "不明顯或沒有",
+              "tone": "neutral",
+              "topics": [
+                "health"
+              ],
+              "reading": "古今相法對水星線看法不一，常把無線解為掌底紋理單純。觀察日常體力時，以自己實際的感受和生活記錄為準。"
+            },
+            {
+              "id": "health-course-4",
+              "label": "線多彎曲",
+              "tone": "caution",
+              "topics": [
+                "health"
+              ],
+              "reading": "沿水星丘上行的線若彎折較多，在掌相裡常拿來比喻生活步調多變。可試著找出一天中適合固定下來的休息時段。"
+            }
+          ]
+        },
+        {
+          "id": "marriage-course",
+          "name": "婚姻線",
+          "where": "小指根部與感情線之間的掌側短橫線。",
+          "region": "marriage",
+          "select": "one",
+          "options": [
+            {
+              "id": "marriage-course-1",
+              "label": "明顯清晰",
+              "tone": "good",
+              "topics": [
+                "love"
+              ],
+              "reading": "掌側有一條清楚短紋，舊說常以此取重視長久情分之象。若有伴侶，可以一起確認對承諾與生活安排的期待。"
+            },
+            {
+              "id": "marriage-course-2",
+              "label": "淡弱或斷續",
+              "tone": "neutral",
+              "topics": [
+                "love"
+              ],
+              "reading": "掌側短紋淡弱，在部分掌相說法中常取感情表態較含蓄。相談時可以用具體例子說明自己的感受，減少彼此猜測。"
+            },
+            {
+              "id": "marriage-course-3",
+              "label": "不明顯或沒有",
+              "tone": "neutral",
+              "topics": [
+                "love"
+              ],
+              "reading": "婚姻線很淡時，掌相也會合看天紋和掌側紋勢。談關係可先回到相處經驗，看看什麼樣的分工和節奏適合彼此。"
+            },
+            {
+              "id": "marriage-course-4",
+              "label": "末端分岔",
+              "tone": "caution",
+              "topics": [
+                "love"
+              ],
+              "reading": "婚姻線尾部岔開，古法多取伴侶步調分歧的象。若日常安排常有拉扯，可把各自難以更動的時段先說清，再協調重疊時間。"
+            }
+          ]
+        },
+        {
+          "id": "girdle-course",
+          "name": "金星帶",
+          "where": "感情線上方，橫跨中指與無名指根下的弧線。",
+          "region": "girdle",
+          "select": "one",
+          "options": [
+            {
+              "id": "girdle-course-1",
+              "label": "明顯清晰",
+              "tone": "neutral",
+              "topics": [
+                "love",
+                "character"
+              ],
+              "reading": "金星帶弧形清楚，在西式掌相常配審美敏銳與情感細緻。欣賞音樂或創作時可以留意哪些質感能讓自己放鬆。"
+            },
+            {
+              "id": "girdle-course-2",
+              "label": "淡弱或斷續",
+              "tone": "neutral",
+              "topics": [
+                "love",
+                "character"
+              ],
+              "reading": "金星帶斷續常用來形容感受隨氣氛起伏。需要回應別人的情緒時，可以先確認自己有多少餘裕，再決定介入的程度。"
+            },
+            {
+              "id": "girdle-course-3",
+              "label": "不明顯或沒有",
+              "tone": "neutral",
+              "topics": [
+                "love",
+                "character"
+              ],
+              "reading": "沒有明顯金星帶是常見形態，部分相法取情緒表達較直接之意。和親友談感受時，可以用一件日常小事作為開頭。"
+            },
+            {
+              "id": "girdle-course-4",
+              "label": "雙弧交疊",
+              "tone": "caution",
+              "topics": [
+                "love",
+                "character"
+              ],
+              "reading": "金星帶疊成兩弧，舊說往往取感受強、容易掛念細節。社交密集時可替自己留下短暫安靜時間，整理哪些事情值得回應。"
+            }
+          ]
+        },
+        {
+          "id": "wrist-course",
+          "name": "手頸線",
+          "where": "掌根與前臂交界的腕部橫紋。",
+          "region": "wrist",
+          "select": "one",
+          "options": [
+            {
+              "id": "wrist-course-1",
+              "label": "明顯清晰",
+              "tone": "good",
+              "topics": [
+                "health",
+                "wealth"
+              ],
+              "reading": "手頸線又叫腕紋，傳統喜見連貫清晰，取生活根基穩妥之象。可把規律作息與基本生活安排當作長期積累來看。"
+            },
+            {
+              "id": "wrist-course-2",
+              "label": "淡弱或斷續",
+              "tone": "neutral",
+              "topics": [
+                "health",
+                "wealth"
+              ],
+              "reading": "腕部橫紋斷續，古法有根基要靠後天整理的說法。若近期行程紛雜，可先把固定收支和每週休整時間寫成清單。"
+            },
+            {
+              "id": "wrist-course-3",
+              "label": "不明顯或沒有",
+              "tone": "neutral",
+              "topics": [
+                "health",
+                "wealth"
+              ],
+              "reading": "腕紋很淡時，觀手可以稍微放鬆手腕，在自然光下再看。相法也會參照掌根厚薄，將這類紋形理解為日常習慣有調整空間。"
+            },
+            {
+              "id": "wrist-course-4",
+              "label": "首線向掌心拱起",
+              "tone": "neutral",
+              "topics": [
+                "health",
+                "wealth"
+              ],
+              "reading": "首道腕紋向掌心拱起，舊相法有根基起伏的取象。可把它當作整理生活節奏的契機，挑一項最容易維持的習慣開始。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mounts",
+      "name": "掌丘",
+      "intro": "掌丘採西式名稱，宮位標示依本圖對照。以放鬆時的形態作比較。",
+      "parts": [
+        {
+          "id": "venus-mount",
+          "name": "金星丘（艮宮）",
+          "where": "生命線內側的拇指根部肉墊。",
+          "region": "venus",
+          "select": "one",
+          "options": [
+            {
+              "id": "venus-mount-1",
+              "label": "飽滿隆起",
+              "tone": "good",
+              "topics": [
+                "love",
+                "health"
+              ],
+              "reading": "金星丘豐厚多取親和、愛照顧與樂於活動之意。安排聚會時，也可為自己留一段休息，讓熱心能維持得久一些。"
+            },
+            {
+              "id": "venus-mount-2",
+              "label": "平坦適中",
+              "tone": "neutral",
+              "topics": [
+                "love",
+                "health"
+              ],
+              "reading": "金星丘平和在相法配情感和活動量有節制。陪伴親友時，可以挑一個自己能穩定投入的方式，建立舒適的互動節奏。"
+            },
+            {
+              "id": "venus-mount-3",
+              "label": "凹陷薄弱",
+              "tone": "caution",
+              "topics": [
+                "love",
+                "health"
+              ],
+              "reading": "金星丘薄常被讀作情感收斂或偏好安靜。要向親友表達關心，可以用短訊或一起做一件小事，按自己的步調來。"
+            },
+            {
+              "id": "venus-mount-4",
+              "label": "有雜紋或十字紋",
+              "tone": "caution",
+              "topics": [
+                "love",
+                "health"
+              ],
+              "reading": "艮宮肉墊若有雜紋，舊說常聯想到人情牽絆多。答應替人分擔之前，可以先看看自己的時間，再約一個能做到的範圍。"
+            }
+          ]
+        },
+        {
+          "id": "jupiter-mount",
+          "name": "木星丘（巽宮）",
+          "where": "食指根部下方。",
+          "region": "jupiter",
+          "select": "one",
+          "options": [
+            {
+              "id": "jupiter-mount-1",
+              "label": "飽滿隆起",
+              "tone": "good",
+              "topics": [
+                "career",
+                "character"
+              ],
+              "reading": "木星丘隆起常被取作志向明白、願意主事，在分工場合也有帶頭之意。可試著聽完每人的想法，再整合成共同計畫。"
+            },
+            {
+              "id": "jupiter-mount-2",
+              "label": "平坦適中",
+              "tone": "neutral",
+              "topics": [
+                "career",
+                "character"
+              ],
+              "reading": "巽宮適中常解作有進取心又能與人配合。接下任務時可列出最想達成的兩件事，談清各自可決定的範圍。"
+            },
+            {
+              "id": "jupiter-mount-3",
+              "label": "凹陷薄弱",
+              "tone": "caution",
+              "topics": [
+                "career",
+                "character"
+              ],
+              "reading": "木星丘低平在西式掌相常配較少爭先、喜歡安靜做事。若想增加主動性，可以由自己熟悉的一項小任務練習主持。"
+            },
+            {
+              "id": "jupiter-mount-4",
+              "label": "有雜紋或十字紋",
+              "tone": "caution",
+              "topics": [
+                "career",
+                "character"
+              ],
+              "reading": "木星丘有十字在部分相法取人情機緣，多雜紋則常讀成主事牽制多。與人共事前可先釐清責任和決策程序，再開始推進。"
+            }
+          ]
+        },
+        {
+          "id": "saturn-mount",
+          "name": "土星丘（離宮左）",
+          "where": "中指根部下方。",
+          "region": "saturn",
+          "select": "one",
+          "options": [
+            {
+              "id": "saturn-mount-1",
+              "label": "飽滿隆起",
+              "tone": "good",
+              "topics": [
+                "character",
+                "career"
+              ],
+              "reading": "土星丘高在西式掌相配沉靜、耐得住長期工作。若一項任務需要細查，可安排無干擾的時段，並保留交叉核對的機會。"
+            },
+            {
+              "id": "saturn-mount-2",
+              "label": "平坦適中",
+              "tone": "neutral",
+              "topics": [
+                "character",
+                "career"
+              ],
+              "reading": "土星丘平坦適中常象徵審慎與行動步調穩定。遇到難題時，可以先排出可完成的小步驟，逐項核對進度。"
+            },
+            {
+              "id": "saturn-mount-3",
+              "label": "凹陷薄弱",
+              "tone": "caution",
+              "topics": [
+                "character",
+                "career"
+              ],
+              "reading": "丘低常被讀作喜歡變化，對耗時而單調的工作較難久坐。可以設短時段集中完成一部分，完成後再起身活動。"
+            },
+            {
+              "id": "saturn-mount-4",
+              "label": "有雜紋或十字紋",
+              "tone": "caution",
+              "topics": [
+                "character",
+                "career"
+              ],
+              "reading": "離宮左方有雜紋，舊說有操心、思慮打結的取象。若同一件事反覆推敲，可寫下眼下能決定的部分和仍待確認的事項。"
+            }
+          ]
+        },
+        {
+          "id": "apollo-mount",
+          "name": "太陽丘（離宮）",
+          "where": "無名指根部下方。",
+          "region": "apollo",
+          "select": "one",
+          "options": [
+            {
+              "id": "apollo-mount-1",
+              "label": "飽滿隆起",
+              "tone": "good",
+              "topics": [
+                "career",
+                "character"
+              ],
+              "reading": "太陽丘豐滿常與審美、表現和作品受重視相連。可選一項喜歡的作品定期展示，透過實際回饋細修風格與技巧。"
+            },
+            {
+              "id": "apollo-mount-2",
+              "label": "平坦適中",
+              "tone": "neutral",
+              "topics": [
+                "career",
+                "character"
+              ],
+              "reading": "離宮肉墊適中，掌相取表達與做事能相配。想推介自己的成果時，可以先整理最能說明實際成效的一個例子。"
+            },
+            {
+              "id": "apollo-mount-3",
+              "label": "凹陷薄弱",
+              "tone": "caution",
+              "topics": [
+                "career",
+                "character"
+              ],
+              "reading": "太陽丘凹薄在掌相常配較少主動展現。想讓合作夥伴看見付出時，可以用短短幾句交代完成的部分與下一步。"
+            },
+            {
+              "id": "apollo-mount-4",
+              "label": "有雜紋或十字紋",
+              "tone": "caution",
+              "topics": [
+                "career",
+                "character"
+              ],
+              "reading": "太陽丘有十字、雜紋時，舊說常聯想外界評價牽動心情。可以挑選熟悉工作內容的人請益，再決定哪些意見適合採用。"
+            }
+          ]
+        },
+        {
+          "id": "mercury-mount",
+          "name": "水星丘（坤宮）",
+          "where": "小指根部下方。",
+          "region": "mercury",
+          "select": "one",
+          "options": [
+            {
+              "id": "mercury-mount-1",
+              "label": "飽滿隆起",
+              "tone": "good",
+              "topics": [
+                "career",
+                "wealth"
+              ],
+              "reading": "水星丘隆起在西式掌相配善交涉、反應活絡。議定價格或期限時，可把談妥的條件重述一遍，讓對方有機會確認。"
+            },
+            {
+              "id": "mercury-mount-2",
+              "label": "平坦適中",
+              "tone": "neutral",
+              "topics": [
+                "career",
+                "wealth"
+              ],
+              "reading": "水星丘適中多取說話和做事都講究分寸。合作前把需求與限制一併提出，有助於把掌相所說的溝通力落在日常。"
+            },
+            {
+              "id": "mercury-mount-3",
+              "label": "凹陷薄弱",
+              "tone": "caution",
+              "topics": [
+                "career",
+                "wealth"
+              ],
+              "reading": "坤宮較薄常被解作言語保留、喜歡靠實績交代。需要介紹服務時，可先準備常見問題及簡單案例，降低臨場負擔。"
+            },
+            {
+              "id": "mercury-mount-4",
+              "label": "有雜紋或十字紋",
+              "tone": "caution",
+              "topics": [
+                "career",
+                "wealth"
+              ],
+              "reading": "水星丘雜紋多在傳統裡常配交易或溝通往來繁複。碰到口頭承諾多的情形，可以彙整每項期限與款項，再交由雙方確認。"
+            }
+          ]
+        },
+        {
+          "id": "luna-mount",
+          "name": "月丘（乾宮）",
+          "where": "掌外緣靠近腕部的肉墊。",
+          "region": "luna",
+          "select": "one",
+          "options": [
+            {
+              "id": "luna-mount-1",
+              "label": "飽滿隆起",
+              "tone": "good",
+              "topics": [
+                "character"
+              ],
+              "reading": "月丘鼓起多取想像、感受和遠遊興趣。可透過旅行筆記或散步記錄保存印象，替豐富聯想找一個具體的出口。"
+            },
+            {
+              "id": "luna-mount-2",
+              "label": "平坦適中",
+              "tone": "neutral",
+              "topics": [
+                "character"
+              ],
+              "reading": "乾宮平和在掌相裡常解作既能想像也能安住日常。靈感出現時，可以先記一句，等有空再把它發展成可實作的點子。"
+            },
+            {
+              "id": "luna-mount-3",
+              "label": "凹陷薄弱",
+              "tone": "caution",
+              "topics": [
+                "character"
+              ],
+              "reading": "月丘較薄常用來形容處理事務偏實際、習慣依已知經驗。若要開拓想法，可參觀陌生展覽或聽一位不同領域的人分享。"
+            },
+            {
+              "id": "luna-mount-4",
+              "label": "有雜紋或十字紋",
+              "tone": "caution",
+              "topics": [
+                "character"
+              ],
+              "reading": "月丘見雜紋，西式相法常用來談想像繁多、易受周遭氛圍牽動。若思緒塞滿，可先把能立刻處理的事寫下再逐一完成。"
+            }
+          ]
+        },
+        {
+          "id": "mars-first",
+          "name": "第一火星丘（震宮）",
+          "where": "虎口下方，生命線起段內側。",
+          "region": "mars1",
+          "select": "one",
+          "options": [
+            {
+              "id": "mars-first-1",
+              "label": "飽滿隆起",
+              "tone": "good",
+              "topics": [
+                "character"
+              ],
+              "reading": "第一火星丘豐隆在西式掌相配行動勇氣與迎難意願。遇到需要挺身處理的場合，可先確認安全範圍和能一起分擔的人。"
+            },
+            {
+              "id": "mars-first-2",
+              "label": "平坦適中",
+              "tone": "neutral",
+              "topics": [
+                "character"
+              ],
+              "reading": "震宮平和多取敢做也能審勢之意。碰到臨時任務，可先問清何時必須完成、誰能支援，再以穩定步調行動。"
+            },
+            {
+              "id": "mars-first-3",
+              "label": "凹陷薄弱",
+              "tone": "caution",
+              "topics": [
+                "character"
+              ],
+              "reading": "第一火星丘偏薄常被解作遇衝突先避鋒芒。需要據理爭取時，可先把具體要求寫下，再約一段平靜的對話時間。"
+            },
+            {
+              "id": "mars-first-4",
+              "label": "有雜紋或十字紋",
+              "tone": "caution",
+              "topics": [
+                "character"
+              ],
+              "reading": "震宮雜紋多，舊法常取反應急或臨時事件頻繁。當現場意見很多時，可以先用一句話確認眼前共同要解決的問題。"
+            }
+          ]
+        },
+        {
+          "id": "mars-second",
+          "name": "第二火星丘（兌宮）",
+          "where": "掌外緣中央，水星丘與月丘之間。",
+          "region": "mars2",
+          "select": "one",
+          "options": [
+            {
+              "id": "mars-second-1",
+              "label": "飽滿隆起",
+              "tone": "good",
+              "topics": [
+                "character",
+                "family"
+              ],
+              "reading": "第二火星丘豐厚常取守得住立場、抵受壓力的象。遇到長期協作，可以定期檢查承諾是否仍在每個人能力範圍內。"
+            },
+            {
+              "id": "mars-second-2",
+              "label": "平坦適中",
+              "tone": "neutral",
+              "topics": [
+                "character",
+                "family"
+              ],
+              "reading": "兌宮適中在掌相裡多配能忍也能調整。若親友意見不同，可先保留可共行的一部分，待適當時機再討論其餘安排。"
+            },
+            {
+              "id": "mars-second-3",
+              "label": "凹陷薄弱",
+              "tone": "caution",
+              "topics": [
+                "character",
+                "family"
+              ],
+              "reading": "第二火星丘薄常被讀作不喜歡長時間應付緊張。面對持續爭執時，可約好暫停與再談的時間，讓雙方都能整理心情。"
+            },
+            {
+              "id": "mars-second-4",
+              "label": "有雜紋或十字紋",
+              "tone": "caution",
+              "topics": [
+                "character",
+                "family"
+              ],
+              "reading": "兌宮雜紋多在舊說常指拉扯久、耗費耐心。談判或家務協調時，可以設定每次只談一個主題，談過之後留下簡單紀錄。"
+            }
+          ]
+        },
+        {
+          "id": "plain-mount",
+          "name": "掌心明堂",
+          "where": "手掌中央，各丘之間。",
+          "region": "plain",
+          "select": "one",
+          "options": [
+            {
+              "id": "plain-mount-1",
+              "label": "凹陷",
+              "tone": "neutral",
+              "topics": [
+                "wealth",
+                "character"
+              ],
+              "reading": "掌心明堂凹陷，在中式手相有「掌心藏水」的聚蓄取象。可藉此回顧自己的收支習慣，看看儲蓄目標和實際數字是否一致。"
+            },
+            {
+              "id": "plain-mount-2",
+              "label": "平坦適中",
+              "tone": "neutral",
+              "topics": [
+                "wealth",
+                "character"
+              ],
+              "reading": "掌心明堂平整在傳統多取收放平衡。若手邊資源有限，可以分清固定開銷、日常花用和想累積的部分，再調整各自比例。"
+            },
+            {
+              "id": "plain-mount-3",
+              "label": "飽滿隆起",
+              "tone": "neutral",
+              "topics": [
+                "wealth",
+                "character"
+              ],
+              "reading": "掌心明堂隆起在中式相法常取外務多、資源流轉快。接下新事務時，宜先核對必需的時間、費用與可動用的餘裕。"
+            },
+            {
+              "id": "plain-mount-4",
+              "label": "有雜紋或十字紋",
+              "tone": "caution",
+              "topics": [
+                "wealth",
+                "character"
+              ],
+              "reading": "明堂雜紋或十字常被解作事務交纏、資源往來頻繁。若同時處理多筆款項，可按到期日排序並留下查找方便的紀錄。"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

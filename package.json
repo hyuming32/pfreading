@@ -1,0 +1,14 @@
+{
+  "name": "pfreading",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "手相面相查詢：純離線單檔網頁",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node test.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

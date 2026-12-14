@@ -1,0 +1,251 @@
+import { KB, TOPIC_NAMES, partsByRegion, readFeatures } from "./engine.mjs";
+
+export const xiangfaState = { domain: "palm", palm: {}, face: {}, focus: null };
+export const esc = (value) => String(value).replace(/[&<>"']/g, (character) => ({
+  "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+})[character]);
+
+const toneNames = { good: "順勢", neutral: "平常", caution: "留意" };
+const palmOutline = "M125 479 L122 417 Q97 389 73 346 L30 269 Q19 248 34 238 Q47 227 65 245 L111 288 L93 131 Q90 109 107 105 Q124 101 131 121 L156 218 L148 62 Q147 39 167 37 Q185 37 189 59 L205 208 L214 82 Q216 60 234 62 Q251 64 251 86 L249 219 L271 131 Q277 111 294 117 Q309 122 305 143 L289 256 Q287 280 293 315 Q305 370 260 416 L255 479 Z";
+const faceOutline = "M68 148 C48 60 101 23 180 23 C259 23 312 60 292 148 L284 250 Q274 321 235 353 Q208 383 180 388 Q152 383 125 353 Q86 321 76 250 Z";
+const palmHills = [
+  ["venus", "金星丘", 143, 329, 26, 39], ["jupiter", "木星丘", 144, 235, 20, 15],
+  ["saturn", "土星丘", 191, 225, 19, 13], ["apollo", "太陽丘", 235, 235, 19, 13],
+  ["mercury", "水星丘", 276, 245, 17, 13], ["luna", "月丘", 258, 371, 25, 29],
+  ["mars1", "一火星丘", 105, 275, 24, 13], ["mars2", "二火星丘", 263, 313, 28, 14],
+  ["plain", "明堂", 192, 334, 19, 16],
+];
+const palmLines = [
+  ["life", "生命線", "M126 266 C181 284 184 354 160 411", 144, 403],
+  ["head", "智慧線", "M128 271 Q186 276 241 345", 211, 315],
+  ["heart", "感情線", "M290 269 Q225 300 157 252", 209, 270],
+  ["fate", "事業線", "M186 425 Q200 371 196 299", 197, 401],
+  ["sun", "太陽線", "M214 381 Q231 348 234 306", 220, 362],
+  ["health", "水星線", "M221 431 Q242 385 279 330", 268, 348],
+  ["marriage", "婚姻線", "M277 256 L290 253", 321, 259],
+  ["girdle", "金星帶", "M180 242 Q212 273 255 249", 210, 249],
+  ["wrist", "手頸線", "M126 441 Q177 456 257 440 M126 458 Q177 470 256 456", 183, 438],
+];
+const facePalaces = [
+  ["yintang", "印堂", 180, 151, 16, 11], ["nosetip", "鼻準", 180, 247, 17, 10],
+  ["tianzhai", "田宅", 226, 168, 19, 8], ["leitang", "淚堂", 225, 196, 19, 8],
+  ["nupu", "奴僕", 124, 333, 18, 10], ["yuwei", "魚尾", 265, 188, 15, 10],
+  ["shangen", "山根", 180, 183, 15, 10], ["yima", "驛馬", 256, 103, 17, 11],
+  ["guanlu", "官祿", 180, 115, 17, 10], ["tiancang", "天倉", 248, 133, 17, 10],
+  ["riyue", "日月角", 151, 82, 20, 10],
+];
+const moleDots = [
+  ["forehead", [
+    ["yintang", 165, 162], ["guanlu", 196, 103], ["brow", 130, 155], ["browtail", 111, 160],
+    ["hairline", 211, 65], ["temple", 258, 82],
+  ]],
+  ["eyes", [
+    ["yuwei", 266, 205], ["leitang", 214, 208], ["cheekbone", 262, 225], ["inner-eye", 157, 187],
+    ["eyelid", 130, 172], ["cheek", 107, 248],
+  ]],
+  ["nose-mouth", [
+    ["shangen", 175, 201], ["nosetip", 179, 257], ["nostril", 157, 250], ["philtrum", 182, 273],
+    ["lip", 181, 293], ["mouthcorner", 222, 295],
+  ]],
+  ["ear-jaw", [
+    ["chin", 181, 355], ["earlobe", 71, 228], ["helix", 61, 164], ["jaw", 239, 330],
+    ["tragus", 288, 195], ["earback", 309, 212],
+  ]],
+];
+
+function renderAtlas(domain, focus) {
+  const target = (region, label, content, alias = region) => `<g role="button" tabindex="0"
+    aria-label="${esc(label)}" aria-pressed="${focus === region}" data-xf-region="${esc(region)}"
+    data-xf-part-region="${esc(alias)}"><title>${esc(label)}</title>${content}</g>`;
+  const labelAt = (label, x, y) => `<text x="${esc(x)}" y="${esc(y)}">${esc(label)}</text>`;
+  const areas = (entries) => entries.map(([region, label, x, y, rx, ry]) =>
+    target(region, label, `<ellipse class="xf-area" cx="${esc(x)}" cy="${esc(y)}" rx="${esc(rx)}" ry="${esc(ry)}"/>${labelAt(label, x, y + 4)}`)).join("");
+  const line = (path, kind) => `<path class="xf-hit" d="${esc(path)}"/><path class="xf-${esc(kind)}" d="${esc(path)}"/>`;
+
+  if (domain === "palm") {
+    return `<svg viewBox="0 0 355 495" aria-label="右手掌圖鑑">
+      ${target("shape", "手型", `<path class="xf-outline" d="${palmOutline}"/>${labelAt("手型", 190, 483)}`)}
+      ${areas([["fingers", "四指", 185, 143, 25, 17], ["thumb", "拇指", 52, 270, 26, 18]])}
+      ${areas(palmHills)}
+      ${palmLines.map(([region, label, path, x, y], index) =>
+        target(region, label, line(path, index < 3 ? "major-line" : "minor-line") + labelAt(label, x, y))).join("")}
+    </svg>`;
+  }
+
+  const faceFeatures = [
+    ["ears", "耳", "M69 150 C38 137 38 178 51 213 Q59 240 78 224 M291 150 C322 137 322 178 309 213 Q301 240 282 224", 43, 197],
+    ["brows", "眉", "M103 153 Q124 143 153 153 M207 153 Q236 143 257 153", 93, 151],
+    ["eyes", "眼", "M106 184 Q131 168 154 185 Q130 198 106 184 M206 185 Q229 168 254 184 Q230 198 206 185", 93, 193],
+    ["nose", "鼻", "M172 190 L155 234 Q180 258 205 234 L188 190", 214, 238],
+    ["mouth", "口", "M145 297 Q166 282 180 290 Q194 282 215 297 Q180 322 145 297 Z M145 297 Q180 303 215 297", 232, 299],
+  ];
+  return `<svg viewBox="0 0 360 400" aria-label="正面臉型圖鑑">
+    <path class="xf-outline" d="${faceOutline}"/>
+    <path class="xf-feature-line" d="M73 113 Q95 70 128 69 Q157 69 180 51 Q203 69 232 69 Q265 70 287 113"/>
+    <path class="xf-divider" d="M29 156 H331 M29 248 H331"/>
+    ${areas([["upper", "上停", 35, 105, 24, 14], ["middle", "中停", 35, 238, 24, 14], ["lower", "下停", 35, 315, 24, 14]])}
+    ${faceFeatures.map(([region, label, path, x, y]) =>
+      target(region, label, line(path, "feature-line") + labelAt(label, x, y))).join("")}
+    <circle class="xf-pupil" cx="131" cy="184" r="5"/><circle class="xf-pupil" cx="229" cy="184" r="5"/>
+    ${areas(facePalaces)}
+    ${moleDots.map(([group, dots]) => dots.map(([id, x, y], index) => {
+      const region = `mole-${group}`;
+      const [part] = partsByRegion("face", region);
+      const label = part.options.find((option) => option.id === id).label;
+      return target(index === 0 ? region : `mole-${group}-${id}`, `${label}痣`,
+        `<circle class="xf-dot-hit" cx="${esc(x)}" cy="${esc(y)}" r="8"/><circle class="xf-dot" cx="${esc(x)}" cy="${esc(y)}" r="3.5"/>`, region);
+    }).join("")).join("")}
+  </svg>`;
+}
+
+function renderPart(part, selected, focused) {
+  const chosen = Array.isArray(selected) ? selected : [selected];
+  const single = part.select === "one";
+  const options = single ? [{ id: "", label: "未選／不確定" }, ...part.options] : part.options;
+  const active = part.options.some(({ id }) => id === chosen[0]) ? chosen[0] : "";
+  return `<fieldset class="xf-part" id="xf-part-${esc(part.id)}" tabindex="-1" data-xf-highlight="${focused}">
+    <legend>${esc(part.name)}</legend><p>${esc(part.where)}</p>
+    ${options.map(({ id, label }) => `<label class="xf-option">
+      <input id="xf-option-${esc(part.id)}-${esc(id)}" name="xf-${esc(part.id)}" data-xf-part="${esc(part.id)}"
+        type="${single ? "radio" : "checkbox"}" value="${esc(id)}" ${(single ? id === active : chosen.includes(id)) ? "checked" : ""}>
+      <span>${esc(label)}</span></label>`).join("")}
+    </fieldset>`;
+}
+
+function renderResults({ items, byTopic, disclaimer }) {
+  return `<section class="xf-results">
+    <p class="xf-disclaimer">${esc(disclaimer)}</p>
+    <h4>依部位逐條解讀</h4>
+    ${items.length ? `<ul class="xf-readings">${items.map((item) => `<li>
+      <strong>${esc(item.partName)} · ${esc(item.label)}</strong>
+      <span class="xf-tone xf-tone-${esc(item.tone)}">${esc(toneNames[item.tone])}</span>
+      <p>${esc(item.reading)}</p>
+    </li>`).join("")}</ul>` : "<p>請選擇至少一項觀察到的特徵，即可查看解讀。</p>"}
+    <h4>依主題彙整</h4>
+    <div class="xf-topics">${Object.entries(TOPIC_NAMES).map(([key, name]) => `<article>
+      <h5>${esc(name)}</h5>
+      ${byTopic[key].length ? `<ul>${byTopic[key].map((item) => {
+        const summary = item.reading.split("。")[0];
+        return `<li><strong>${esc(item.label)}</strong> · ${esc(summary)}。</li>`;
+      }).join("")}</ul>` : "<p>尚無相關選擇</p>"}
+    </article>`).join("")}</div>
+  </section>`;
+}
+
+export function renderXiangfa(state) {
+  const { domain, focus } = state;
+  const { title, groups, notes, school } = KB[domain];
+  const selections = state[domain];
+  const opened = state.open?.[domain] ?? [groups[0].id];
+  const result = readFeatures(domain, selections);
+  const focusRegion = state.partRegion ?? focus;
+  const selectedCount = (parts) => parts.reduce((count, part) => {
+    const selected = selections[part.id];
+    const ids = Array.isArray(selected) ? selected : [selected];
+    const eligible = part.select === "one" ? ids.slice(0, 1) : ids;
+    return count + part.options.filter(({ id }) => eligible.includes(id)).length;
+  }, 0);
+
+  return `<section class="xf-panel">
+    <p>依圖鑑辨認部位，選擇觀察到的特徵，即可查閱傳統相法解讀。</p>
+    <div class="xf-controls">
+      ${Object.entries(KB).map(([key, kb]) => `<button type="button" data-xf-domain="${esc(key)}" aria-pressed="${key === domain}">${esc(kb.title)}</button>`).join("")}
+      <button type="button" data-xf-clear>清除選擇</button>
+    </div>
+    <div class="xf-grid">
+      <figure class="xf-atlas">
+        <figcaption>${esc(title)}圖鑑 · ${domain === "palm" ? "右手掌心示意" : "正面示意，粉色圓點標示痣位"}</figcaption>
+        ${renderAtlas(domain, focus)}
+      </figure>
+      <div class="xf-groups">${groups.map((group) => `<details data-xf-group="${esc(group.id)}" ${opened.includes(group.id) ? "open" : ""}>
+        <summary>${esc(group.name)} <span>已選 ${esc(selectedCount(group.parts))} 項</span></summary>
+        <p>${esc(group.intro)}</p>
+        ${group.parts.map((part) => renderPart(part, selections[part.id], part.region === focusRegion)).join("")}
+      </details>`).join("")}</div>
+    </div>
+    ${renderResults(result)}
+    <details class="xf-notes" ${state.notesOpen?.[domain] ? "open" : ""}>
+      <summary>流派與觀察方式</summary>
+      <p>${esc(school)}</p><ul>${notes.map((note) => `<li>${esc(note)}</li>`).join("")}</ul>
+    </details>
+  </section>`;
+}
+
+function rememberDetails(panel, state) {
+  state.open ??= {};
+  state.notesOpen ??= {};
+  state.open[state.domain] = [...panel.querySelectorAll("[data-xf-group][open]")].map(({ dataset }) => dataset.xfGroup);
+  state.notesOpen[state.domain] = panel.querySelector(".xf-notes").open;
+}
+
+export function mountXiangfa(output, state) {
+  output.innerHTML = renderXiangfa(state);
+  const panel = output.querySelector(".xf-panel");
+  panel.addEventListener("toggle", (event) => {
+    if (output.contains(panel) && event.target.matches("details")) rememberDetails(panel, state);
+  }, true);
+  panel.addEventListener("keydown", (event) => {
+    const region = event.target.closest("[data-xf-region]");
+    if (region && [" ", "Enter"].includes(event.key)) {
+      event.preventDefault();
+      region.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+    }
+  });
+}
+
+export function handleXiangfaClick(event, state) {
+  const control = event.target.closest("[data-xf-domain], [data-xf-clear], [data-xf-region]");
+  if (!control) return false;
+  const panel = control.closest(".xf-panel");
+  rememberDetails(panel, state);
+  const { xfDomain, xfRegion, xfPartRegion } = control.dataset;
+
+  if (xfDomain) {
+    if (state.domain === xfDomain) return false;
+    state.domain = xfDomain;
+    state.focus = null;
+    state.partRegion = null;
+  } else if (xfRegion) {
+    state.focus = xfRegion;
+    state.partRegion = xfPartRegion;
+    const parts = partsByRegion(state.domain, xfPartRegion);
+    const groups = state.open[state.domain];
+    state.open[state.domain] = [...new Set([...groups, ...parts.map(({ groupId }) => groupId)])];
+    const first = parts[0];
+    if (first) queueMicrotask(() => {
+      const field = panel.ownerDocument.getElementById(`xf-part-${first.id}`);
+      field?.focus({ preventScroll: true });
+      field?.scrollIntoView({ block: "nearest" });
+    });
+    return true;
+  } else {
+    state[state.domain] = {};
+  }
+  queueMicrotask(() => {
+    const selector = xfDomain ? '[data-xf-domain][aria-pressed="true"]' : "[data-xf-clear]";
+    panel.ownerDocument.querySelector(selector)?.focus({ preventScroll: true });
+  });
+  return true;
+}
+
+export function handleXiangfaChange(event, state) {
+  const input = event.target.closest("input[data-xf-part]");
+  if (!input) return false;
+  const panel = input.closest(".xf-panel");
+  rememberDetails(panel, state);
+  const selections = state[state.domain];
+  const part = input.dataset.xfPart;
+  if (input.type === "checkbox") {
+    const selected = new Set(selections[part] ?? []);
+    if (input.checked) selected.add(input.value);
+    else selected.delete(input.value);
+    if (selected.size) selections[part] = [...selected];
+    else delete selections[part];
+  } else if (input.value) {
+    selections[part] = input.value;
+  } else {
+    delete selections[part];
+  }
+  queueMicrotask(() => panel.ownerDocument.getElementById(input.id)?.focus({ preventScroll: true }));
+  return true;
+}

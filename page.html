@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>手相面相查詢</title>
+<style>
+:root{color-scheme:dark;--bg:#131b28;--bar:#182332;--panel:#1b2939;--inner:#142131;--border:#3d5163;--fg:#f4ecd9;--muted:#b2c3cf;--gold:#e4c18b;--mint:#a6d4ca;--blue:#a6c6e7}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,"Segoe UI","Microsoft JhengHei",sans-serif}
+header{border-bottom:1px solid var(--border);background:var(--bar)}
+.bar,main{width:min(1290px,calc(100% - 64px));margin:auto}
+.bar{height:68px;display:flex;justify-content:space-between;align-items:center;gap:15px}
+.brand{font-size:24px;display:flex;align-items:center;gap:10px;letter-spacing:.04em}.brand b{color:var(--gold)}
+main{padding:36px 0 64px}h1,h2,h3,h4,h5,p{margin:0}h1{font-size:clamp(28px,4.5vw,44px);line-height:1.2}h3{font-size:22px;margin:18px 0 10px}h4{font-size:18px;margin:14px 0 8px}
+.lede{font-size:18px;margin:10px 0 24px;color:var(--muted)}.muted,small,.bar small{color:var(--muted)}
+.box{background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:24px 28px}
+input,select,button{font:inherit}
+button{color:var(--fg);border:1px solid var(--border);border-radius:9px;background:var(--inner);cursor:pointer;min-height:44px;padding:6px 14px}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+summary{cursor:pointer;font-weight:650}
+footer{margin-top:28px;color:var(--muted);font-size:14px}
+@media(max-width:850px){.bar,main{width:calc(100% - 32px)}.box{padding:18px}.bar small{display:none}}
+.xf-controls{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.xf-controls [aria-pressed="true"]{color:var(--gold);border-color:var(--gold)}
+.xf-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:14px;align-items:start}
+.xf-atlas,.xf-groups details,.xf-notes,.xf-topics article{margin:0;padding:12px;border:1px solid var(--border);border-radius:10px;background:var(--inner)}
+.xf-atlas figcaption{color:var(--muted);font-size:14px}
+.xf-atlas svg{display:block;width:100%;max-width:420px;margin:8px auto 0}
+.xf-atlas text{fill:var(--fg);font-size:12px;text-anchor:middle;paint-order:stroke;stroke:var(--inner);stroke-width:2px;stroke-linejoin:round}
+.xf-atlas [role=button],.xf-panel summary,.xf-option{cursor:pointer}
+.xf-outline{fill:var(--panel);stroke:var(--gold);stroke-width:2}
+.xf-area{fill:var(--blue);fill-opacity:.2;stroke:var(--blue)}
+.xf-major-line,.xf-minor-line,.xf-feature-line,.xf-divider,.xf-hit{fill:none;stroke-linecap:round}
+.xf-major-line{stroke:var(--mint);stroke-width:3}
+.xf-minor-line{stroke:var(--blue);stroke-width:2}
+.xf-feature-line{stroke:var(--gold);stroke-width:2}
+.xf-divider{stroke:var(--muted);stroke-dasharray:4 6;pointer-events:none}
+.xf-pupil{fill:var(--gold);pointer-events:none}
+.xf-hit{stroke:transparent;stroke-width:16}
+.xf-dot-hit{fill:transparent}
+.xf-dot{fill:#f0a6c7;stroke:var(--inner)}
+.xf-atlas [role=button]:is(:hover,:focus-visible,[aria-pressed=true]) :is(.xf-area,.xf-outline,.xf-major-line,.xf-minor-line,.xf-feature-line,.xf-dot){stroke:var(--gold);stroke-width:4}
+.xf-atlas [role=button]:is(:hover,:focus-visible,[aria-pressed=true]) text{fill:var(--gold)}
+.xf-groups{display:grid;gap:8px}
+.xf-groups summary span{color:var(--muted);font-size:13px;margin-inline-start:6px}
+.xf-groups details>p,.xf-part p{color:var(--muted);font-size:14px;margin:4px 0 8px}
+.xf-part{min-width:0;border:1px solid var(--border);border-radius:8px;margin:10px 0 0;padding:8px}
+.xf-part[data-xf-highlight=true]{border-color:var(--gold)}
+.xf-part legend{font-weight:700;padding:0 4px}
+.xf-option{display:flex;align-items:center;gap:8px;margin:0;padding:4px;font-size:15px;min-height:34px}
+.xf-option input[type=radio],.xf-option input[type=checkbox]{width:17px;height:17px;margin:0;flex:none;accent-color:var(--gold)}
+.xf-results{margin:16px 0}
+.xf-disclaimer{padding:10px 12px;border-inline-start:3px solid var(--gold);background:var(--inner);color:var(--gold)}
+.xf-readings{list-style:none;padding:0}
+.xf-readings li{padding:10px 0;border-bottom:1px solid var(--border)}
+.xf-readings p{margin:6px 0 0}
+.xf-tone{display:inline-block;border:1px solid currentColor;border-radius:99px;padding:0 6px;font-size:12px}
+.xf-tone-good{color:var(--mint)}.xf-tone-neutral{color:var(--blue)}.xf-tone-caution{color:var(--gold)}
+.xf-topics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,175px),1fr));gap:8px}
+.xf-topics h5,.xf-topics p{margin:0}.xf-topics ul{padding-inline-start:18px}
+@media(max-width:650px){.xf-grid{grid-template-columns:minmax(0,1fr)}}
+</style></head>
+<body>
+<header><div class="bar"><div class="brand"><b aria-hidden="true">✋</b> 手相面相查詢</div><small>純離線 · 資料不上傳</small></div></header>
+<main>
+<h1>手相面相查詢</h1>
+<p class="lede">對照圖鑑勾選你觀察到的掌紋與面部特徵，查閱傳統相書的白話解讀。</p>
+<div class="box" id="app"><noscript>此工具需要啟用 JavaScript。</noscript></div>
+<footer>內容整理自《神相全編》《麻衣相法》《柳莊相法》等傳統相書，僅供娛樂與文化參考。所有選擇只在本機瀏覽器運算，不會上傳任何資料。</footer>
+</main>
+<script>/*APP_BUNDLE*/</script>
+</body></html>
