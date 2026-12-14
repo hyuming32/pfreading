@@ -5,8 +5,8 @@ export const xiangfaState = {
   palm: {},
   face: {},
   focus: null,
-  atlasBg: "male38",
-  userPhoto: null,
+  atlasBg: { face: "male38", palm: "palmMale38" },
+  userPhoto: { face: null, palm: null },
   photoScale: 100,
   photoY: 0,
   lightbox: null,
@@ -24,6 +24,20 @@ const faceAtlasPresets = {
   male62: { label: "晚年 62歲", src: "assets/face/male-62.webp", x: -36, y: 14, w: 432, h: 395 },
   line: { label: "線條示意", src: null },
 };
+const palmAtlasPresets = {
+  palmMale38: { label: "男手 38歲", src: "assets/palm/palm-male-38.webp", x: 10, y: 12, w: 335, h: 502 },
+  palmFemale33: { label: "女手 33歲", src: "assets/palm/palm-female-33.webp", x: 10, y: 12, w: 335, h: 502 },
+  line: { label: "線條示意", src: null },
+};
+const atlasPresetsByDomain = { face: faceAtlasPresets, palm: palmAtlasPresets };
+const defaultAtlasBg = { face: "male38", palm: "palmMale38" };
+const atlasBox = { face: [360, 400], palm: [355, 495] };
+
+const getAtlasBg = (state, domain) => {
+  if (typeof state?.atlasBg === "string") return state.atlasBg;
+  return state?.atlasBg?.[domain] ?? defaultAtlasBg[domain];
+};
+const getUserPhoto = (state, domain) => (typeof state?.userPhoto === "string" ? state.userPhoto : state?.userPhoto?.[domain] ?? null);
 
 const palmOutline = "M125 479 L122 417 Q97 389 73 346 L30 269 Q19 248 34 238 Q47 227 65 245 L111 288 L93 131 Q90 109 107 105 Q124 101 131 121 L156 218 L148 62 Q147 39 167 37 Q185 37 189 59 L205 208 L214 82 Q216 60 234 62 Q251 64 251 86 L249 219 L271 131 Q277 111 294 117 Q309 122 305 143 L289 256 Q287 280 293 315 Q305 370 260 416 L255 479 Z";
 const faceOutline = "M68 148 C48 60 101 23 180 23 C259 23 312 60 292 148 L284 250 Q274 321 235 353 Q208 383 180 388 Q152 383 125 353 Q86 321 76 250 Z";
@@ -72,21 +86,24 @@ const moleDots = [
   ]],
 ];
 
-function renderFaceBackground(state) {
-  const mode = state?.atlasBg ?? "male38";
-  if (mode === "user" && state?.userPhoto) {
+function renderAtlasBackground(domain, state) {
+  const mode = getAtlasBg(state, domain);
+  const [vbW, vbH] = atlasBox[domain];
+  const clipId = `xf-${domain}-bg-clip`;
+  const userPhoto = getUserPhoto(state, domain);
+  if (mode === "user" && userPhoto) {
     const scale = (Number(state.photoScale) || 100) / 100;
-    const w = Math.round(360 * scale);
-    const h = Math.round(400 * scale);
-    const x = Math.round((360 - w) / 2);
-    const y = Math.round((400 - h) / 2 + (Number(state.photoY) || 0));
-    return `<defs><clipPath id="xf-face-bg-clip"><rect x="0" y="0" width="360" height="400" rx="12"/></clipPath></defs>
-      <image data-xf-user-bg-img href="${esc(state.userPhoto)}" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid slice" clip-path="url(#xf-face-bg-clip)"/>`;
+    const w = Math.round(vbW * scale);
+    const h = Math.round(vbH * scale);
+    const x = Math.round((vbW - w) / 2);
+    const y = Math.round((vbH - h) / 2 + (Number(state.photoY) || 0));
+    return `<defs><clipPath id="${clipId}"><rect x="0" y="0" width="${vbW}" height="${vbH}" rx="12"/></clipPath></defs>
+      <image data-xf-user-bg-img data-xf-domain="${domain}" href="${esc(userPhoto)}" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid slice" clip-path="url(#${clipId})"/>`;
   }
-  const preset = faceAtlasPresets[mode];
+  const preset = atlasPresetsByDomain[domain]?.[mode];
   if (!preset?.src) return "";
-  return `<defs><clipPath id="xf-face-bg-clip"><rect x="0" y="0" width="360" height="400" rx="12"/></clipPath></defs>
-    <image href="${esc(preset.src)}" x="${preset.x}" y="${preset.y}" width="${preset.w}" height="${preset.h}" preserveAspectRatio="xMidYMid slice" clip-path="url(#xf-face-bg-clip)"/>`;
+  return `<defs><clipPath id="${clipId}"><rect x="0" y="0" width="${vbW}" height="${vbH}" rx="12"/></clipPath></defs>
+    <image href="${esc(preset.src)}" x="${preset.x}" y="${preset.y}" width="${preset.w}" height="${preset.h}" preserveAspectRatio="xMidYMid slice" clip-path="url(#${clipId})"/>`;
 }
 
 function renderAtlas(domain, focus, { interactive = true, done = new Set(), spot, state } = {}) {
@@ -104,7 +121,10 @@ function renderAtlas(domain, focus, { interactive = true, done = new Set(), spot
   const line = (path, kind) => `<path class="xf-hit" d="${esc(path)}"/><path class="xf-${esc(kind)}" d="${esc(path)}"/>`;
 
   if (domain === "palm") {
-    return `<svg viewBox="0 0 355 495" ${svgLabel}>
+    const bgMarkup = interactive ? renderAtlasBackground("palm", state) : "";
+    const photoClass = bgMarkup ? ' class="xf-atlas-photo"' : "";
+    return `<svg viewBox="0 0 355 495"${photoClass} ${svgLabel}>
+      ${bgMarkup}
       ${target("shape", "手型", `<path class="xf-outline" d="${esc(palmOutline)}"/>${labelAt("手型", 190, 483)}`)}
       ${areas([["fingers", "四指", 185, 143, 25, 17], ["thumb", "拇指", 52, 270, 26, 18]])}
       ${areas(palmHills)}
@@ -113,7 +133,7 @@ function renderAtlas(domain, focus, { interactive = true, done = new Set(), spot
     </svg>`;
   }
 
-  const bgMarkup = interactive ? renderFaceBackground(state) : "";
+  const bgMarkup = interactive ? renderAtlasBackground("face", state) : "";
   const photoClass = bgMarkup ? ' class="xf-atlas-photo"' : "";
   const faceFeatures = [
     ["ears", "耳", "M69 150 C38 137 38 178 51 213 Q59 240 78 224 M291 150 C322 137 322 178 309 213 Q301 240 282 224", 43, 197],
@@ -148,22 +168,23 @@ function selectedOptions(part, selected) {
   return part.options.filter(({ id }) => eligible.includes(id));
 }
 
-function renderRefs(part, state) {
+function renderRefs(domain, part, state) {
   if (!part.refs?.length) return "";
+  const userPhoto = getUserPhoto(state, domain);
   return `<div class="xf-refs">${part.refs.map((ref, idx) => `<div class="xf-ref-card">
     <div class="xf-ref-head">
       <strong>參考對照 · ${esc(ref.title)}</strong>
-      <button type="button" class="xf-mini-btn" data-xf-zoom="${esc(part.id)}:${idx}">放大檢視</button>
+      <button type="button" class="xf-mini-btn" data-xf-zoom="${esc(domain)}:${esc(part.id)}:${idx}">放大檢視</button>
     </div>
-    <button type="button" class="xf-ref-img-btn" data-xf-zoom="${esc(part.id)}:${idx}" aria-label="放大檢視 ${esc(ref.title)}">
+    <button type="button" class="xf-ref-img-btn" data-xf-zoom="${esc(domain)}:${esc(part.id)}:${idx}" aria-label="放大檢視 ${esc(ref.title)}">
       <img src="${esc(ref.src)}" alt="${esc(ref.title)}" loading="lazy">
     </button>
     <div class="xf-ref-caps">
       <span>${esc(ref.a)}</span>
       <span>${esc(ref.b)}</span>
     </div>
-    ${state?.userPhoto ? `<div class="xf-compare-strip">
-      <img src="${esc(state.userPhoto)}" alt="本機上傳照片預覽">
+    ${userPhoto ? `<div class="xf-compare-strip">
+      <img src="${esc(userPhoto)}" alt="本機上傳照片預覽">
       <small><strong>本機照片比對中</strong>（僅留於瀏覽器本機，未上傳）。對照上方左 A／右 B 範例，直接於下方勾選特徵。</small>
     </div>` : ""}
   </div>`).join("")}</div>`;
@@ -175,7 +196,7 @@ function renderPart(domain, part, selected, focused, state) {
   const active = selected[0]?.id ?? "";
   return `<fieldset class="xf-part" id="xf-part-${esc(part.id)}">
     <legend>${esc(part.name)}</legend><p>${esc(part.where)}</p>
-    ${renderRefs(part, state)}
+    ${renderRefs(domain, part, state)}
     <div class="xf-options">
       ${options.map(({ id, label }) => `<label class="xf-option"${domain === "face" && id === focused ? ' data-xf-spot="true"' : ""}>
       <input id="xf-option-${esc(part.id)}-${esc(id)}" name="xf-${esc(part.id)}" data-xf-part="${esc(part.id)}"
@@ -218,18 +239,21 @@ function renderResults({ items, byTopic, disclaimer }) {
   </section>`;
 }
 
-function renderFaceAtlasControls(state) {
-  const active = state.atlasBg ?? "male38";
-  return `<div class="xf-atlas-bar" role="group" aria-label="切換面相底圖">
-    ${Object.entries(faceAtlasPresets).map(([key, { label }]) => `<button type="button" data-xf-bg="${esc(key)}" aria-pressed="${active === key}">${esc(label)}</button>`).join("")}
-    ${state.userPhoto ? `<button type="button" data-xf-bg="user" aria-pressed="${active === "user"}">我的照片</button>` : ""}
+function renderAtlasControls(domain, state) {
+  const presets = atlasPresetsByDomain[domain];
+  const active = getAtlasBg(state, domain);
+  const userPhoto = getUserPhoto(state, domain);
+  const photoLabel = domain === "palm" ? "右手掌照片" : "正面照片";
+  return `<div class="xf-atlas-bar" role="group" aria-label="切換${esc(domain === "palm" ? "手相" : "面相")}底圖">
+    ${Object.entries(presets).map(([key, { label }]) => `<button type="button" data-xf-bg="${esc(key)}" aria-pressed="${active === key}">${esc(label)}</button>`).join("")}
+    ${userPhoto ? `<button type="button" data-xf-bg="user" aria-pressed="${active === "user"}">我的照片</button>` : ""}
   </div>
   <div class="xf-photo-tools">
     <label class="xf-file-label">
-      <span>📷 ${state.userPhoto ? "更換本機照片" : "上傳照片對照（不上傳）"}</span>
+      <span>📷 ${userPhoto ? `更換本機${photoLabel}` : `上傳${photoLabel}對照（不上傳）`}</span>
       <input type="file" accept="image/*" data-xf-upload>
     </label>
-    ${state.userPhoto ? `<button type="button" class="xf-mini-btn" data-xf-photo-clear>移除照片</button>
+    ${userPhoto ? `<button type="button" class="xf-mini-btn" data-xf-photo-clear>移除照片</button>
       ${active === "user" ? `<label>縮放 <input type="range" min="70" max="170" value="${esc(state.photoScale ?? 100)}" data-xf-photo-scale></label>
       <label>上下 <input type="range" min="-80" max="80" value="${esc(state.photoY ?? 0)}" data-xf-photo-y></label>` : ""}` : ""}
   </div>`;
@@ -277,8 +301,8 @@ export function renderXiangfa(state) {
     </div>
     <div class="xf-grid">
       <figure class="xf-atlas">
-        <figcaption>${esc(title)}圖鑑 · ${domain === "palm" ? "右手掌心示意" : "點選臉部宮位，可切換真人標準底圖或本機照片"}</figcaption>
-        ${domain === "face" ? renderFaceAtlasControls(state) : ""}
+        <figcaption>${esc(title)}圖鑑 · ${domain === "palm" ? "點選右手掌心部位，可切換真人標準底圖或本機手掌照" : "點選臉部宮位，可切換真人標準底圖或本機照片"}</figcaption>
+        ${renderAtlasControls(domain, state)}
         ${renderAtlas(domain, spot ? focus : focusRegion, { done, spot, state })}
       </figure>
       <div class="xf-picker">
@@ -319,9 +343,9 @@ function rememberDetails(panel, state) {
 }
 
 function findRefByKey(key) {
-  const [partId, idxStr] = String(key).split(":");
+  const [domain, partId, idxStr] = String(key).split(":");
   const idx = Number(idxStr);
-  for (const group of KB.face.groups) {
+  for (const group of KB[domain]?.groups ?? []) {
     const part = group.parts.find(({ id }) => id === partId);
     if (part?.refs?.[idx]) return part.refs[idx];
   }
@@ -377,18 +401,26 @@ export function handleXiangfaClick(event, state) {
     return true;
   }
   if (xfBg) {
-    if (state.atlasBg === xfBg) return false;
-    state.atlasBg = xfBg;
+    if (typeof state.atlasBg !== "object" || state.atlasBg === null) {
+      state.atlasBg = { ...defaultAtlasBg };
+    }
+    if (state.atlasBg[state.domain] === xfBg) return false;
+    state.atlasBg[state.domain] = xfBg;
     return true;
   }
   if (control.hasAttribute("data-xf-photo-clear")) {
-    if (state.userPhoto && typeof URL !== "undefined" && URL.revokeObjectURL) {
-      try { URL.revokeObjectURL(state.userPhoto); } catch {}
+    const prev = getUserPhoto(state, state.domain);
+    if (prev && typeof URL !== "undefined" && URL.revokeObjectURL) {
+      try { URL.revokeObjectURL(prev); } catch {}
     }
-    state.userPhoto = null;
+    if (typeof state.userPhoto !== "object" || state.userPhoto === null) state.userPhoto = { face: null, palm: null };
+    state.userPhoto[state.domain] = null;
     state.photoScale = 100;
     state.photoY = 0;
-    if (state.atlasBg === "user") state.atlasBg = "male38";
+    if (getAtlasBg(state, state.domain) === "user") {
+      if (typeof state.atlasBg !== "object" || state.atlasBg === null) state.atlasBg = { ...defaultAtlasBg };
+      state.atlasBg[state.domain] = defaultAtlasBg[state.domain];
+    }
     return true;
   }
 
@@ -427,11 +459,14 @@ export function handleXiangfaChange(event, state) {
     if (!file) return false;
     const panel = upload.closest(".xf-panel");
     rememberDetails(panel, state);
-    if (state.userPhoto && typeof URL !== "undefined" && URL.revokeObjectURL) {
-      try { URL.revokeObjectURL(state.userPhoto); } catch {}
+    const prev = getUserPhoto(state, state.domain);
+    if (prev && typeof URL !== "undefined" && URL.revokeObjectURL) {
+      try { URL.revokeObjectURL(prev); } catch {}
     }
-    state.userPhoto = URL.createObjectURL(file);
-    state.atlasBg = "user";
+    if (typeof state.userPhoto !== "object" || state.userPhoto === null) state.userPhoto = { face: null, palm: null };
+    state.userPhoto[state.domain] = URL.createObjectURL(file);
+    if (typeof state.atlasBg !== "object" || state.atlasBg === null) state.atlasBg = { ...defaultAtlasBg };
+    state.atlasBg[state.domain] = "user";
     state.photoScale = 100;
     state.photoY = 0;
     return true;
@@ -466,11 +501,13 @@ export function handleXiangfaInput(event, state) {
   if (yInput) state.photoY = Number(yInput.value) || 0;
   const img = event.target.closest(".xf-atlas")?.querySelector("image[data-xf-user-bg-img]");
   if (img) {
+    const domain = img.dataset.xfDomain || state.domain;
+    const [vbW, vbH] = atlasBox[domain] ?? [360, 400];
     const scale = (Number(state.photoScale) || 100) / 100;
-    const w = Math.round(360 * scale);
-    const h = Math.round(400 * scale);
-    img.setAttribute("x", String(Math.round((360 - w) / 2)));
-    img.setAttribute("y", String(Math.round((400 - h) / 2 + (Number(state.photoY) || 0))));
+    const w = Math.round(vbW * scale);
+    const h = Math.round(vbH * scale);
+    img.setAttribute("x", String(Math.round((vbW - w) / 2)));
+    img.setAttribute("y", String(Math.round((vbH - h) / 2 + (Number(state.photoY) || 0))));
     img.setAttribute("width", String(w));
     img.setAttribute("height", String(h));
     return false;

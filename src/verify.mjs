@@ -73,7 +73,7 @@ for (const [domain, minParts, minOptions] of [["palm", 20, 110], ["face", 25, 12
     if (part.refs !== undefined) {
       assert.ok(Array.isArray(part.refs) && part.refs.length > 0, `${domain}/${part.id} refs 格式錯誤`);
       for (const ref of part.refs) {
-        assert.ok(text(ref.src) && ref.src.startsWith("assets/face/") && ref.src.endsWith(".webp"), `${domain}/${part.id} 圖片路徑錯誤`);
+        assert.ok(text(ref.src) && ref.src.startsWith(`assets/${domain}/`) && ref.src.endsWith(".webp"), `${domain}/${part.id} 圖片路徑錯誤`);
         assert.ok(text(ref.title) && text(ref.a) && text(ref.b), `${domain}/${part.id} 圖說缺少欄位`);
       }
     }
@@ -150,5 +150,12 @@ assert.ok(!faceLineHtml.includes("xf-atlas-photo"));
 const faceUserHtml = renderXiangfa({ ...xiangfaState, domain: "face", atlasBg: "user", userPhoto: "blob:test-local", partRegion: "nose" });
 assert.ok(faceUserHtml.includes("blob:test-local"));
 assert.ok(faceUserHtml.includes("本機照片比對中"));
+
+const palmPhotoHtml = renderXiangfa({ ...xiangfaState, domain: "palm", partRegion: "life" });
+assert.ok(palmPhotoHtml.includes("assets/palm/palm-male-38.webp"));
+assert.ok(palmPhotoHtml.includes("assets/palm/palm-lines-quality-ab.webp"));
+const palmFemaleHtml = renderXiangfa({ ...xiangfaState, domain: "palm", atlasBg: { ...xiangfaState.atlasBg, palm: "palmFemale33" }, partRegion: "venus" });
+assert.ok(palmFemaleHtml.includes("assets/palm/palm-female-33.webp"));
+assert.ok(palmFemaleHtml.includes("assets/palm/palm-mounts-ab.webp"));
 
 console.log(`手相面相驗證通過：${statistics.join("；")}。`);
