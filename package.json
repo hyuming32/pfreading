@@ -6,9 +6,11 @@
   "description": "手相面相查詢：純離線單檔網頁",
   "scripts": {
     "build": "node build.mjs",
-    "test": "node test.mjs"
+    "test": "node test.mjs",
+    "vendor": "node tools/vendor-mediapipe.mjs"
   },
   "devDependencies": {
+    "@mediapipe/tasks-vision": "1.4.0",
     "esbuild": "0.28.2"
   }
 }

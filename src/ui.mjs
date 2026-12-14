@@ -1,4 +1,5 @@
 import { KB, TOPIC_NAMES, listParts, partsByRegion, readFeatures } from "./engine.mjs";
+import { measureFace, measureHand, thirdsFromLines, thirdsLines, toPixels } from "./measure.mjs";
 
 export const xiangfaState = {
   domain: "palm",
@@ -10,6 +11,7 @@ export const xiangfaState = {
   photoScale: 100,
   photoY: 0,
   lightbox: null,
+  measure: { face: null, palm: null },
 };
 
 export const esc = (value) => String(value).replace(/[&<>"']/g, (character) => ({
@@ -253,7 +255,10 @@ function renderAtlasControls(domain, state) {
       <span>📷 ${userPhoto ? `更換本機${photoLabel}` : `上傳${photoLabel}對照（不上傳）`}</span>
       <input type="file" accept="image/*" data-xf-upload>
     </label>
-    ${userPhoto ? `<button type="button" class="xf-mini-btn" data-xf-photo-clear>移除照片</button>
+    <button type="button" class="xf-mini-btn xf-cam-btn" data-xf-camera>🎥 開鏡頭拍攝</button>
+    ${userPhoto ? `<button type="button" class="xf-mini-btn xf-measure-btn" data-xf-measure
+      ${state.measure?.[domain]?.status === "loading" ? 'aria-disabled="true"' : ""}>✨ 本機自動量測</button>
+      <button type="button" class="xf-mini-btn" data-xf-photo-clear>移除照片</button>
       ${active === "user" ? `<label>縮放 <input type="range" min="70" max="170" value="${esc(state.photoScale ?? 100)}" data-xf-photo-scale></label>
       <label>上下 <input type="range" min="-80" max="80" value="${esc(state.photoY ?? 0)}" data-xf-photo-y></label>` : ""}` : ""}
   </div>`;
@@ -328,6 +333,7 @@ export function renderXiangfa(state) {
         </section>
       </div>
     </div>
+    ${renderMeasureCard(domain, state)}
     ${renderResults(readFeatures(domain, state[domain]))}
     <details class="xf-notes" ${state.notesOpen?.[domain] ? "open" : ""}>
       <summary>流派與觀察方式</summary>
@@ -388,6 +394,16 @@ export function handleXiangfaClick(event, state) {
     state.lightbox = null;
     return true;
   }
+  const apply = event.target.closest("[data-xf-measure-apply]");
+  if (apply) {
+    if (apply.getAttribute("aria-disabled") === "true") return false;
+    const report = measureReport(state.domain, state);
+    if (!report) return false;
+    rememberDetails(apply.closest(".xf-panel"), state);
+    for (const { partId, optionId } of report.suggestions) if (optionId) state[state.domain][partId] = optionId;
+    state.measure[state.domain].applied = true;
+    return true;
+  }
   const control = event.target.closest("[data-xf-domain], [data-xf-clear], [data-xf-region], [data-xf-step], [data-xf-bg], [data-xf-photo-clear], [data-xf-zoom]");
   if (!control || control.getAttribute("aria-disabled") === "true") return false;
   const panel = control.closest(".xf-panel");
@@ -415,6 +431,7 @@ export function handleXiangfaClick(event, state) {
     }
     if (typeof state.userPhoto !== "object" || state.userPhoto === null) state.userPhoto = { face: null, palm: null };
     state.userPhoto[state.domain] = null;
+    clearMeasure(state, state.domain);
     state.photoScale = 100;
     state.photoY = 0;
     if (getAtlasBg(state, state.domain) === "user") {
@@ -459,18 +476,11 @@ export function handleXiangfaChange(event, state) {
     if (!file) return false;
     const panel = upload.closest(".xf-panel");
     rememberDetails(panel, state);
-    const prev = getUserPhoto(state, state.domain);
-    if (prev && typeof URL !== "undefined" && URL.revokeObjectURL) {
-      try { URL.revokeObjectURL(prev); } catch {}
-    }
-    if (typeof state.userPhoto !== "object" || state.userPhoto === null) state.userPhoto = { face: null, palm: null };
-    state.userPhoto[state.domain] = URL.createObjectURL(file);
-    if (typeof state.atlasBg !== "object" || state.atlasBg === null) state.atlasBg = { ...defaultAtlasBg };
-    state.atlasBg[state.domain] = "user";
-    state.photoScale = 100;
-    state.photoY = 0;
+    setUserPhoto(state, state.domain, URL.createObjectURL(file));
     return true;
   }
+
+  if (event.target.closest("input[data-xf-hairline]")) return true;
 
   const input = event.target.closest("input[data-xf-part]");
   if (!input) return false;
@@ -494,6 +504,14 @@ export function handleXiangfaChange(event, state) {
 }
 
 export function handleXiangfaInput(event, state) {
+  const hairline = event.target.closest("input[data-xf-hairline]");
+  if (hairline) {
+    const job = state.measure?.[state.domain];
+    if (!job || job.status !== "done") return false;
+    job.hairlineY = Number(hairline.value);
+    updateThirdsInPlace(hairline.closest(".xf-measure"), state);
+    return false;
+  }
   const scaleInput = event.target.closest("input[data-xf-photo-scale]");
   const yInput = event.target.closest("input[data-xf-photo-y]");
   if (!scaleInput && !yInput) return false;
@@ -513,4 +531,157 @@ export function handleXiangfaInput(event, state) {
     return false;
   }
   return true;
+}
+
+// ───────────────────────── 本機量測建議卡 ─────────────────────────
+
+/** 照片更換或移除時清掉舊量測與其暫存影像 */
+export function clearMeasure(state, domain) {
+  state.measure ??= { face: null, palm: null };
+  const prev = state.measure[domain];
+  if (prev?.photo && typeof URL !== "undefined" && URL.revokeObjectURL) {
+    try { URL.revokeObjectURL(prev.photo); } catch {}
+  }
+  state.measure[domain] = null;
+}
+
+/** 寫入本機照片（上傳或鏡頭拍攝）並切換底圖為「我的照片」 */
+export function setUserPhoto(state, domain, url) {
+  if (typeof state.userPhoto !== "object" || state.userPhoto === null) state.userPhoto = { face: null, palm: null };
+  const prev = state.userPhoto[domain];
+  if (prev && prev !== url && typeof URL !== "undefined" && URL.revokeObjectURL) {
+    try { URL.revokeObjectURL(prev); } catch {}
+  }
+  state.userPhoto[domain] = url;
+  clearMeasure(state, domain);
+  if (typeof state.atlasBg !== "object" || state.atlasBg === null) state.atlasBg = { ...defaultAtlasBg };
+  state.atlasBg[domain] = "user";
+  state.photoScale = 100;
+  state.photoY = 0;
+}
+
+function measureReport(domain, state) {
+  const job = state.measure?.[domain];
+  if (job?.status !== "done") return null;
+  const size = { width: job.width, height: job.height };
+  return domain === "face"
+    ? measureFace(job.landmarks, { ...size, hairlineY: job.hairlineY })
+    : measureHand(job.landmarks, { ...size, label: job.label });
+}
+
+const findPart = (domain, partId) => listParts(domain).find(({ id }) => id === partId);
+const optionLabel = (part, optionId) => part?.options.find(({ id }) => id === optionId)?.label ?? "";
+const currentChoice = (state, domain, partId) => [state[domain]?.[partId]].flat()[0];
+
+function renderSuggestionRow(domain, state, { partId, optionId, value, note }) {
+  const part = findPart(domain, partId);
+  const current = currentChoice(state, domain, partId);
+  const status = !optionId ? "" : current === optionId ? '<small class="xf-m-same">✓ 已勾選</small>'
+    : current ? `<small class="xf-m-diff">目前勾選：${esc(optionLabel(part, current))}</small>` : "";
+  return `<tr data-xf-m-row="${esc(partId)}">
+    <th scope="row">${esc(part?.name ?? partId)}</th>
+    <td data-xf-m-value>${esc(value)}</td>
+    <td data-xf-m-sugg>${optionId ? `<strong>${esc(optionLabel(part, optionId))}</strong>` : `<span class="muted">${esc(note ?? "無明顯特徵")}</span>`} ${status}</td>
+  </tr>`;
+}
+
+function faceOverlay(job, report) {
+  const lines = thirdsLines(toPixels(job.landmarks, job.width, job.height), { hairlineY: job.hairlineY });
+  const { rollDeg } = report.pose;
+  const pts = toPixels(job.landmarks, job.width, job.height);
+  const ox = (pts[33].x + pts[133].x + pts[263].x + pts[362].x) / 4;
+  const oy = (pts[33].y + pts[133].y + pts[263].y + pts[362].y) / 4;
+  const names = ["髮際", "眉心", "鼻底", "下巴"];
+  const stroke = Math.max(2, job.width / 260);
+  const font = Math.max(14, job.width / 34);
+  const min = Math.max(0, Math.round(lines.y1 - (lines.y3 - lines.y1) * 0.95));
+  const max = Math.round(lines.y1 - (lines.y3 - lines.y1) * 0.2);
+  return `<div class="xf-m-photo">
+    <svg viewBox="0 0 ${job.width} ${job.height}" role="img" aria-label="三停參考線">
+      <image href="${esc(job.photo)}" x="0" y="0" width="${job.width}" height="${job.height}"/>
+      <g transform="rotate(${rollDeg} ${ox.toFixed(1)} ${oy.toFixed(1)})" style="font-size:${font.toFixed(0)}px">
+        ${[lines.y0, lines.y1, lines.y2, lines.y3].map((y, i) => `<line data-xf-m-line="${i}" x1="0" x2="${job.width}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}"
+          class="${i === 0 ? "xf-m-hair" : "xf-m-line"}" stroke-width="${stroke.toFixed(1)}"/>
+          <text data-xf-m-label="${i}" x="${(job.width * 0.02).toFixed(0)}" y="${(y - stroke * 2).toFixed(1)}">${names[i]}</text>`).join("")}
+      </g>
+    </svg>
+    <label class="xf-m-slider">髮際線微調（瀏海或額高誤差時拖動）
+      <input type="range" data-xf-hairline min="${min}" max="${max}" step="1" value="${Math.round(Math.min(max, Math.max(min, lines.y0)))}">
+    </label>
+  </div>`;
+}
+
+const HAND_DOTS = [0, 5, 8, 9, 12, 13, 16];
+function handOverlay(job) {
+  const pts = toPixels(job.landmarks, job.width, job.height);
+  const r = Math.max(4, job.width / 120);
+  const seg = (a, b) => `<line x1="${pts[a].x.toFixed(1)}" y1="${pts[a].y.toFixed(1)}" x2="${pts[b].x.toFixed(1)}" y2="${pts[b].y.toFixed(1)}"/>`;
+  return `<div class="xf-m-photo">
+    <svg viewBox="0 0 ${job.width} ${job.height}" role="img" aria-label="手部量測點">
+      <image href="${esc(job.photo)}" x="0" y="0" width="${job.width}" height="${job.height}"/>
+      <g class="xf-m-hand" stroke-width="${(r / 2).toFixed(1)}">
+        ${seg(0, 9)}${[[5, 6, 7, 8], [9, 10, 11, 12], [13, 14, 15, 16]].map((f) => f.slice(1).map((b, i) => seg(f[i], b)).join("")).join("")}
+        ${HAND_DOTS.map((i) => `<circle cx="${pts[i].x.toFixed(1)}" cy="${pts[i].y.toFixed(1)}" r="${r.toFixed(1)}"/>`).join("")}
+      </g>
+    </svg>
+  </div>`;
+}
+
+export function renderMeasureCard(domain, state) {
+  const job = state.measure?.[domain];
+  if (!job || !getUserPhoto(state, domain)) return "";
+  const head = `<h4>✨ 本機量測建議卡</h4>`;
+  if (job.status === "loading") {
+    return `<section class="xf-measure" aria-live="polite">${head}
+      <p class="muted">正在本機載入模型並量測……首次使用需從本站下載約 ${domain === "face" ? "18" : "22"} MB 模型，之後在本次瀏覽中直接重用。照片不會上傳。</p></section>`;
+  }
+  if (job.status === "error") {
+    return `<section class="xf-measure" aria-live="polite">${head}<p class="xf-m-warn">${esc(job.message)}</p></section>`;
+  }
+  const report = measureReport(domain, state);
+  const warnings = [];
+  if (domain === "face" && !report.pose.ok) {
+    warnings.push(`照片略偏斜，建議正視鏡頭重拍會更準（傾斜 ${Math.abs(report.pose.rollDeg)}°、左右臉寬比 ${report.pose.yawRatio}）。`);
+  }
+  if (domain === "palm" && report.hand.side === "left") {
+    warnings.push("偵測到左手，本工具圖鑑以右手為基準（非慣用手看先天、慣用手看後天）。");
+  }
+  const pending = report.suggestions.filter(({ partId, optionId }) => optionId && currentChoice(state, domain, partId) !== optionId);
+  return `<section class="xf-measure" aria-live="polite">
+    ${warnings.map((text) => `<p class="xf-m-warn">⚠️ ${esc(text)}</p>`).join("")}
+    ${head}
+    <div class="xf-m-body">
+      ${domain === "face" ? faceOverlay(job, report) : handOverlay(job)}
+      <div class="xf-m-table">
+        <table>
+          <thead><tr><th scope="col">部位</th><th scope="col">量測數值</th><th scope="col">系統建議</th></tr></thead>
+          <tbody>${report.suggestions.map((item) => renderSuggestionRow(domain, state, item)).join("")}</tbody>
+        </table>
+        ${domain === "palm" ? `<p class="muted">判定為${report.hand.side === "right" ? "右手" : "左手"}（${report.hand.source === "handedness" ? "MediaPipe 左右手判斷" : "依手指方向推估"}）</p>` : ""}
+        <p class="muted">幾何比例僅供參考；${domain === "face" ? "氣色、紋理" : "掌紋深淺、紋理"}請搭配右側 A/B 範例圖以人眼判讀。量測只在本機瀏覽器運算，照片不會上傳。</p>
+        <button type="button" class="xf-m-apply" data-xf-measure-apply ${pending.length ? "" : 'aria-disabled="true"'}>
+          ${pending.length ? `一鍵套用建議勾選（${pending.length} 項）` : "建議已全部套用"}</button>
+      </div>
+    </div>
+  </section>`;
+}
+
+/** 髮際線微調時就地更新參考線與三停數字，避免重繪打斷拖動 */
+function updateThirdsInPlace(card, state) {
+  const job = state.measure?.face;
+  if (!card || !job) return;
+  const lines = thirdsLines(toPixels(job.landmarks, job.width, job.height), { hairlineY: job.hairlineY });
+  const result = thirdsFromLines(lines);
+  const stroke = Math.max(2, job.width / 260);
+  for (const node of card.querySelectorAll('[data-xf-m-line="0"]')) {
+    node.setAttribute("y1", lines.y0.toFixed(1));
+    node.setAttribute("y2", lines.y0.toFixed(1));
+  }
+  card.querySelector('[data-xf-m-label="0"]')?.setAttribute("y", (lines.y0 - stroke * 2).toFixed(1));
+  const row = card.querySelector('[data-xf-m-row="thirds-ratio"]');
+  if (row) {
+    row.querySelector("[data-xf-m-value]").textContent = `上 ${result.upper}%／中 ${result.middle}%／下 ${result.lower}%`;
+    const strong = row.querySelector("[data-xf-m-sugg] strong");
+    if (strong) strong.textContent = optionLabel(findPart("face", "thirds-ratio"), result.optionId);
+  }
 }
