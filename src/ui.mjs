@@ -1,5 +1,4 @@
 import { KB, TOPIC_NAMES, listParts, partsByRegion, readFeatures } from "./engine.mjs";
-import { measureFace, measureHand, thirdsFromLines, thirdsLines, toPixels } from "./measure.mjs";
 
 export const xiangfaState = {
   domain: "palm",
@@ -534,6 +533,7 @@ export function handleXiangfaInput(event, state) {
 }
 
 // ───────────────────────── 本機量測建議卡 ─────────────────────────
+import { measureFace, measureHand, thirdsFromLines, thirdsLines, toPixels } from "./measure.mjs";
 
 /** 照片更換或移除時清掉舊量測與其暫存影像 */
 export function clearMeasure(state, domain) {

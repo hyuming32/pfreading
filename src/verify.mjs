@@ -1,9 +1,6 @@
 import assert from "node:assert/strict";
-import { createHash } from "node:crypto";
-import { readFileSync, statSync } from "node:fs";
 import { DISCLAIMER, KB, TOPIC_NAMES, listParts, partsByRegion, readFeatures } from "./engine.mjs";
-import { esc, renderXiangfa, xiangfaState, handleXiangfaClick } from "./ui.mjs";
-import { measureFace, measureHand, facePose, thirdsFromLines, handSide, toPixels, THRESHOLDS } from "./measure.mjs";
+import { esc, renderXiangfa, xiangfaState } from "./ui.mjs";
 
 const tones = ["good", "neutral", "caution"];
 const validId = (value) => typeof value === "string" && /^[a-z][a-z0-9-]*$/.test(value);
@@ -107,61 +104,12 @@ for (const [domain, minParts, minOptions] of [["palm", 20, 110], ["face", 25, 12
   statistics.push(`${kb.title} ${parts.length} 個部位、${options} 個選項`);
 }
 
-const parts = listParts("palm");
-const single = parts[0];
-const multiple = parts.find(({ select }) => select === "many");
-const [first, second] = single.options;
-const last = multiple.options.at(-1);
-const result = readFeatures("palm", {
-  [single.id]: [first.id, second.id],
-  [multiple.id]: ["unknown", last.id, last.id],
-  bogus: first.id,
-});
-assert.deepEqual(result.items.map(({ label }) => label), [first.label, last.label]);
-assert.deepEqual(result.missing, parts.filter((part) => ![single, multiple].some(({ id }) => id === part.id)).map(({ name }) => name));
-assert.deepEqual(result.counts, Object.fromEntries(tones.map((tone) => [tone,
-  [first, last].filter((option) => option.tone === tone).length])));
-for (const topic of Object.keys(TOPIC_NAMES)) {
-  assert.deepEqual(result.byTopic[topic].map(({ label }) => label),
-    [first, last].filter(({ topics }) => topics.includes(topic)).map(({ label }) => label));
-}
-assert.equal(readFeatures("palm", { [single.id]: ["unknown", first.id] }).items.length, 0);
-assert.equal(readFeatures("palm", { [single.id]: "unknown" }).items.length, 0);
-assert.deepEqual(partsByRegion("unknown", "shape"), []);
-assert.equal(result.disclaimer, DISCLAIMER);
-assert.equal(esc('<script>"\'&</script>'), "&lt;script&gt;&quot;&#39;&amp;&lt;/script&gt;");
-
-const unsafe = KB.palm.groups[0].parts[0].options[0];
-const savedLabel = unsafe.label;
-try {
-  unsafe.label = "<script>測試</script>";
-  const html = renderXiangfa({ ...xiangfaState, palm: { [single.id]: first.id } });
-  assert.ok(html.includes("&lt;script&gt;測試&lt;/script&gt;"));
-  assert.ok(!html.includes(unsafe.label));
-} finally {
-  unsafe.label = savedLabel;
-}
-
-const facePhotoHtml = renderXiangfa({ ...xiangfaState, domain: "face", atlasBg: "male38", partRegion: "eyes" });
-assert.ok(facePhotoHtml.includes("assets/face/male-38.webp"));
-assert.ok(facePhotoHtml.includes("assets/face/eyes-brows-ab.webp"));
-const faceFemaleHtml = renderXiangfa({ ...xiangfaState, domain: "face", atlasBg: "female33", partRegion: "ears" });
-assert.ok(faceFemaleHtml.includes("assets/face/female-33.webp"));
-assert.ok(faceFemaleHtml.includes("assets/face/ear-ab.webp"));
-const faceLineHtml = renderXiangfa({ ...xiangfaState, domain: "face", atlasBg: "line" });
-assert.ok(!faceLineHtml.includes("xf-atlas-photo"));
-const faceUserHtml = renderXiangfa({ ...xiangfaState, domain: "face", atlasBg: "user", userPhoto: "blob:test-local", partRegion: "nose" });
-assert.ok(faceUserHtml.includes("blob:test-local"));
-assert.ok(faceUserHtml.includes("本機照片比對中"));
-
-const palmPhotoHtml = renderXiangfa({ ...xiangfaState, domain: "palm", partRegion: "life" });
-assert.ok(palmPhotoHtml.includes("assets/palm/palm-male-38.webp"));
-assert.ok(palmPhotoHtml.includes("assets/palm/palm-lines-quality-ab.webp"));
-const palmFemaleHtml = renderXiangfa({ ...xiangfaState, domain: "palm", atlasBg: { ...xiangfaState.atlasBg, palm: "palmFemale33" }, partRegion: "venus" });
-assert.ok(palmFemaleHtml.includes("assets/palm/palm-female-33.webp"));
-assert.ok(palmFemaleHtml.includes("assets/palm/palm-mounts-ab.webp"));
-
 // ───────────────────────── src/measure.mjs 純函式量測 ─────────────────────────
+import { createHash } from "node:crypto";
+import { readFileSync, statSync } from "node:fs";
+import { handleXiangfaClick } from "./ui.mjs";
+import { measureFace, measureHand, facePose, thirdsFromLines, handSide, toPixels, THRESHOLDS } from "./measure.mjs";
+
 // 合成 478 點臉部座標：只設定量測會用到的點，其餘點放在臉中央
 function synthFace({ browGap = 40, lidGap = 22, cornerLift = 0, top = 106.6, mid = 260, chin = 350, nose = 160 } = {}) {
   const pts = Array.from({ length: 478 }, () => [160, 250]);
@@ -351,5 +299,60 @@ assert.throws(() => measureHand([]));
   assert.ok(page.includes(`content="default-src 'none'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; connect-src 'self'; img-src 'self' data: blob:; worker-src 'self' blob:; base-uri 'none'; form-action 'none'"`));
 }
 statistics.push("本機量測 20 種建議選項");
+
+const parts = listParts("palm");
+const single = parts[0];
+const multiple = parts.find(({ select }) => select === "many");
+const [first, second] = single.options;
+const last = multiple.options.at(-1);
+const result = readFeatures("palm", {
+  [single.id]: [first.id, second.id],
+  [multiple.id]: ["unknown", last.id, last.id],
+  bogus: first.id,
+});
+assert.deepEqual(result.items.map(({ label }) => label), [first.label, last.label]);
+assert.deepEqual(result.missing, parts.filter((part) => ![single, multiple].some(({ id }) => id === part.id)).map(({ name }) => name));
+assert.deepEqual(result.counts, Object.fromEntries(tones.map((tone) => [tone,
+  [first, last].filter((option) => option.tone === tone).length])));
+for (const topic of Object.keys(TOPIC_NAMES)) {
+  assert.deepEqual(result.byTopic[topic].map(({ label }) => label),
+    [first, last].filter(({ topics }) => topics.includes(topic)).map(({ label }) => label));
+}
+assert.equal(readFeatures("palm", { [single.id]: ["unknown", first.id] }).items.length, 0);
+assert.equal(readFeatures("palm", { [single.id]: "unknown" }).items.length, 0);
+assert.deepEqual(partsByRegion("unknown", "shape"), []);
+assert.equal(result.disclaimer, DISCLAIMER);
+assert.equal(esc('<script>"\'&</script>'), "&lt;script&gt;&quot;&#39;&amp;&lt;/script&gt;");
+
+const unsafe = KB.palm.groups[0].parts[0].options[0];
+const savedLabel = unsafe.label;
+try {
+  unsafe.label = "<script>測試</script>";
+  const html = renderXiangfa({ ...xiangfaState, palm: { [single.id]: first.id } });
+  assert.ok(html.includes("&lt;script&gt;測試&lt;/script&gt;"));
+  assert.ok(!html.includes(unsafe.label));
+} finally {
+  unsafe.label = savedLabel;
+}
+
+const facePhotoHtml = renderXiangfa({ ...xiangfaState, domain: "face", atlasBg: "male38", partRegion: "eyes" });
+assert.ok(facePhotoHtml.includes("assets/face/male-38.webp"));
+assert.ok(facePhotoHtml.includes("assets/face/eyes-brows-ab.webp"));
+const faceFemaleHtml = renderXiangfa({ ...xiangfaState, domain: "face", atlasBg: "female33", partRegion: "ears" });
+assert.ok(faceFemaleHtml.includes("assets/face/female-33.webp"));
+assert.ok(faceFemaleHtml.includes("assets/face/ear-ab.webp"));
+const faceLineHtml = renderXiangfa({ ...xiangfaState, domain: "face", atlasBg: "line" });
+assert.ok(!faceLineHtml.includes("xf-atlas-photo"));
+const faceUserHtml = renderXiangfa({ ...xiangfaState, domain: "face", atlasBg: "user", userPhoto: "blob:test-local", partRegion: "nose" });
+assert.ok(faceUserHtml.includes("blob:test-local"));
+assert.ok(faceUserHtml.includes("本機照片比對中"));
+
+const palmPhotoHtml = renderXiangfa({ ...xiangfaState, domain: "palm", partRegion: "life" });
+assert.ok(palmPhotoHtml.includes("assets/palm/palm-male-38.webp"));
+assert.ok(palmPhotoHtml.includes("assets/palm/palm-lines-quality-ab.webp"));
+const palmFemaleHtml = renderXiangfa({ ...xiangfaState, domain: "palm", atlasBg: { ...xiangfaState.atlasBg, palm: "palmFemale33" }, partRegion: "venus" });
+assert.ok(palmFemaleHtml.includes("assets/palm/palm-female-33.webp"));
+assert.ok(palmFemaleHtml.includes("assets/palm/palm-mounts-ab.webp"));
+
 
 console.log(`手相面相驗證通過：${statistics.join("；")}。`);
