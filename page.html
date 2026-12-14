@@ -53,10 +53,32 @@ footer{margin-top:28px;color:var(--muted);font-size:14px}
 .xf-chip{padding:5px 8px;font-size:14px}
 .xf-chip[aria-pressed=true],.xf-option[data-xf-spot=true]{color:var(--gold);border-color:var(--gold)}
 .xf-chip-count{color:var(--mint);font-size:12px;white-space:nowrap}
-.xf-detail-header{display:flex;align-items:start;justify-content:space-between;gap:10px}
-.xf-detail-header h4{margin:0}
-.xf-locator{width:84px;flex:none;pointer-events:none}
-.xf-locator svg{display:block;width:100%}
+.xf-detail{scroll-margin-top:12px}
+.xf-detail-header{display:grid;gap:10px;padding:12px;border:1px solid rgba(228,193,139,.45);border-radius:10px;background:linear-gradient(180deg,rgba(228,193,139,.1),rgba(20,33,49,.6))}
+.xf-detail-meta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;font-size:13px;color:var(--muted)}
+.xf-step-badge{display:inline-flex;align-items:center;gap:6px;padding:2px 8px;border-radius:99px;border:1px solid rgba(228,193,139,.5);background:var(--panel);color:var(--gold);font-size:12px;font-weight:600;white-space:nowrap}
+.xf-detail-header h4{margin:0;font-size:20px;line-height:1.3;color:var(--fg)}
+.xf-guide-body{display:grid;grid-template-columns:132px minmax(0,1fr);gap:12px;align-items:center}
+.xf-locator{width:132px;flex:none;pointer-events:none;padding:6px;border-radius:8px;border:1px solid var(--border);background:var(--bg)}
+.xf-locator svg{display:block;width:100%;height:auto}
+.xf-locator .xf-loc-off{opacity:1}
+.xf-locator .xf-loc-off text{display:none}
+.xf-locator .xf-loc-off :is(.xf-area,.xf-major-line,.xf-minor-line,.xf-dot){opacity:.14}
+.xf-locator .xf-loc-off .xf-feature-line{opacity:.3;stroke:var(--muted)}
+.xf-locator .xf-loc-off .xf-outline,.xf-locator .xf-outline{fill:var(--panel);stroke:var(--muted);stroke-width:3;opacity:.9}
+.xf-locator .xf-divider{stroke:var(--muted);opacity:.35}
+.xf-locator .xf-pupil{fill:var(--muted);opacity:.35}
+.xf-locator .xf-loc-on{filter:drop-shadow(0 0 6px rgba(228,193,139,.85))}
+.xf-locator .xf-loc-on .xf-area{fill:var(--gold);fill-opacity:.42;stroke:#ffe8b8;stroke-width:5}
+.xf-locator .xf-loc-on :is(.xf-major-line,.xf-minor-line,.xf-feature-line){stroke:#ffe8b8;stroke-width:6}
+.xf-locator .xf-loc-on .xf-outline{fill:rgba(228,193,139,.16);stroke:#ffe8b8;stroke-width:5;opacity:1}
+.xf-locator .xf-loc-on .xf-dot{fill:#ffe8b8;stroke:var(--bg);stroke-width:3}
+.xf-locator .xf-loc-on text{fill:#fff8e6;font-size:20px;font-weight:700;stroke:var(--bg);stroke-width:5px}
+.xf-guide-text{display:grid;gap:6px;min-width:0}
+.xf-guide-label{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--gold)}
+.xf-guide-hand{padding:1px 7px;border-radius:99px;border:1px solid var(--border);background:var(--panel);color:var(--mint);font-size:12px;font-weight:600}
+.xf-guide-where{margin:0;font-size:15px;line-height:1.5;color:var(--fg);font-weight:500}
+.xf-guide-tip{margin:0;font-size:13px;line-height:1.45;color:var(--muted)}
 .xf-loc-off{opacity:.2}
 .xf-part>p,.xf-explain>.muted{color:var(--muted);font-size:14px;margin:4px 0 8px}
 .xf-part{min-width:0;border:1px solid var(--border);border-radius:8px;margin:10px 0 0;padding:8px}
@@ -161,9 +183,9 @@ footer{margin-top:28px;color:var(--muted);font-size:14px}
 @media(width > 650px){
   .xf-atlas{position:sticky;top:12px}
   .xf-atlas svg{max-height:calc(100dvh - 180px)}
-  .xf-locator{display:none}
 }
 @media(max-width:650px){.xf-grid,.xf-nav-row,.xf-m-body{grid-template-columns:minmax(0,1fr)}.xf-ref-caps{grid-template-columns:1fr}.xf-compare-strip{grid-template-columns:84px 1fr}.xf-compare-strip img{width:84px;height:84px}}
+@media(max-width:400px){.xf-guide-body{grid-template-columns:110px minmax(0,1fr);gap:10px}.xf-locator{width:110px}}
 </style></head>
 <body>
 <header><div class="bar"><div class="brand"><b aria-hidden="true">✋</b> 手相面相查詢</div><small>本機運算 · 照片不上傳</small></div></header>

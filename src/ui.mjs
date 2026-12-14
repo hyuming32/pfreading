@@ -417,8 +417,22 @@ export function renderXiangfa(state) {
         </div>`).join("")}</nav>
         <section class="xf-detail" id="xf-detail" aria-labelledby="xf-detail-title">
           <div class="xf-detail-header">
-            <h4 id="xf-detail-title" tabindex="-1">${esc(title)} › ${esc(first.groupName)} › ${esc(first.name)}</h4>
-            <div class="xf-locator" aria-hidden="true">${renderAtlas(domain, spot ? focus : focusRegion, { interactive: false, spot, state })}</div>
+            <div class="xf-detail-meta">
+              <span>${esc(title)} › ${esc(first.groupName)}</span>
+              <span class="xf-step-badge">步驟 ${index + 1} / ${regions.length}</span>
+            </div>
+            <h4 id="xf-detail-title" tabindex="-1">${esc(first.name)}</h4>
+            <div class="xf-guide-body">
+              <div class="xf-locator" aria-hidden="true">${renderAtlas(domain, spot ? focus : focusRegion, { interactive: false, spot, state })}</div>
+              <div class="xf-guide-text">
+                <div class="xf-guide-label">
+                  <span>📍 觀察位置</span>
+                  ${domain === "palm" ? `<span class="xf-guide-hand">${esc(palmHandName(getPalmHand(state)))}掌心</span>` : ""}
+                </div>
+                <p class="xf-guide-where">${esc(first.where)}</p>
+                <p class="xf-guide-tip">先對照左側金色標示確認位置，再看下方範例圖勾選特徵。</p>
+              </div>
+            </div>
           </div>
           ${parts.map((part) => renderPart(domain, part, selected.get(part.id), spot, state)).join("")}
           <div class="xf-steps">
@@ -567,8 +581,9 @@ export function handleXiangfaClick(event, state) {
     state.spot = xfOption;
     queueMicrotask(() => {
       const document = panel.ownerDocument;
-      document.getElementById("xf-detail")?.scrollIntoView({ block: "nearest" });
-      document.getElementById(control.id || "xf-detail-title")?.focus({ preventScroll: true });
+      document.getElementById("xf-detail")?.scrollIntoView({ block: "start", behavior: "smooth" });
+      const focusTarget = xfStep ? "xf-detail-title" : (control.id || "xf-detail-title");
+      document.getElementById(focusTarget)?.focus({ preventScroll: true });
     });
     return true;
   } else {
