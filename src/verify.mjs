@@ -75,8 +75,10 @@ for (const [domain, minParts, minOptions] of [["palm", 20, 110], ["face", 25, 12
     if (part.refs !== undefined) {
       assert.ok(Array.isArray(part.refs) && part.refs.length > 0, `${domain}/${part.id} refs 格式錯誤`);
       for (const ref of part.refs) {
-        assert.ok(text(ref.src) && ref.src.startsWith(`assets/${domain}/`) && ref.src.endsWith(".webp"), `${domain}/${part.id} 圖片路徑錯誤`);
-        assert.ok(text(ref.title) && text(ref.a) && text(ref.b), `${domain}/${part.id} 圖說缺少欄位`);
+        assert.ok(text(ref.src) && ref.src.startsWith(`assets/${domain}/`) && /\.(webp|svg)$/.test(ref.src), `${domain}/${part.id} 圖片路徑錯誤`);
+        const hasAb = text(ref.a) && text(ref.b);
+        const hasItems = Array.isArray(ref.items) && ref.items.length >= 2 && ref.items.every(text);
+        assert.ok(text(ref.title) && (hasAb || hasItems), `${domain}/${part.id} 圖說缺少欄位`);
       }
     }
     assert.ok(Array.isArray(part.options) && part.options.length >= 4);

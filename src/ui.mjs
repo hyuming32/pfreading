@@ -201,6 +201,12 @@ function selectedOptions(part, selected) {
   return part.options.filter(({ id }) => eligible.includes(id));
 }
 
+function renderRefCaps(ref) {
+  const items = Array.isArray(ref.items) && ref.items.length ? ref.items : [ref.a, ref.b];
+  const cls = items.length > 2 ? "xf-ref-caps xf-ref-caps-multi" : "xf-ref-caps";
+  return `<div class="${cls}">${items.map((cap) => `<span>${esc(cap)}</span>`).join("")}</div>`;
+}
+
 function renderRefs(domain, part, state) {
   if (!part.refs?.length) return "";
   const userPhoto = getUserPhoto(state, domain);
@@ -212,13 +218,10 @@ function renderRefs(domain, part, state) {
     <button type="button" class="xf-ref-img-btn" data-xf-zoom="${esc(domain)}:${esc(part.id)}:${idx}" aria-label="放大檢視 ${esc(ref.title)}">
       <img src="${esc(ref.src)}" alt="${esc(ref.title)}" loading="lazy">
     </button>
-    <div class="xf-ref-caps">
-      <span>${esc(ref.a)}</span>
-      <span>${esc(ref.b)}</span>
-    </div>
+    ${renderRefCaps(ref)}
     ${userPhoto ? `<div class="xf-compare-strip">
       <img src="${esc(userPhoto)}" alt="本機上傳照片預覽">
-      <small><strong>本機照片比對中</strong>（僅留於瀏覽器本機，未上傳）。對照上方左 A／右 B 範例，直接於下方勾選特徵。</small>
+      <small><strong>本機照片比對中</strong>（僅留於瀏覽器本機，未上傳）。對照上方範例圖，直接於下方勾選特徵。</small>
     </div>` : ""}
   </div>`).join("")}</div>`;
 }
@@ -303,10 +306,7 @@ function renderLightbox(lightbox) {
         <button type="button" class="xf-mini-btn" data-xf-lightbox-close>關閉 (Esc)</button>
       </div>
       <img src="${esc(lightbox.src)}" alt="${esc(lightbox.title)}">
-      <div class="xf-ref-caps">
-        <span>${esc(lightbox.a)}</span>
-        <span>${esc(lightbox.b)}</span>
-      </div>
+      ${renderRefCaps(lightbox)}
     </div>
   </div>`;
 }
