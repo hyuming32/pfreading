@@ -1,6 +1,6 @@
 import {
   xiangfaState, mountXiangfa, handleXiangfaClick, handleXiangfaChange, handleXiangfaInput, setUserPhoto,
-  getPhotoAdjust, refreshPhotoTransform,
+  getPalmHand, getPhotoAdjust, refreshPhotoTransform,
 } from "./ui.mjs";
 import { applyKeystone, ensurePhotoSize, openCamera, runAutoAlign, runMeasure } from "./capture.mjs";
 
@@ -14,8 +14,10 @@ app.addEventListener("click", (event) => {
   const camera = event.target.closest("[data-xf-camera]");
   if (camera) {
     openCamera(state.domain, {
+      hand: getPalmHand(state),
       opener: camera,
-      onPhoto: (domain, url) => {
+      onPhoto: (domain, url, { hand } = {}) => {
+        if (domain === "palm" && (hand === "left" || hand === "right")) state.palmHand = hand;
         setUserPhoto(state, domain, url);
         render();
       },

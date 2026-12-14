@@ -1,8 +1,8 @@
 // 鏡頭拍攝與 MediaPipe 懶載入：只在使用者按下按鈕時才開鏡頭或下載模型，所有檔案皆來自本站 assets/。
 // 照片以 blob: URL 留在瀏覽器記憶體，絕不上傳。
-import { clearMeasure, getPhotoAdjust } from "./ui.mjs";
+import { clearMeasure, getAlignTemplatePoints, getPhotoAdjust, mirrorSvgPathX } from "./ui.mjs";
 import { autoAlign } from "./measure.mjs";
-import alignTemplates from "./align-templates.json";
+import palmGeometry from "./palm-geometry.json";
 
 const assetUrl = (path) => new URL(`assets/${path}`, document.baseURI).href;
 
@@ -153,7 +153,7 @@ export async function runAutoAlign(state, domain, render) {
     } else {
       if (!adj.w) Object.assign(adj, { w: canvas.width, h: canvas.height });
       // 偵測座標是正規化值，換成照片原始像素，與圖鑑中的 <image> 尺寸一致
-      adj.fit = autoAlign(domain, landmarks, alignTemplates[domain].points, { width: adj.w, height: adj.h });
+      adj.fit = autoAlign(domain, landmarks, getAlignTemplatePoints(domain, state), { width: adj.w, height: adj.h });
       Object.assign(adj, { x: 0, y: 0, scale: 100, rot: 0, flip: false, align: null });
     }
   } catch (error) {
@@ -217,11 +217,16 @@ const faceGuide = `<svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid meet
   <path d="M70 178 H230" stroke-dasharray="6 6"/>
   <text x="150" y="360">臉部置於框內 · 雙眼對齊虛線</text>
 </svg>`;
-// 右手掌心朝鏡頭時，拇指在畫面右側
-const palmGuide = `<svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-  <path d="M110 370 L106 300 Q86 270 92 240 L80 120 Q78 100 94 98 Q108 97 112 116 L122 200 L120 74 Q120 54 138 54 Q154 54 156 74 L160 196 L170 82 Q172 64 188 66 Q203 68 202 88 L198 204 L214 128 Q219 110 234 114 Q247 119 244 138 L232 236 Q250 222 270 205 Q284 194 292 206 Q298 218 284 232 L236 296 L222 370"/>
-  <text x="150" y="392">右手掌心朝上 · 五指併攏微張</text>
+// 手掌輔助線框直接沿用圖鑑標準真人輪廓，依左右手切換（右手拇指在右、左手拇指在左）
+const palmGuideRightOutline = palmGeometry.palmMale38.outline;
+const palmGuideLeftOutline = mirrorSvgPathX(palmGuideRightOutline);
+const palmGuide = (hand = "right") => {
+  const isLeft = hand === "left";
+  return `<svg viewBox="0 0 355 510" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+  <path class="xf-cam-guide-shape" d="${isLeft ? palmGuideLeftOutline : palmGuideRightOutline}"/>
+  <text x="177.5" y="498">${isLeft ? "左手掌心朝鏡頭 · 拇指在左側 · 五指併攏" : "右手掌心朝鏡頭 · 拇指在右側 · 五指併攏"}</text>
 </svg>`;
+};
 
 let camera;
 
@@ -280,7 +285,7 @@ async function startStream() {
 }
 
 async function shoot() {
-  const { root, domain, onPhoto } = camera;
+  const { root, domain, hand, onPhoto } = camera;
   const video = root.querySelector("video");
   if (!video.videoWidth) return;
   const canvas = document.createElement("canvas");
@@ -290,22 +295,44 @@ async function shoot() {
   stopStream(); // 擷取完立即關閉鏡頭、釋放硬體
   const url = await canvasToBlobUrl(canvas);
   closeCamera();
-  onPhoto(domain, url);
+  onPhoto(domain, url, { hand });
 }
 
-/** 開啟鏡頭 modal。onPhoto(domain, blobUrl) 在拍照後呼叫 */
-export function openCamera(domain, { onPhoto, opener }) {
+function updateCameraHandUI() {
+  if (!camera || camera.domain !== "palm") return;
+  const { root, hand } = camera;
+  const label = hand === "left" ? "左手掌心" : "右手掌心";
+  root.setAttribute("aria-label", `鏡頭拍攝${label}`);
+  const title = root.querySelector(".xf-lightbox-bar strong");
+  if (title) title.textContent = `🎥 拍攝${label}`;
+  const guide = root.querySelector(".xf-cam-guide");
+  if (guide) guide.innerHTML = palmGuide(hand);
+  for (const btn of root.querySelectorAll("[data-cam-hand]")) {
+    btn.setAttribute("aria-pressed", String(btn.dataset.camHand === hand));
+  }
+}
+
+/** 開啟鏡頭 modal。onPhoto(domain, blobUrl, { hand }) 在拍照後呼叫 */
+export function openCamera(domain, { hand = "right", onPhoto, opener }) {
   closeCamera();
+  const initialHand = hand === "left" ? "left" : "right";
+  const handLabel = initialHand === "left" ? "左手掌心" : "右手掌心";
   const root = document.createElement("div");
   root.className = "xf-cam";
   root.setAttribute("role", "dialog");
   root.setAttribute("aria-modal", "true");
-  root.setAttribute("aria-label", domain === "face" ? "鏡頭拍攝正面照" : "鏡頭拍攝右手掌心");
+  root.setAttribute("aria-label", domain === "face" ? "鏡頭拍攝正面照" : `鏡頭拍攝${handLabel}`);
+  const handBar = domain === "palm" ? `<div class="xf-cam-hand" role="group" aria-label="選擇拍攝左右手">
+      <button type="button" class="xf-mini-btn" data-cam-hand="right" aria-pressed="${initialHand === "right"}">✋ 右手</button>
+      <button type="button" class="xf-mini-btn" data-cam-hand="left" aria-pressed="${initialHand === "left"}">🤚 左手</button>
+      <small>慣用手看後天 · 非慣用手看先天</small>
+    </div>` : "";
   root.innerHTML = `<div class="xf-cam-box">
-    <div class="xf-lightbox-bar"><strong>${domain === "face" ? "🎥 拍攝正面照" : "🎥 拍攝右手掌心"}</strong>
+    <div class="xf-lightbox-bar"><strong>${domain === "face" ? "🎥 拍攝正面照" : `🎥 拍攝${handLabel}`}</strong>
       <button type="button" class="xf-mini-btn" data-cam-close>關閉 (Esc)</button></div>
+    ${handBar}
     <div class="xf-cam-stage"><video playsinline muted autoplay></video>
-      <div class="xf-cam-guide">${domain === "face" ? faceGuide : palmGuide}</div></div>
+      <div class="xf-cam-guide">${domain === "face" ? faceGuide : palmGuide(initialHand)}</div></div>
     <p class="xf-cam-status" role="status"></p>
     <div class="xf-cam-actions">
       <button type="button" data-cam-flip>🔄 切換前後鏡頭</button>
@@ -314,7 +341,7 @@ export function openCamera(domain, { onPhoto, opener }) {
     </div></div>`;
   document.body.append(root);
   camera = {
-    root, domain, onPhoto, opener,
+    root, domain, hand: initialHand, onPhoto, opener,
     facing: domain === "face" ? "user" : "environment",
     onKey: (event) => { if (event.key === "Escape") closeCamera(); },
   };
@@ -322,7 +349,13 @@ export function openCamera(domain, { onPhoto, opener }) {
   root.addEventListener("click", (event) => {
     const button = event.target.closest("button");
     if (event.target === root || button?.hasAttribute("data-cam-close")) closeCamera();
-    else if (button?.hasAttribute("data-cam-flip")) {
+    else if (button?.hasAttribute("data-cam-hand")) {
+      const next = button.dataset.camHand === "left" ? "left" : "right";
+      if (camera.hand !== next) {
+        camera.hand = next;
+        updateCameraHandUI();
+      }
+    } else if (button?.hasAttribute("data-cam-flip")) {
       camera.facing = camera.facing === "user" ? "environment" : "user";
       root.classList.remove("xf-cam-failed");
       startStream();

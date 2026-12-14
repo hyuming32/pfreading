@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { DISCLAIMER, KB, TOPIC_NAMES, listParts, partsByRegion, readFeatures } from "./engine.mjs";
-import { esc, renderXiangfa, xiangfaState } from "./ui.mjs";
+import { esc, getAlignTemplatePoints, getPalmHand, renderXiangfa, xiangfaState } from "./ui.mjs";
 import faceGeometry from "./face-geometry.json";
 import palmGeometry from "./palm-geometry.json";
 
@@ -282,8 +282,17 @@ assert.throws(() => measureHand([]));
     measure: { face: null, palm: job(synthHand({ index: 150, ring: 165 }), { label: "Left" }) },
   };
   const palmHtml = renderXiangfa(palmState);
-  assert.ok(palmHtml.includes("偵測到左手，本工具圖鑑以右手為基準"));
+  assert.ok(palmHtml.includes("偵測到左手，與目前圖鑑（右手）不同"));
   assert.ok(palmHtml.includes("無名指較長") && palmHtml.includes("掌紋深淺"));
+  // 切換為左手圖鑑後，量測左手不再警告；量測右手則提示切換右手
+  const leftPalmHtml = renderXiangfa({ ...palmState, palmHand: "left" });
+  assert.ok(leftPalmHtml.includes("左手掌圖鑑") && leftPalmHtml.includes('transform="translate(355 0) scale(-1 1)"'));
+  assert.ok(!leftPalmHtml.includes("與目前圖鑑"));
+  const leftExpectRightWarn = renderXiangfa({
+    ...palmState, palmHand: "left",
+    measure: { face: null, palm: job(synthHand(), { label: "Right" }) },
+  });
+  assert.ok(leftExpectRightWarn.includes("偵測到右手，與目前圖鑑（左手）不同"));
   const loading = renderXiangfa({ ...palmState, measure: { face: null, palm: { status: "loading" } } });
   assert.ok(loading.includes("正在本機載入模型") && loading.includes('data-xf-measure\n      aria-disabled="true"'));
   const failed = renderXiangfa({ ...palmState, measure: { face: null, palm: { status: "error", message: "<未偵測到手掌>" } } });
@@ -434,10 +443,24 @@ for (const [domain, geometry, presets] of [["face", faceGeometry, ["male38", "fe
     } else {
       for (const key of ["life", "head", "heart", "fate", "sun", "health", "marriage", "girdle", "wrist"]) assert.ok(geo.lines[key][0].startsWith("M") && finite(geo.lines[key].slice(1)), `${preset} ${key}`);
       for (const key of ["venus", "jupiter", "saturn", "apollo", "mercury", "luna", "mars1", "mars2", "plain"]) assert.ok(finite(geo.mounts[key]), `${preset} ${key}`);
+      assert.ok(geo.thumb[0] > 177.5 && geo.mounts.venus[0] > geo.mounts.luna[0], `${preset} 應為右手掌心（拇指與金星丘在右側）`);
     }
     const html = renderXiangfa({ ...xiangfaState, domain, atlasBg: { face: "male38", palm: "palmMale38", [domain]: preset } });
     for (const part of listParts(domain)) assert.ok(html.includes(`data-xf-part-region="${part.region}"`), `${preset} 圖鑑缺少 ${part.region}`);
   }
+}
+// 手相對齊範本：右手對齊右手範本不翻轉，左手對齊左手範本亦不翻轉
+assert.equal(autoAlign("palm", synthHand(), getAlignTemplatePoints("palm", { palmHand: "right" })).flip, false);
+const synthLeftHand = synthHand().map(([x, y]) => [400 - x, y]);
+assert.equal(autoAlign("palm", synthLeftHand, getAlignTemplatePoints("palm", { palmHand: "left" }), { width: 400, height: 500 }).flip, false);
+// 點擊切換左右手
+{
+  const s = { ...xiangfaState, palmHand: "right" };
+  const panel = { querySelector: () => ({ open: false }) };
+  const btn = { getAttribute: () => null, closest: (sel) => (sel === ".xf-panel" ? panel : null), dataset: { xfHand: "left" } };
+  const ev = { target: { closest: (sel) => (sel.includes("[data-xf-hand]") ? btn : null), matches: () => false } };
+  assert.equal(handleXiangfaClick(ev, s), true);
+  assert.equal(getPalmHand(s), "left");
 }
 
 console.log(`手相面相驗證通過：${statistics.join("；")}。`);

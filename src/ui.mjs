@@ -4,6 +4,7 @@ import palmGeometry from "./palm-geometry.json";
 
 export const xiangfaState = {
   domain: "palm",
+  palmHand: "right",
   palm: {},
   face: {},
   focus: null,
@@ -14,6 +15,9 @@ export const xiangfaState = {
   lightbox: null,
   measure: { face: null, palm: null },
 };
+
+export const getPalmHand = (state) => (state?.palmHand === "left" ? "left" : "right");
+const palmHandName = (hand) => (hand === "left" ? "左手" : "右手");
 
 export const esc = (value) => String(value).replace(/[&<>"']/g, (character) => ({
   "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
@@ -42,25 +46,25 @@ const getAtlasBg = (state, domain) => {
 };
 const getUserPhoto = (state, domain) => (typeof state?.userPhoto === "string" ? state.userPhoto : state?.userPhoto?.[domain] ?? null);
 
-const palmOutline = "M125 479 L122 417 Q97 389 73 346 L30 269 Q19 248 34 238 Q47 227 65 245 L111 288 L93 131 Q90 109 107 105 Q124 101 131 121 L156 218 L148 62 Q147 39 167 37 Q185 37 189 59 L205 208 L214 82 Q216 60 234 62 Q251 64 251 86 L249 219 L271 131 Q277 111 294 117 Q309 122 305 143 L289 256 Q287 280 293 315 Q305 370 260 416 L255 479 Z";
+const palmOutline = "M230 479 L233 417 Q258 389 282 346 L325 269 Q336 248 321 238 Q308 227 290 245 L244 288 L262 131 Q265 109 248 105 Q231 101 224 121 L199 218 L207 62 Q208 39 188 37 Q170 37 166 59 L150 208 L141 82 Q139 60 121 62 Q104 64 104 86 L106 219 L84 131 Q78 111 61 117 Q46 122 50 143 L66 256 Q68 280 62 315 Q50 370 95 416 L100 479 Z";
 const faceOutline = "M68 148 C48 60 101 23 180 23 C259 23 312 60 292 148 L284 250 Q274 321 235 353 Q208 383 180 388 Q152 383 125 353 Q86 321 76 250 Z";
 const palmHills = [
-  ["venus", "金星丘", 143, 329, 26, 39], ["jupiter", "木星丘", 144, 235, 20, 15],
-  ["saturn", "土星丘", 191, 225, 19, 13], ["apollo", "太陽丘", 235, 235, 19, 13],
-  ["mercury", "水星丘", 276, 245, 17, 13], ["luna", "月丘", 258, 371, 25, 29],
-  ["mars1", "一火星丘", 105, 275, 24, 13], ["mars2", "二火星丘", 263, 313, 28, 14],
-  ["plain", "明堂", 192, 334, 19, 16],
+  ["venus", "金星丘", 212, 329, 26, 39], ["jupiter", "木星丘", 211, 235, 20, 15],
+  ["saturn", "土星丘", 164, 225, 19, 13], ["apollo", "太陽丘", 120, 235, 19, 13],
+  ["mercury", "水星丘", 79, 245, 17, 13], ["luna", "月丘", 97, 371, 25, 29],
+  ["mars1", "一火星丘", 250, 275, 24, 13], ["mars2", "二火星丘", 92, 313, 28, 14],
+  ["plain", "明堂", 163, 334, 19, 16],
 ];
 const palmLines = [
-  ["life", "生命線", "M126 266 C181 284 184 354 160 411", 144, 403],
-  ["head", "智慧線", "M128 271 Q186 276 241 345", 211, 315],
-  ["heart", "感情線", "M290 269 Q225 300 157 252", 209, 270],
-  ["fate", "事業線", "M186 425 Q200 371 196 299", 197, 401],
-  ["sun", "太陽線", "M214 381 Q231 348 234 306", 220, 362],
-  ["health", "水星線", "M221 431 Q242 385 279 330", 268, 348],
-  ["marriage", "婚姻線", "M277 256 L290 253", 321, 259],
-  ["girdle", "金星帶", "M180 242 Q212 273 255 249", 210, 249],
-  ["wrist", "手頸線", "M126 441 Q177 456 257 440 M126 458 Q177 470 256 456", 183, 438],
+  ["life", "生命線", "M229 266 C174 284 171 354 195 411", 211, 403],
+  ["head", "智慧線", "M227 271 Q169 276 114 345", 144, 315],
+  ["heart", "感情線", "M65 269 Q130 300 198 252", 146, 270],
+  ["fate", "事業線", "M169 425 Q155 371 159 299", 158, 401],
+  ["sun", "太陽線", "M141 381 Q124 348 121 306", 135, 362],
+  ["health", "水星線", "M134 431 Q113 385 76 330", 87, 348],
+  ["marriage", "婚姻線", "M78 256 L65 253", 34, 259],
+  ["girdle", "金星帶", "M175 242 Q143 273 100 249", 145, 249],
+  ["wrist", "手頸線", "M229 441 Q178 456 98 440 M229 458 Q178 470 99 456", 172, 438],
 ];
 const facePalaces = [
   ["yintang", "印堂", 180, 151, 16, 11], ["nosetip", "鼻準", 180, 247, 17, 10],
@@ -91,12 +95,62 @@ const moleDots = [
 
 const defaultPalmGeometry = {
   outline: palmOutline,
-  shape: [190, 483],
-  fingers: [185, 143],
-  thumb: [52, 270],
+  shape: [165, 483],
+  fingers: [170, 143],
+  thumb: [303, 270],
   mounts: Object.fromEntries(palmHills.map(([region, , ...rest]) => [region, rest])),
   lines: Object.fromEntries(palmLines.map(([region, , ...rest]) => [region, rest])),
 };
+
+const PALM_VIEW_W = atlasBox.palm[0];
+const mirrorX = (x) => Math.round((PALM_VIEW_W - x) * 10) / 10;
+export function mirrorSvgPathX(path, width = PALM_VIEW_W) {
+  const tokens = String(path).match(/[MLQCZ]|-?\d+(?:\.\d+)?/g) ?? [];
+  const out = [];
+  const mx = (v) => String(Math.round((width - Number(v)) * 10) / 10);
+  for (let i = 0; i < tokens.length;) {
+    const t = tokens[i];
+    if (t === "M" || t === "L") {
+      out.push(`${t}${mx(tokens[i + 1])} ${tokens[i + 2]}`);
+      i += 3;
+    } else if (t === "Q") {
+      out.push(`Q${mx(tokens[i + 1])} ${tokens[i + 2]} ${mx(tokens[i + 3])} ${tokens[i + 4]}`);
+      i += 5;
+    } else if (t === "C") {
+      out.push(`C${mx(tokens[i + 1])} ${tokens[i + 2]} ${mx(tokens[i + 3])} ${tokens[i + 4]} ${mx(tokens[i + 5])} ${tokens[i + 6]}`);
+      i += 7;
+    } else if (t === "Z") {
+      out.push("Z");
+      i += 1;
+    } else {
+      out.push(t);
+      i += 1;
+    }
+  }
+  return out.join(" ");
+}
+
+const mirroredPalmCache = new WeakMap();
+function palmGeometryForHand(geo, hand) {
+  if (hand !== "left") return geo;
+  if (!mirroredPalmCache.has(geo)) {
+    mirroredPalmCache.set(geo, {
+      outline: mirrorSvgPathX(geo.outline),
+      shape: [mirrorX(geo.shape[0]), geo.shape[1]],
+      fingers: [mirrorX(geo.fingers[0]), geo.fingers[1]],
+      thumb: [mirrorX(geo.thumb[0]), geo.thumb[1]],
+      mounts: Object.fromEntries(Object.entries(geo.mounts).map(([k, [x, y, rx, ry]]) => [k, [mirrorX(x), y, rx, ry]])),
+      lines: Object.fromEntries(Object.entries(geo.lines).map(([k, [d, x, y]]) => [k, [mirrorSvgPathX(d), mirrorX(x), y]])),
+    });
+  }
+  return mirroredPalmCache.get(geo);
+}
+
+export function getAlignTemplatePoints(domain, state) {
+  const pts = alignTemplates[domain].points;
+  if (domain !== "palm" || getPalmHand(state) !== "left") return pts;
+  return Object.fromEntries(Object.entries(pts).map(([i, [x, y]]) => [i, [Math.round((PALM_VIEW_W - x) * 100) / 100, y]]));
+}
 const faceFeatureNames = [["ears", "耳"], ["brows", "眉"], ["eyes", "眼"], ["nose", "鼻"], ["mouth", "口"]];
 const defaultFaceGeometry = {
   outline: faceOutline,
@@ -131,8 +185,9 @@ function renderAtlasBackground(domain, state) {
   }
   const preset = atlasPresetsByDomain[domain]?.[mode];
   if (!preset?.src) return "";
+  const mirrorAttr = domain === "palm" && getPalmHand(state) === "left" ? ` transform="translate(${vbW} 0) scale(-1 1)"` : "";
   return `<defs><clipPath id="${clipId}"><rect x="0" y="0" width="${vbW}" height="${vbH}" rx="12"/></clipPath></defs>
-    <image href="${esc(preset.src)}" x="${preset.x}" y="${preset.y}" width="${preset.w}" height="${preset.h}" preserveAspectRatio="xMidYMid slice" clip-path="url(#${clipId})"/>`;
+    <g clip-path="url(#${clipId})"><image href="${esc(preset.src)}" x="${preset.x}" y="${preset.y}" width="${preset.w}" height="${preset.h}" preserveAspectRatio="xMidYMid slice"${mirrorAttr}/></g>`;
 }
 
 function renderAtlas(domain, focus, { interactive = true, done = new Set(), spot, state } = {}) {
@@ -143,7 +198,8 @@ function renderAtlas(domain, focus, { interactive = true, done = new Set(), spot
       data-xf-region="${esc(region)}" data-xf-part-region="${esc(alias)}"${optionId ? ` data-xf-option="${esc(optionId)}"` : ""}
       ${done.has(alias) ? 'data-xf-done="true"' : ""}><title>${esc(label)}</title>${content}</g>`;
   };
-  const svgLabel = interactive ? `aria-label="${esc(domain === "palm" ? "右手掌圖鑑" : "正面臉型圖鑑")}"` : 'aria-hidden="true"';
+  const hand = domain === "palm" ? getPalmHand(state) : null;
+  const svgLabel = interactive ? `aria-label="${esc(domain === "palm" ? `${palmHandName(hand)}掌圖鑑` : "正面臉型圖鑑")}"` : 'aria-hidden="true"';
   const labelAt = (label, x, y) => `<text x="${esc(x)}" y="${esc(y)}">${esc(label)}</text>`;
   const areas = (entries) => entries.map(([region, label, x, y, rx, ry]) =>
     target(region, label, `<ellipse class="xf-area" cx="${esc(x)}" cy="${esc(y)}" rx="${esc(rx)}" ry="${esc(ry)}"/>${labelAt(label, x, y + 4)}`)).join("");
@@ -152,8 +208,10 @@ function renderAtlas(domain, focus, { interactive = true, done = new Set(), spot
   if (domain === "palm") {
     const bgMarkup = interactive ? renderAtlasBackground("palm", state) : "";
     const photoClass = bgMarkup ? ' class="xf-atlas-photo"' : "";
-    // 真人手掌底圖各自有量測過的幾何（tools/gen_palm_geometry.py 產生），線條示意與本機照片沿用預設線稿
-    const geo = (bgMarkup && (palmGeometry[getAtlasBg(state, "palm")] ?? alignedGeometry(state, "palm"))) || defaultPalmGeometry;
+    // 真人手掌底圖與本機照片皆使用與拍照輔助框一致的真人手掌幾何，線條示意沿用預設線稿，並依左右手鏡像
+    const mode = getAtlasBg(state, "palm");
+    const baseGeo = (bgMarkup && (palmGeometry[mode] ?? alignedGeometry(state, "palm") ?? (mode === "user" ? palmGeometry.palmMale38 : null))) || defaultPalmGeometry;
+    const geo = palmGeometryForHand(baseGeo, hand);
     return `<svg viewBox="0 0 355 495"${photoClass} ${svgLabel}>
       ${bgMarkup}
       ${target("shape", "手型", `<path class="xf-outline" d="${esc(geo.outline)}"/>${labelAt("手型", ...geo.shape)}`)}
@@ -279,8 +337,15 @@ function renderAtlasControls(domain, state) {
   const presets = atlasPresetsByDomain[domain];
   const active = getAtlasBg(state, domain);
   const userPhoto = getUserPhoto(state, domain);
-  const photoLabel = domain === "palm" ? "右手掌照片" : "正面照片";
-  return `<div class="xf-atlas-bar" role="group" aria-label="切換${esc(domain === "palm" ? "手相" : "面相")}底圖">
+  const hand = domain === "palm" ? getPalmHand(state) : null;
+  const handText = palmHandName(hand);
+  const photoLabel = domain === "palm" ? `${handText}掌照片` : "正面照片";
+  const handSwitch = domain === "palm" ? `<div class="xf-hand-bar" role="group" aria-label="切換左右手">
+    <button type="button" data-xf-hand="right" aria-pressed="${hand === "right"}">✋ 右手</button>
+    <button type="button" data-xf-hand="left" aria-pressed="${hand === "left"}">🤚 左手</button>
+    <small class="xf-hand-hint">慣用手看後天 · 非慣用手看先天</small>
+  </div>` : "";
+  return `${handSwitch}<div class="xf-atlas-bar" role="group" aria-label="切換${esc(domain === "palm" ? "手相" : "面相")}底圖">
     ${Object.entries(presets).map(([key, { label }]) => `<button type="button" data-xf-bg="${esc(key)}" aria-pressed="${active === key}">${esc(label)}</button>`).join("")}
     ${userPhoto ? `<button type="button" data-xf-bg="user" aria-pressed="${active === "user"}">我的照片</button>` : ""}
   </div>
@@ -336,7 +401,7 @@ export function renderXiangfa(state) {
     </div>
     <div class="xf-grid">
       <figure class="xf-atlas${state.photoDrag && getAtlasBg(state, domain) === "user" && getUserPhoto(state, domain) ? " xf-atlas-dragging" : ""}">
-        <figcaption>${esc(title)}圖鑑 · ${domain === "palm" ? "點選右手掌心部位，可切換真人標準底圖或本機手掌照" : "點選臉部宮位，可切換真人標準底圖或本機照片"}</figcaption>
+        <figcaption>${esc(title)}圖鑑 · ${domain === "palm" ? `點選${palmHandName(getPalmHand(state))}掌心部位（左右手皆可切換對照）` : "點選臉部宮位，可切換真人標準底圖或本機照片"}</figcaption>
         ${renderAtlasControls(domain, state)}
         ${renderAtlas(domain, spot ? focus : focusRegion, { done, spot, state })}
       </figure>
@@ -353,7 +418,7 @@ export function renderXiangfa(state) {
         <section class="xf-detail" id="xf-detail" aria-labelledby="xf-detail-title">
           <div class="xf-detail-header">
             <h4 id="xf-detail-title" tabindex="-1">${esc(title)} › ${esc(first.groupName)} › ${esc(first.name)}</h4>
-            <div class="xf-locator" aria-hidden="true">${renderAtlas(domain, spot ? focus : focusRegion, { interactive: false, spot })}</div>
+            <div class="xf-locator" aria-hidden="true">${renderAtlas(domain, spot ? focus : focusRegion, { interactive: false, spot, state })}</div>
           </div>
           ${parts.map((part) => renderPart(domain, part, selected.get(part.id), spot, state)).join("")}
           <div class="xf-steps">
@@ -445,16 +510,23 @@ export function handleXiangfaClick(event, state) {
     state.measure[state.domain].applied = true;
     return true;
   }
-  const control = event.target.closest("[data-xf-domain], [data-xf-clear], [data-xf-region], [data-xf-step], [data-xf-bg], [data-xf-photo-clear], [data-xf-zoom]");
+  const control = event.target.closest("[data-xf-domain], [data-xf-clear], [data-xf-region], [data-xf-step], [data-xf-bg], [data-xf-hand], [data-xf-photo-clear], [data-xf-zoom]");
   if (!control || control.getAttribute("aria-disabled") === "true") return false;
   const panel = control.closest(".xf-panel");
   rememberDetails(panel, state);
-  const { xfDomain, xfRegion, xfPartRegion, xfStep, xfOption, xfBg, xfZoom } = control.dataset;
+  const { xfDomain, xfRegion, xfPartRegion, xfStep, xfOption, xfBg, xfHand, xfZoom } = control.dataset;
 
   if (xfZoom) {
     const ref = findRefByKey(xfZoom);
     if (!ref) return false;
     state.lightbox = ref;
+    return true;
+  }
+  if (xfHand) {
+    const nextHand = xfHand === "left" ? "left" : "right";
+    if (getPalmHand(state) === nextHand) return false;
+    state.palmHand = nextHand;
+    if (state.photoAdjust?.palm?.fit) state.photoAdjust.palm.fit = null;
     return true;
   }
   if (xfBg) {
@@ -673,8 +745,13 @@ export function renderMeasureCard(domain, state) {
   if (domain === "face" && !report.pose.ok) {
     warnings.push(`照片略偏斜，建議正視鏡頭重拍會更準（傾斜 ${Math.abs(report.pose.rollDeg)}°、左右臉寬比 ${report.pose.yawRatio}）。`);
   }
-  if (domain === "palm" && report.hand.side === "left") {
-    warnings.push("偵測到左手，本工具圖鑑以右手為基準（非慣用手看先天、慣用手看後天）。");
+  if (domain === "palm") {
+    const expectedHand = getPalmHand(state);
+    if (report.hand.side !== expectedHand) {
+      const detectedName = palmHandName(report.hand.side);
+      const expectedName = palmHandName(expectedHand);
+      warnings.push(`偵測到${detectedName}，與目前圖鑑（${expectedName}）不同；可點上方切換為「${detectedName}」對照（慣用手看後天、非慣用手看先天）。`);
+    }
   }
   const pending = report.suggestions.filter(({ partId, optionId }) => optionId && currentChoice(state, domain, partId) !== optionId);
   return `<section class="xf-measure" aria-live="polite">
