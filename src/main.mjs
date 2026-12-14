@@ -1,15 +1,22 @@
-import { xiangfaState, mountXiangfa, handleXiangfaClick, handleXiangfaChange, handleXiangfaInput, setUserPhoto } from "./ui.mjs";
-import { openCamera, runMeasure } from "./capture.mjs";
+import {
+  xiangfaState, mountXiangfa, handleXiangfaClick, handleXiangfaChange, handleXiangfaInput, setUserPhoto,
+  getPhotoAdjust, refreshPhotoTransform,
+} from "./ui.mjs";
+import { applyKeystone, ensurePhotoSize, openCamera, runAutoAlign, runMeasure } from "./capture.mjs";
 
+const state = xiangfaState;
 const app = document.querySelector("#app");
-const render = () => mountXiangfa(app, xiangfaState);
+const render = () => {
+  mountXiangfa(app, state);
+  ensurePhotoSize(state, state.domain, render);
+};
 app.addEventListener("click", (event) => {
   const camera = event.target.closest("[data-xf-camera]");
   if (camera) {
-    openCamera(xiangfaState.domain, {
+    openCamera(state.domain, {
       opener: camera,
       onPhoto: (domain, url) => {
-        setUserPhoto(xiangfaState, domain, url);
+        setUserPhoto(state, domain, url);
         render();
       },
     });
@@ -17,16 +24,51 @@ app.addEventListener("click", (event) => {
   }
   const measure = event.target.closest("[data-xf-measure]");
   if (measure) {
-    if (measure.getAttribute("aria-disabled") !== "true") runMeasure(xiangfaState, xiangfaState.domain, render);
+    if (measure.getAttribute("aria-disabled") !== "true") runMeasure(state, state.domain, render);
     return;
   }
-  if (handleXiangfaClick(event, xiangfaState)) render();
+  const align = event.target.closest("[data-xf-align]");
+  if (align) {
+    if (align.getAttribute("aria-disabled") !== "true") runAutoAlign(state, state.domain, render);
+    return;
+  }
+  if (handleXiangfaClick(event, state)) render();
 });
-app.addEventListener("change", (event) => { if (handleXiangfaChange(event, xiangfaState)) render(); });
-app.addEventListener("input", (event) => { if (handleXiangfaInput(event, xiangfaState)) render(); });
+app.addEventListener("change", (event) => {
+  const keystone = event.target.closest('input[data-xf-adj="keystone"]');
+  if (keystone) {
+    applyKeystone(state, state.domain, Number(keystone.value) || 0, render);
+    return;
+  }
+  if (handleXiangfaChange(event, state)) render();
+});
+app.addEventListener("input", (event) => { if (handleXiangfaInput(event, state)) render(); });
+
+// 「拖曳移動照片」開啟時，在圖鑑上拖曳即可平移照片
+let drag = null;
+app.addEventListener("pointerdown", (event) => {
+  const svg = event.target.closest(".xf-atlas-dragging svg");
+  if (!svg || event.button !== 0) return;
+  const adj = getPhotoAdjust(state, state.domain);
+  const unit = svg.viewBox.baseVal.width / svg.getBoundingClientRect().width;
+  drag = { id: event.pointerId, svg, unit, x0: event.clientX, y0: event.clientY, ax: adj.x, ay: adj.y };
+  svg.setPointerCapture(event.pointerId);
+  event.preventDefault();
+});
+app.addEventListener("pointermove", (event) => {
+  if (!drag || event.pointerId !== drag.id) return;
+  const adj = getPhotoAdjust(state, state.domain);
+  adj.x = Math.round(drag.ax + (event.clientX - drag.x0) * drag.unit);
+  adj.y = Math.round(drag.ay + (event.clientY - drag.y0) * drag.unit);
+  refreshPhotoTransform(drag.svg.closest(".xf-atlas"), state);
+});
+for (const type of ["pointerup", "pointercancel"]) {
+  app.addEventListener(type, (event) => { if (drag?.id === event.pointerId) drag = null; });
+}
+
 document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape" && xiangfaState.lightbox) {
-    xiangfaState.lightbox = null;
+  if (event.key === "Escape" && state.lightbox) {
+    state.lightbox = null;
     render();
   }
 });
