@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; img-src 'self' data: blob:; base-uri 'none'; form-action 'none'">
 <title>手相面相查詢</title>
 <style>
 :root{color-scheme:dark;--bg:#131b28;--bar:#182332;--panel:#1b2939;--inner:#142131;--border:#3d5163;--fg:#f4ecd9;--muted:#b2c3cf;--gold:#e4c18b;--mint:#a6d4ca;--blue:#a6c6e7}
@@ -79,12 +79,38 @@ footer{margin-top:28px;color:var(--muted);font-size:14px}
 .xf-tone-good{color:var(--mint)}.xf-tone-neutral{color:var(--blue)}.xf-tone-caution{color:var(--gold)}
 .xf-topics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,175px),1fr));gap:8px}
 .xf-topics h5,.xf-topics p{margin:0}.xf-topics ul{padding-inline-start:18px}
+.xf-atlas-bar{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 6px}
+.xf-atlas-bar button,.xf-mini-btn{min-height:32px;padding:4px 10px;font-size:13px;border-radius:7px}
+.xf-atlas-bar [aria-pressed="true"]{color:var(--gold);border-color:var(--gold);background:var(--panel)}
+.xf-atlas-photo .xf-outline,.xf-atlas-photo .xf-pupil{opacity:.15}
+.xf-atlas-photo .xf-feature-line{stroke-opacity:.45}
+.xf-atlas-photo .xf-area{fill-opacity:.14;stroke-opacity:.7}
+.xf-atlas-photo .xf-divider{stroke:var(--gold);stroke-opacity:.75}
+.xf-photo-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px;padding:8px 10px;border:1px dashed var(--border);border-radius:8px;background:var(--panel);font-size:13px}
+.xf-photo-tools label{display:inline-flex;align-items:center;gap:6px;color:var(--muted)}
+.xf-photo-tools input[type=range]{width:92px;accent-color:var(--gold)}
+.xf-file-label{display:inline-flex;align-items:center;gap:6px;cursor:pointer;color:var(--gold);border:1px solid var(--gold);border-radius:7px;padding:4px 10px;min-height:32px;font-size:13px;background:var(--inner)}
+.xf-file-label input{display:none}
+.xf-refs{display:grid;gap:8px;margin:8px 0 10px}
+.xf-ref-card{border:1px solid var(--border);border-radius:8px;padding:8px;background:var(--panel)}
+.xf-ref-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;font-size:13px;color:var(--gold)}
+.xf-ref-img-btn{display:block;width:100%;padding:0;border:none;background:none;min-height:0;cursor:zoom-in}
+.xf-ref-img-btn img{display:block;width:100%;height:auto;border-radius:6px;border:1px solid var(--border)}
+.xf-ref-caps{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px;font-size:13px;color:var(--muted)}
+.xf-ref-caps span{background:var(--inner);padding:5px 8px;border-radius:6px;border:1px solid var(--border)}
+.xf-compare-strip{display:grid;grid-template-columns:108px 1fr;gap:8px;align-items:center;margin-top:8px;padding-top:8px;border-top:1px dashed var(--border)}
+.xf-compare-strip img{width:108px;height:108px;object-fit:cover;border-radius:6px;border:1px solid var(--gold)}
+.xf-compare-strip small{display:block;color:var(--muted);line-height:1.45}
+.xf-lightbox{position:fixed;inset:0;z-index:99;background:rgba(9,14,22,.86);display:grid;place-items:center;padding:20px}
+.xf-lightbox-box{max-width:min(960px,96vw);background:var(--panel);border:1px solid var(--gold);border-radius:12px;padding:14px}
+.xf-lightbox-box img{display:block;max-width:100%;max-height:72vh;margin:0 auto;border-radius:8px}
+.xf-lightbox-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}
 @media(width > 650px){
   .xf-atlas{position:sticky;top:12px}
-  .xf-atlas svg{max-height:calc(100dvh - 80px)}
+  .xf-atlas svg{max-height:calc(100dvh - 180px)}
   .xf-locator{display:none}
 }
-@media(max-width:650px){.xf-grid,.xf-nav-row{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:650px){.xf-grid,.xf-nav-row{grid-template-columns:minmax(0,1fr)}.xf-ref-caps{grid-template-columns:1fr}.xf-compare-strip{grid-template-columns:84px 1fr}.xf-compare-strip img{width:84px;height:84px}}
 </style></head>
 <body>
 <header><div class="bar"><div class="brand"><b aria-hidden="true">✋</b> 手相面相查詢</div><small>純離線 · 資料不上傳</small></div></header>

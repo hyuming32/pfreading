@@ -1,11 +1,30 @@
 import { KB, TOPIC_NAMES, listParts, partsByRegion, readFeatures } from "./engine.mjs";
 
-export const xiangfaState = { domain: "palm", palm: {}, face: {}, focus: null };
+export const xiangfaState = {
+  domain: "palm",
+  palm: {},
+  face: {},
+  focus: null,
+  atlasBg: "male38",
+  userPhoto: null,
+  photoScale: 100,
+  photoY: 0,
+  lightbox: null,
+};
+
 export const esc = (value) => String(value).replace(/[&<>"']/g, (character) => ({
   "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
 })[character]);
 
 const toneNames = { good: "順勢", neutral: "平常", caution: "留意" };
+const faceAtlasPresets = {
+  male38: { label: "男相 38歲", src: "assets/face/male-38.webp", x: -36, y: 14, w: 432, h: 395 },
+  female33: { label: "女相 33歲", src: "assets/face/female-33.webp", x: -22, y: 0, w: 404, h: 442 },
+  male48: { label: "中年 48歲", src: "assets/face/male-48.webp", x: -36, y: 14, w: 432, h: 395 },
+  male62: { label: "晚年 62歲", src: "assets/face/male-62.webp", x: -36, y: 14, w: 432, h: 395 },
+  line: { label: "線條示意", src: null },
+};
+
 const palmOutline = "M125 479 L122 417 Q97 389 73 346 L30 269 Q19 248 34 238 Q47 227 65 245 L111 288 L93 131 Q90 109 107 105 Q124 101 131 121 L156 218 L148 62 Q147 39 167 37 Q185 37 189 59 L205 208 L214 82 Q216 60 234 62 Q251 64 251 86 L249 219 L271 131 Q277 111 294 117 Q309 122 305 143 L289 256 Q287 280 293 315 Q305 370 260 416 L255 479 Z";
 const faceOutline = "M68 148 C48 60 101 23 180 23 C259 23 312 60 292 148 L284 250 Q274 321 235 353 Q208 383 180 388 Q152 383 125 353 Q86 321 76 250 Z";
 const palmHills = [
@@ -53,7 +72,24 @@ const moleDots = [
   ]],
 ];
 
-function renderAtlas(domain, focus, { interactive = true, done = new Set(), spot } = {}) {
+function renderFaceBackground(state) {
+  const mode = state?.atlasBg ?? "male38";
+  if (mode === "user" && state?.userPhoto) {
+    const scale = (Number(state.photoScale) || 100) / 100;
+    const w = Math.round(360 * scale);
+    const h = Math.round(400 * scale);
+    const x = Math.round((360 - w) / 2);
+    const y = Math.round((400 - h) / 2 + (Number(state.photoY) || 0));
+    return `<defs><clipPath id="xf-face-bg-clip"><rect x="0" y="0" width="360" height="400" rx="12"/></clipPath></defs>
+      <image data-xf-user-bg-img href="${esc(state.userPhoto)}" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid slice" clip-path="url(#xf-face-bg-clip)"/>`;
+  }
+  const preset = faceAtlasPresets[mode];
+  if (!preset?.src) return "";
+  return `<defs><clipPath id="xf-face-bg-clip"><rect x="0" y="0" width="360" height="400" rx="12"/></clipPath></defs>
+    <image href="${esc(preset.src)}" x="${preset.x}" y="${preset.y}" width="${preset.w}" height="${preset.h}" preserveAspectRatio="xMidYMid slice" clip-path="url(#xf-face-bg-clip)"/>`;
+}
+
+function renderAtlas(domain, focus, { interactive = true, done = new Set(), spot, state } = {}) {
   const target = (region, label, content, alias = region, optionId) => {
     const active = optionId && !spot ? focus === alias : focus === region && (!spot || spot === optionId);
     if (!interactive) return `<g class="${active ? "xf-loc-on" : "xf-loc-off"}">${content}</g>`;
@@ -77,6 +113,8 @@ function renderAtlas(domain, focus, { interactive = true, done = new Set(), spot
     </svg>`;
   }
 
+  const bgMarkup = interactive ? renderFaceBackground(state) : "";
+  const photoClass = bgMarkup ? ' class="xf-atlas-photo"' : "";
   const faceFeatures = [
     ["ears", "耳", "M69 150 C38 137 38 178 51 213 Q59 240 78 224 M291 150 C322 137 322 178 309 213 Q301 240 282 224", 43, 197],
     ["brows", "眉", "M103 153 Q124 143 153 153 M207 153 Q236 143 257 153", 93, 151],
@@ -84,7 +122,8 @@ function renderAtlas(domain, focus, { interactive = true, done = new Set(), spot
     ["nose", "鼻", "M172 190 L155 234 Q180 258 205 234 L188 190", 214, 238],
     ["mouth", "口", "M145 297 Q166 282 180 290 Q194 282 215 297 Q180 322 145 297 Z M145 297 Q180 303 215 297", 232, 299],
   ];
-  return `<svg viewBox="0 0 360 400" ${svgLabel}>
+  return `<svg viewBox="0 0 360 400"${photoClass} ${svgLabel}>
+    ${bgMarkup}
     <path class="xf-outline" d="${esc(faceOutline)}"/>
     <path class="xf-feature-line" d="M73 113 Q95 70 128 69 Q157 69 180 51 Q203 69 232 69 Q265 70 287 113"/>
     <path class="xf-divider" d="M29 156 H331 M29 248 H331"/>
@@ -109,12 +148,34 @@ function selectedOptions(part, selected) {
   return part.options.filter(({ id }) => eligible.includes(id));
 }
 
-function renderPart(domain, part, selected, focused) {
+function renderRefs(part, state) {
+  if (!part.refs?.length) return "";
+  return `<div class="xf-refs">${part.refs.map((ref, idx) => `<div class="xf-ref-card">
+    <div class="xf-ref-head">
+      <strong>參考對照 · ${esc(ref.title)}</strong>
+      <button type="button" class="xf-mini-btn" data-xf-zoom="${esc(part.id)}:${idx}">放大檢視</button>
+    </div>
+    <button type="button" class="xf-ref-img-btn" data-xf-zoom="${esc(part.id)}:${idx}" aria-label="放大檢視 ${esc(ref.title)}">
+      <img src="${esc(ref.src)}" alt="${esc(ref.title)}" loading="lazy">
+    </button>
+    <div class="xf-ref-caps">
+      <span>${esc(ref.a)}</span>
+      <span>${esc(ref.b)}</span>
+    </div>
+    ${state?.userPhoto ? `<div class="xf-compare-strip">
+      <img src="${esc(state.userPhoto)}" alt="本機上傳照片預覽">
+      <small><strong>本機照片比對中</strong>（僅留於瀏覽器本機，未上傳）。對照上方左 A／右 B 範例，直接於下方勾選特徵。</small>
+    </div>` : ""}
+  </div>`).join("")}</div>`;
+}
+
+function renderPart(domain, part, selected, focused, state) {
   const single = part.select === "one";
   const options = single ? [{ id: "", label: "未選／不確定" }, ...part.options] : part.options;
   const active = selected[0]?.id ?? "";
   return `<fieldset class="xf-part" id="xf-part-${esc(part.id)}">
     <legend>${esc(part.name)}</legend><p>${esc(part.where)}</p>
+    ${renderRefs(part, state)}
     <div class="xf-options">
       ${options.map(({ id, label }) => `<label class="xf-option"${domain === "face" && id === focused ? ' data-xf-spot="true"' : ""}>
       <input id="xf-option-${esc(part.id)}-${esc(id)}" name="xf-${esc(part.id)}" data-xf-part="${esc(part.id)}"
@@ -157,6 +218,40 @@ function renderResults({ items, byTopic, disclaimer }) {
   </section>`;
 }
 
+function renderFaceAtlasControls(state) {
+  const active = state.atlasBg ?? "male38";
+  return `<div class="xf-atlas-bar" role="group" aria-label="切換面相底圖">
+    ${Object.entries(faceAtlasPresets).map(([key, { label }]) => `<button type="button" data-xf-bg="${esc(key)}" aria-pressed="${active === key}">${esc(label)}</button>`).join("")}
+    ${state.userPhoto ? `<button type="button" data-xf-bg="user" aria-pressed="${active === "user"}">我的照片</button>` : ""}
+  </div>
+  <div class="xf-photo-tools">
+    <label class="xf-file-label">
+      <span>📷 ${state.userPhoto ? "更換本機照片" : "上傳照片對照（不上傳）"}</span>
+      <input type="file" accept="image/*" data-xf-upload>
+    </label>
+    ${state.userPhoto ? `<button type="button" class="xf-mini-btn" data-xf-photo-clear>移除照片</button>
+      ${active === "user" ? `<label>縮放 <input type="range" min="70" max="170" value="${esc(state.photoScale ?? 100)}" data-xf-photo-scale></label>
+      <label>上下 <input type="range" min="-80" max="80" value="${esc(state.photoY ?? 0)}" data-xf-photo-y></label>` : ""}` : ""}
+  </div>`;
+}
+
+function renderLightbox(lightbox) {
+  if (!lightbox) return "";
+  return `<div class="xf-lightbox" data-xf-lightbox-close role="dialog" aria-modal="true" aria-label="${esc(lightbox.title)}">
+    <div class="xf-lightbox-box">
+      <div class="xf-lightbox-bar">
+        <strong>${esc(lightbox.title)}</strong>
+        <button type="button" class="xf-mini-btn" data-xf-lightbox-close>關閉 (Esc)</button>
+      </div>
+      <img src="${esc(lightbox.src)}" alt="${esc(lightbox.title)}">
+      <div class="xf-ref-caps">
+        <span>${esc(lightbox.a)}</span>
+        <span>${esc(lightbox.b)}</span>
+      </div>
+    </div>
+  </div>`;
+}
+
 export function renderXiangfa(state) {
   const { domain, focus } = state;
   const { title, groups, notes, school } = KB[domain];
@@ -175,15 +270,16 @@ export function renderXiangfa(state) {
   }
 
   return `<section class="xf-panel">
-    <p>依圖鑑辨認部位，選擇觀察到的特徵，即可查閱傳統相法解讀。</p>
+    <p>依圖鑑點選部位，對照真人範例圖勾選觀察到的特徵，即可即時查閱傳統相法解讀。</p>
     <div class="xf-controls">
       ${Object.entries(KB).map(([key, kb]) => `<button type="button" data-xf-domain="${esc(key)}" aria-pressed="${key === domain}">${esc(kb.title)}</button>`).join("")}
       <button type="button" data-xf-clear>清除選擇</button>
     </div>
     <div class="xf-grid">
       <figure class="xf-atlas">
-        <figcaption>${esc(title)}圖鑑 · ${domain === "palm" ? "右手掌心示意" : "正面示意，粉色圓點標示痣位"}</figcaption>
-        ${renderAtlas(domain, spot ? focus : focusRegion, { done, spot })}
+        <figcaption>${esc(title)}圖鑑 · ${domain === "palm" ? "右手掌心示意" : "點選臉部宮位，可切換真人標準底圖或本機照片"}</figcaption>
+        ${domain === "face" ? renderFaceAtlasControls(state) : ""}
+        ${renderAtlas(domain, spot ? focus : focusRegion, { done, spot, state })}
       </figure>
       <div class="xf-picker">
         <nav class="xf-nav" aria-label="部位導覽">${groups.map((group) => `<div class="xf-nav-row">
@@ -200,7 +296,7 @@ export function renderXiangfa(state) {
             <h4 id="xf-detail-title" tabindex="-1">${esc(title)} › ${esc(first.groupName)} › ${esc(first.name)}</h4>
             <div class="xf-locator" aria-hidden="true">${renderAtlas(domain, spot ? focus : focusRegion, { interactive: false, spot })}</div>
           </div>
-          ${parts.map((part) => renderPart(domain, part, selected.get(part.id), spot)).join("")}
+          ${parts.map((part) => renderPart(domain, part, selected.get(part.id), spot, state)).join("")}
           <div class="xf-steps">
             <button type="button" id="xf-prev" data-xf-step="-1" aria-disabled="${esc(index === 0)}">‹ 上一個部位</button>
             <button type="button" id="xf-next" data-xf-step="1" aria-disabled="${esc(index === regions.length - 1)}">下一個部位 ›</button>
@@ -213,12 +309,23 @@ export function renderXiangfa(state) {
       <summary>流派與觀察方式</summary>
       <p>${esc(school)}</p><ul>${notes.map((note) => `<li>${esc(note)}</li>`).join("")}</ul>
     </details>
+    ${renderLightbox(state.lightbox)}
   </section>`;
 }
 
 function rememberDetails(panel, state) {
   state.notesOpen ??= {};
   state.notesOpen[state.domain] = panel.querySelector(".xf-notes").open;
+}
+
+function findRefByKey(key) {
+  const [partId, idxStr] = String(key).split(":");
+  const idx = Number(idxStr);
+  for (const group of KB.face.groups) {
+    const part = group.parts.find(({ id }) => id === partId);
+    if (part?.refs?.[idx]) return part.refs[idx];
+  }
+  return null;
 }
 
 export function mountXiangfa(output, state) {
@@ -253,11 +360,37 @@ export function mountXiangfa(output, state) {
 }
 
 export function handleXiangfaClick(event, state) {
-  const control = event.target.closest("[data-xf-domain], [data-xf-clear], [data-xf-region], [data-xf-step]");
+  if (state.lightbox && (event.target.matches("[data-xf-lightbox-close]") || event.target.closest("button[data-xf-lightbox-close]"))) {
+    state.lightbox = null;
+    return true;
+  }
+  const control = event.target.closest("[data-xf-domain], [data-xf-clear], [data-xf-region], [data-xf-step], [data-xf-bg], [data-xf-photo-clear], [data-xf-zoom]");
   if (!control || control.getAttribute("aria-disabled") === "true") return false;
   const panel = control.closest(".xf-panel");
   rememberDetails(panel, state);
-  const { xfDomain, xfRegion, xfPartRegion, xfStep, xfOption } = control.dataset;
+  const { xfDomain, xfRegion, xfPartRegion, xfStep, xfOption, xfBg, xfZoom } = control.dataset;
+
+  if (xfZoom) {
+    const ref = findRefByKey(xfZoom);
+    if (!ref) return false;
+    state.lightbox = ref;
+    return true;
+  }
+  if (xfBg) {
+    if (state.atlasBg === xfBg) return false;
+    state.atlasBg = xfBg;
+    return true;
+  }
+  if (control.hasAttribute("data-xf-photo-clear")) {
+    if (state.userPhoto && typeof URL !== "undefined" && URL.revokeObjectURL) {
+      try { URL.revokeObjectURL(state.userPhoto); } catch {}
+    }
+    state.userPhoto = null;
+    state.photoScale = 100;
+    state.photoY = 0;
+    if (state.atlasBg === "user") state.atlasBg = "male38";
+    return true;
+  }
 
   if (xfDomain) {
     if (state.domain === xfDomain) return false;
@@ -288,6 +421,22 @@ export function handleXiangfaClick(event, state) {
 }
 
 export function handleXiangfaChange(event, state) {
+  const upload = event.target.closest("input[data-xf-upload]");
+  if (upload) {
+    const file = upload.files?.[0];
+    if (!file) return false;
+    const panel = upload.closest(".xf-panel");
+    rememberDetails(panel, state);
+    if (state.userPhoto && typeof URL !== "undefined" && URL.revokeObjectURL) {
+      try { URL.revokeObjectURL(state.userPhoto); } catch {}
+    }
+    state.userPhoto = URL.createObjectURL(file);
+    state.atlasBg = "user";
+    state.photoScale = 100;
+    state.photoY = 0;
+    return true;
+  }
+
   const input = event.target.closest("input[data-xf-part]");
   if (!input) return false;
   const panel = input.closest(".xf-panel");
@@ -306,5 +455,25 @@ export function handleXiangfaChange(event, state) {
     delete selections[part];
   }
   queueMicrotask(() => panel.ownerDocument.getElementById(input.id)?.focus({ preventScroll: true }));
+  return true;
+}
+
+export function handleXiangfaInput(event, state) {
+  const scaleInput = event.target.closest("input[data-xf-photo-scale]");
+  const yInput = event.target.closest("input[data-xf-photo-y]");
+  if (!scaleInput && !yInput) return false;
+  if (scaleInput) state.photoScale = Number(scaleInput.value) || 100;
+  if (yInput) state.photoY = Number(yInput.value) || 0;
+  const img = event.target.closest(".xf-atlas")?.querySelector("image[data-xf-user-bg-img]");
+  if (img) {
+    const scale = (Number(state.photoScale) || 100) / 100;
+    const w = Math.round(360 * scale);
+    const h = Math.round(400 * scale);
+    img.setAttribute("x", String(Math.round((360 - w) / 2)));
+    img.setAttribute("y", String(Math.round((400 - h) / 2 + (Number(state.photoY) || 0))));
+    img.setAttribute("width", String(w));
+    img.setAttribute("height", String(h));
+    return false;
+  }
   return true;
 }

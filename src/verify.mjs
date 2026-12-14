@@ -70,6 +70,13 @@ for (const [domain, minParts, minOptions] of [["palm", 20, 110], ["face", 25, 12
     assert.ok(svg.includes(`data-xf-region="${part.region}"`), `缺少圖鑑區塊 ${part.region}`);
     assert.ok(partsByRegion(domain, part.region).some(({ id }) => id === part.id));
     assert.ok(["one", "many"].includes(part.select));
+    if (part.refs !== undefined) {
+      assert.ok(Array.isArray(part.refs) && part.refs.length > 0, `${domain}/${part.id} refs 格式錯誤`);
+      for (const ref of part.refs) {
+        assert.ok(text(ref.src) && ref.src.startsWith("assets/face/") && ref.src.endsWith(".webp"), `${domain}/${part.id} 圖片路徑錯誤`);
+        assert.ok(text(ref.title) && text(ref.a) && text(ref.b), `${domain}/${part.id} 圖說缺少欄位`);
+      }
+    }
     assert.ok(Array.isArray(part.options) && part.options.length >= 4);
     unique(part.options.map(({ id }) => id));
     for (const option of part.options) {
@@ -131,4 +138,17 @@ try {
 } finally {
   unsafe.label = savedLabel;
 }
+
+const facePhotoHtml = renderXiangfa({ ...xiangfaState, domain: "face", atlasBg: "male38", partRegion: "eyes" });
+assert.ok(facePhotoHtml.includes("assets/face/male-38.webp"));
+assert.ok(facePhotoHtml.includes("assets/face/eyes-brows-ab.webp"));
+const faceFemaleHtml = renderXiangfa({ ...xiangfaState, domain: "face", atlasBg: "female33", partRegion: "ears" });
+assert.ok(faceFemaleHtml.includes("assets/face/female-33.webp"));
+assert.ok(faceFemaleHtml.includes("assets/face/ear-ab.webp"));
+const faceLineHtml = renderXiangfa({ ...xiangfaState, domain: "face", atlasBg: "line" });
+assert.ok(!faceLineHtml.includes("xf-atlas-photo"));
+const faceUserHtml = renderXiangfa({ ...xiangfaState, domain: "face", atlasBg: "user", userPhoto: "blob:test-local", partRegion: "nose" });
+assert.ok(faceUserHtml.includes("blob:test-local"));
+assert.ok(faceUserHtml.includes("本機照片比對中"));
+
 console.log(`手相面相驗證通過：${statistics.join("；")}。`);
