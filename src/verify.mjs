@@ -354,5 +354,4 @@ const palmFemaleHtml = renderXiangfa({ ...xiangfaState, domain: "palm", atlasBg:
 assert.ok(palmFemaleHtml.includes("assets/palm/palm-female-33.webp"));
 assert.ok(palmFemaleHtml.includes("assets/palm/palm-mounts-ab.webp"));
 
-
 console.log(`手相面相驗證通過：${statistics.join("；")}。`);
