@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; img-src 'self' data: blob:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; connect-src 'self'; img-src 'self' data: blob:; worker-src 'self' blob:; base-uri 'none'; form-action 'none'">
 <title>手相面相查詢</title>
 <style>
 :root{color-scheme:dark;--bg:#131b28;--bar:#182332;--panel:#1b2939;--inner:#142131;--border:#3d5163;--fg:#f4ecd9;--muted:#b2c3cf;--gold:#e4c18b;--mint:#a6d4ca;--blue:#a6c6e7}
@@ -105,15 +105,60 @@ footer{margin-top:28px;color:var(--muted);font-size:14px}
 .xf-lightbox-box{max-width:min(960px,96vw);background:var(--panel);border:1px solid var(--gold);border-radius:12px;padding:14px}
 .xf-lightbox-box img{display:block;max-width:100%;max-height:72vh;margin:0 auto;border-radius:8px}
 .xf-lightbox-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}
+.xf-adjust{margin-top:8px;padding:8px 10px;border:1px solid var(--border);border-radius:8px;background:var(--panel);font-size:13px}
+.xf-adjust-bar{display:flex;flex-wrap:wrap;gap:6px}
+.xf-adjust-bar [aria-pressed=true]{color:var(--gold);border-color:var(--gold);background:var(--inner)}
+.xf-adjust-note{margin:6px 0;color:var(--muted)}
+.xf-adjust-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:4px 12px}
+.xf-adjust-grid label{display:grid;grid-template-columns:34px 1fr 42px;align-items:center;gap:6px;color:var(--muted)}
+.xf-adjust-grid input{width:100%;accent-color:var(--gold)}
+.xf-adjust-grid output{text-align:end;color:var(--fg);font-variant-numeric:tabular-nums}
+.xf-atlas-dragging svg{cursor:grab;touch-action:none}
+.xf-atlas-dragging svg:active{cursor:grabbing}
+.xf-atlas-dragging svg [role=button]{pointer-events:none}
+.xf-cam-btn{color:var(--mint);border-color:var(--mint)}
+.xf-measure-btn{color:var(--gold);border-color:var(--gold)}
+.xf-measure{margin:16px 0 0;padding:14px;border:1px solid var(--gold);border-radius:10px;background:var(--inner)}
+.xf-measure h4{margin:0 0 10px;color:var(--gold)}
+.xf-m-warn{margin:0 0 10px;padding:8px 12px;border-radius:8px;border:1px solid var(--gold);background:var(--panel);color:var(--gold)}
+.xf-m-body{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:14px;align-items:start}
+.xf-m-photo svg{display:block;width:100%;max-height:70vh;border-radius:8px;border:1px solid var(--border);background:#000}
+.xf-m-line{stroke:var(--mint);stroke-dasharray:10 8}.xf-m-hair{stroke:var(--gold)}
+.xf-m-photo text{fill:var(--fg);paint-order:stroke;stroke:#000;stroke-width:4px}
+.xf-m-hand line{stroke:var(--mint)}.xf-m-hand circle{fill:var(--gold);stroke:#000}
+.xf-m-slider{display:grid;gap:4px;margin-top:8px;font-size:14px;color:var(--muted)}
+.xf-m-slider input{width:100%;accent-color:var(--gold)}
+.xf-m-table table{width:100%;border-collapse:collapse;font-size:15px}
+.xf-m-table :is(th,td){text-align:start;vertical-align:top;padding:8px 6px;border-bottom:1px solid var(--border)}
+.xf-m-table thead th{color:var(--muted);font-size:13px;font-weight:600}
+.xf-m-table small{display:block;font-size:12px}.xf-m-same{color:var(--mint)}.xf-m-diff{color:var(--gold)}
+.xf-m-table p{font-size:13px;margin:8px 0}
+.xf-m-apply{color:var(--bg);background:var(--gold);border-color:var(--gold);font-weight:700}
+.xf-m-apply[aria-disabled=true]{opacity:.55;cursor:default}
+.xf-cam{position:fixed;inset:0;z-index:100;background:rgba(9,14,22,.9);display:grid;place-items:center;padding:12px}
+.xf-cam-box{width:min(720px,100%);max-height:100%;overflow:auto;background:var(--panel);border:1px solid var(--gold);border-radius:12px;padding:12px}
+.xf-cam-stage{position:relative;background:#000;border-radius:8px;overflow:hidden;aspect-ratio:3/4;max-height:68vh;margin:0 auto}
+.xf-cam-stage video{display:block;width:100%;height:100%;object-fit:contain}
+.xf-cam-mirror video{transform:scaleX(-1)}
+.xf-cam-guide{position:absolute;inset:0;pointer-events:none}
+.xf-cam-guide svg{width:100%;height:100%}
+.xf-cam-guide :is(ellipse,path){fill:none;stroke:var(--gold);stroke-width:2.5;stroke-opacity:.75}
+.xf-cam-guide text{fill:var(--fg);font-size:14px;text-anchor:middle;paint-order:stroke;stroke:#000;stroke-width:3px}
+.xf-cam-status{margin:8px 0;color:var(--muted);font-size:14px}
+.xf-cam-failed .xf-cam-status{color:var(--gold)}
+.xf-cam-actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.xf-cam-shoot{color:var(--bg);background:var(--gold);border-color:var(--gold);font-weight:700}
+.xf-cam-shoot:disabled{opacity:.5;cursor:default}
+.xf-cam-failed .xf-cam-upload{color:var(--bg);background:var(--mint);border-color:var(--mint)}
 @media(width > 650px){
   .xf-atlas{position:sticky;top:12px}
   .xf-atlas svg{max-height:calc(100dvh - 180px)}
   .xf-locator{display:none}
 }
-@media(max-width:650px){.xf-grid,.xf-nav-row{grid-template-columns:minmax(0,1fr)}.xf-ref-caps{grid-template-columns:1fr}.xf-compare-strip{grid-template-columns:84px 1fr}.xf-compare-strip img{width:84px;height:84px}}
+@media(max-width:650px){.xf-grid,.xf-nav-row,.xf-m-body{grid-template-columns:minmax(0,1fr)}.xf-ref-caps{grid-template-columns:1fr}.xf-compare-strip{grid-template-columns:84px 1fr}.xf-compare-strip img{width:84px;height:84px}}
 </style></head>
 <body>
-<header><div class="bar"><div class="brand"><b aria-hidden="true">✋</b> 手相面相查詢</div><small>純離線 · 資料不上傳</small></div></header>
+<header><div class="bar"><div class="brand"><b aria-hidden="true">✋</b> 手相面相查詢</div><small>本機運算 · 照片不上傳</small></div></header>
 <main>
 <h1>手相面相查詢</h1>
 <p class="lede">對照圖鑑勾選你觀察到的掌紋與面部特徵，查閱傳統相書的白話解讀。</p>

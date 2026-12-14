@@ -1,4 +1,6 @@
 import { KB, TOPIC_NAMES, listParts, partsByRegion, readFeatures } from "./engine.mjs";
+import faceGeometry from "./face-geometry.json";
+import palmGeometry from "./palm-geometry.json";
 
 export const xiangfaState = {
   domain: "palm",
@@ -7,9 +9,10 @@ export const xiangfaState = {
   focus: null,
   atlasBg: { face: "male38", palm: "palmMale38" },
   userPhoto: { face: null, palm: null },
-  photoScale: 100,
-  photoY: 0,
+  photoAdjust: { face: null, palm: null },
+  photoDrag: false,
   lightbox: null,
+  measure: { face: null, palm: null },
 };
 
 export const esc = (value) => String(value).replace(/[&<>"']/g, (character) => ({
@@ -86,19 +89,45 @@ const moleDots = [
   ]],
 ];
 
+const defaultPalmGeometry = {
+  outline: palmOutline,
+  shape: [190, 483],
+  fingers: [185, 143],
+  thumb: [52, 270],
+  mounts: Object.fromEntries(palmHills.map(([region, , ...rest]) => [region, rest])),
+  lines: Object.fromEntries(palmLines.map(([region, , ...rest]) => [region, rest])),
+};
+const faceFeatureNames = [["ears", "耳"], ["brows", "眉"], ["eyes", "眼"], ["nose", "鼻"], ["mouth", "口"]];
+const defaultFaceGeometry = {
+  outline: faceOutline,
+  hairline: "M73 113 Q95 70 128 69 Q157 69 180 51 Q203 69 232 69 Q265 70 287 113",
+  dividers: [156, 248],
+  thirds: [105, 238, 315],
+  features: {
+    ears: ["M69 150 C38 137 38 178 51 213 Q59 240 78 224 M291 150 C322 137 322 178 309 213 Q301 240 282 224", 43, 197],
+    brows: ["M103 153 Q124 143 153 153 M207 153 Q236 143 257 153", 93, 151],
+    eyes: ["M106 184 Q131 168 154 185 Q130 198 106 184 M206 185 Q229 168 254 184 Q230 198 206 185", 93, 193],
+    nose: ["M172 190 L155 234 Q180 258 205 234 L188 190", 214, 238],
+    mouth: ["M145 297 Q166 282 180 290 Q194 282 215 297 Q180 322 145 297 Z M145 297 Q180 303 215 297", 232, 299],
+  },
+  pupils: [[131, 184], [229, 184]],
+  palaces: Object.fromEntries(facePalaces.map(([region, , ...rest]) => [region, rest])),
+  moles: Object.fromEntries(moleDots.map(([group, dots]) => [group, Object.fromEntries(dots.map(([id, x, y]) => [id, [x, y]]))])),
+};
+
 function renderAtlasBackground(domain, state) {
   const mode = getAtlasBg(state, domain);
   const [vbW, vbH] = atlasBox[domain];
   const clipId = `xf-${domain}-bg-clip`;
   const userPhoto = getUserPhoto(state, domain);
   if (mode === "user" && userPhoto) {
-    const scale = (Number(state.photoScale) || 100) / 100;
-    const w = Math.round(vbW * scale);
-    const h = Math.round(vbH * scale);
-    const x = Math.round((vbW - w) / 2);
-    const y = Math.round((vbH - h) / 2 + (Number(state.photoY) || 0));
-    return `<defs><clipPath id="${clipId}"><rect x="0" y="0" width="${vbW}" height="${vbH}" rx="12"/></clipPath></defs>
-      <image data-xf-user-bg-img data-xf-domain="${domain}" href="${esc(userPhoto)}" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid slice" clip-path="url(#${clipId})"/>`;
+    const adj = getPhotoAdjust(state, domain);
+    const clip = `<defs><clipPath id="${clipId}"><rect x="0" y="0" width="${vbW}" height="${vbH}" rx="12"/></clipPath></defs>`;
+    if (!adj.w) {
+      return `${clip}<image data-xf-user-bg-img data-xf-domain="${domain}" href="${esc(userPhoto)}" x="0" y="0" width="${vbW}" height="${vbH}" preserveAspectRatio="xMidYMid slice" clip-path="url(#${clipId})"/>`;
+    }
+    return `${clip}<g clip-path="url(#${clipId})"><image data-xf-user-bg-img data-xf-domain="${domain}" href="${esc(userPhoto)}" x="0" y="0"
+      width="${adj.w}" height="${adj.h}" preserveAspectRatio="none" transform="${photoTransform(domain, adj)}"/></g>`;
   }
   const preset = atlasPresetsByDomain[domain]?.[mode];
   if (!preset?.src) return "";
@@ -123,37 +152,41 @@ function renderAtlas(domain, focus, { interactive = true, done = new Set(), spot
   if (domain === "palm") {
     const bgMarkup = interactive ? renderAtlasBackground("palm", state) : "";
     const photoClass = bgMarkup ? ' class="xf-atlas-photo"' : "";
+    // 真人手掌底圖各自有量測過的幾何（tools/gen_palm_geometry.py 產生），線條示意與本機照片沿用預設線稿
+    const geo = (bgMarkup && (palmGeometry[getAtlasBg(state, "palm")] ?? alignedGeometry(state, "palm"))) || defaultPalmGeometry;
     return `<svg viewBox="0 0 355 495"${photoClass} ${svgLabel}>
       ${bgMarkup}
-      ${target("shape", "手型", `<path class="xf-outline" d="${esc(palmOutline)}"/>${labelAt("手型", 190, 483)}`)}
-      ${areas([["fingers", "四指", 185, 143, 25, 17], ["thumb", "拇指", 52, 270, 26, 18]])}
-      ${areas(palmHills)}
-      ${palmLines.map(([region, label, path, x, y], index) =>
-        target(region, label, line(path, index < 3 ? "major-line" : "minor-line") + labelAt(label, x, y))).join("")}
+      ${target("shape", "手型", `<path class="xf-outline" d="${esc(geo.outline)}"/>${labelAt("手型", ...geo.shape)}`)}
+      ${areas([["fingers", "四指", ...geo.fingers, 25, 17], ["thumb", "拇指", ...geo.thumb, 26, 18]])}
+      ${areas(palmHills.map(([region, label]) => [region, label, ...geo.mounts[region]]))}
+      ${palmLines.map(([region, label], index) => {
+        const [path, x, y] = geo.lines[region];
+        return target(region, label, line(path, index < 3 ? "major-line" : "minor-line") + labelAt(label, x, y));
+      }).join("")}
     </svg>`;
   }
 
   const bgMarkup = interactive ? renderAtlasBackground("face", state) : "";
   const photoClass = bgMarkup ? ' class="xf-atlas-photo"' : "";
-  const faceFeatures = [
-    ["ears", "耳", "M69 150 C38 137 38 178 51 213 Q59 240 78 224 M291 150 C322 137 322 178 309 213 Q301 240 282 224", 43, 197],
-    ["brows", "眉", "M103 153 Q124 143 153 153 M207 153 Q236 143 257 153", 93, 151],
-    ["eyes", "眼", "M106 184 Q131 168 154 185 Q130 198 106 184 M206 185 Q229 168 254 184 Q230 198 206 185", 93, 193],
-    ["nose", "鼻", "M172 190 L155 234 Q180 258 205 234 L188 190", 214, 238],
-    ["mouth", "口", "M145 297 Q166 282 180 290 Q194 282 215 297 Q180 322 145 297 Z M145 297 Q180 303 215 297", 232, 299],
-  ];
+  // 真人底圖各自有量測過的幾何（tools/gen_face_geometry.py 產生），線條示意與本機照片沿用預設線稿
+  const geo = (bgMarkup && (faceGeometry[getAtlasBg(state, "face")] ?? alignedGeometry(state, "face"))) || defaultFaceGeometry;
+  const [div1, div2] = geo.dividers;
+  const [t1, t2, t3] = geo.thirds;
   return `<svg viewBox="0 0 360 400"${photoClass} ${svgLabel}>
     ${bgMarkup}
-    <path class="xf-outline" d="${esc(faceOutline)}"/>
-    <path class="xf-feature-line" d="M73 113 Q95 70 128 69 Q157 69 180 51 Q203 69 232 69 Q265 70 287 113"/>
-    <path class="xf-divider" d="M29 156 H331 M29 248 H331"/>
-    ${areas([["upper", "上停", 35, 105, 24, 14], ["middle", "中停", 35, 238, 24, 14], ["lower", "下停", 35, 315, 24, 14]])}
-    ${faceFeatures.map(([region, label, path, x, y]) =>
-      target(region, label, line(path, "feature-line") + labelAt(label, x, y))).join("")}
-    <circle class="xf-pupil" cx="131" cy="184" r="5"/><circle class="xf-pupil" cx="229" cy="184" r="5"/>
-    ${areas(facePalaces)}
-    ${moleDots.map(([group, dots]) => dots.map(([id, x, y], index) => {
+    <path class="xf-outline" d="${esc(geo.outline)}"/>
+    <path class="xf-feature-line" d="${esc(geo.hairline)}"/>
+    <path class="xf-divider" d="M29 ${div1} H331 M29 ${div2} H331"/>
+    ${areas([["upper", "上停", 35, t1, 24, 14], ["middle", "中停", 35, t2, 24, 14], ["lower", "下停", 35, t3, 24, 14]])}
+    ${faceFeatureNames.map(([region, label]) => {
+      const [path, x, y] = geo.features[region];
+      return target(region, label, line(path, "feature-line") + labelAt(label, x, y));
+    }).join("")}
+    ${geo.pupils.map(([x, y]) => `<circle class="xf-pupil" cx="${x}" cy="${y}" r="5"/>`).join("")}
+    ${areas(facePalaces.map(([region, label]) => [region, label, ...geo.palaces[region]]))}
+    ${moleDots.map(([group, dots]) => dots.map(([id], index) => {
       const region = `mole-${group}`;
+      const [x, y] = geo.moles[group][id];
       const [part] = partsByRegion("face", region);
       const label = part.options.find((option) => option.id === id).label;
       return target(index === 0 ? region : `mole-${group}-${id}`, `${label}痣`,
@@ -253,10 +286,12 @@ function renderAtlasControls(domain, state) {
       <span>📷 ${userPhoto ? `更換本機${photoLabel}` : `上傳${photoLabel}對照（不上傳）`}</span>
       <input type="file" accept="image/*" data-xf-upload>
     </label>
-    ${userPhoto ? `<button type="button" class="xf-mini-btn" data-xf-photo-clear>移除照片</button>
-      ${active === "user" ? `<label>縮放 <input type="range" min="70" max="170" value="${esc(state.photoScale ?? 100)}" data-xf-photo-scale></label>
-      <label>上下 <input type="range" min="-80" max="80" value="${esc(state.photoY ?? 0)}" data-xf-photo-y></label>` : ""}` : ""}
-  </div>`;
+    <button type="button" class="xf-mini-btn xf-cam-btn" data-xf-camera>🎥 開鏡頭拍攝</button>
+    ${userPhoto ? `<button type="button" class="xf-mini-btn xf-measure-btn" data-xf-measure
+      ${state.measure?.[domain]?.status === "loading" ? 'aria-disabled="true"' : ""}>✨ 本機自動量測</button>
+      <button type="button" class="xf-mini-btn" data-xf-photo-clear>移除照片</button>` : ""}
+  </div>
+  ${userPhoto && active === "user" ? renderPhotoAdjust(domain, state) : ""}`;
 }
 
 function renderLightbox(lightbox) {
@@ -300,7 +335,7 @@ export function renderXiangfa(state) {
       <button type="button" data-xf-clear>清除選擇</button>
     </div>
     <div class="xf-grid">
-      <figure class="xf-atlas">
+      <figure class="xf-atlas${state.photoDrag && getAtlasBg(state, domain) === "user" && getUserPhoto(state, domain) ? " xf-atlas-dragging" : ""}">
         <figcaption>${esc(title)}圖鑑 · ${domain === "palm" ? "點選右手掌心部位，可切換真人標準底圖或本機手掌照" : "點選臉部宮位，可切換真人標準底圖或本機照片"}</figcaption>
         ${renderAtlasControls(domain, state)}
         ${renderAtlas(domain, spot ? focus : focusRegion, { done, spot, state })}
@@ -328,6 +363,7 @@ export function renderXiangfa(state) {
         </section>
       </div>
     </div>
+    ${renderMeasureCard(domain, state)}
     ${renderResults(readFeatures(domain, state[domain]))}
     <details class="xf-notes" ${state.notesOpen?.[domain] ? "open" : ""}>
       <summary>流派與觀察方式</summary>
@@ -388,6 +424,27 @@ export function handleXiangfaClick(event, state) {
     state.lightbox = null;
     return true;
   }
+  const adjButton = event.target.closest("[data-xf-flip], [data-xf-adj-reset], [data-xf-drag]");
+  if (adjButton) {
+    rememberDetails(adjButton.closest(".xf-panel"), state);
+    const adj = getPhotoAdjust(state, state.domain);
+    if (adjButton.hasAttribute("data-xf-drag")) state.photoDrag = !state.photoDrag;
+    else if (adjButton.hasAttribute("data-xf-flip")) {
+      adj.flip = !adj.flip;
+      adj.fit = null;
+    } else Object.assign(adj, { x: 0, y: 0, scale: 100, rot: 0, flip: false, fit: null });
+    return true;
+  }
+  const apply = event.target.closest("[data-xf-measure-apply]");
+  if (apply) {
+    if (apply.getAttribute("aria-disabled") === "true") return false;
+    const report = measureReport(state.domain, state);
+    if (!report) return false;
+    rememberDetails(apply.closest(".xf-panel"), state);
+    for (const { partId, optionId } of report.suggestions) if (optionId) state[state.domain][partId] = optionId;
+    state.measure[state.domain].applied = true;
+    return true;
+  }
   const control = event.target.closest("[data-xf-domain], [data-xf-clear], [data-xf-region], [data-xf-step], [data-xf-bg], [data-xf-photo-clear], [data-xf-zoom]");
   if (!control || control.getAttribute("aria-disabled") === "true") return false;
   const panel = control.closest(".xf-panel");
@@ -415,8 +472,8 @@ export function handleXiangfaClick(event, state) {
     }
     if (typeof state.userPhoto !== "object" || state.userPhoto === null) state.userPhoto = { face: null, palm: null };
     state.userPhoto[state.domain] = null;
-    state.photoScale = 100;
-    state.photoY = 0;
+    clearMeasure(state, state.domain);
+    resetPhotoAdjust(state, state.domain);
     if (getAtlasBg(state, state.domain) === "user") {
       if (typeof state.atlasBg !== "object" || state.atlasBg === null) state.atlasBg = { ...defaultAtlasBg };
       state.atlasBg[state.domain] = defaultAtlasBg[state.domain];
@@ -459,18 +516,12 @@ export function handleXiangfaChange(event, state) {
     if (!file) return false;
     const panel = upload.closest(".xf-panel");
     rememberDetails(panel, state);
-    const prev = getUserPhoto(state, state.domain);
-    if (prev && typeof URL !== "undefined" && URL.revokeObjectURL) {
-      try { URL.revokeObjectURL(prev); } catch {}
-    }
-    if (typeof state.userPhoto !== "object" || state.userPhoto === null) state.userPhoto = { face: null, palm: null };
-    state.userPhoto[state.domain] = URL.createObjectURL(file);
-    if (typeof state.atlasBg !== "object" || state.atlasBg === null) state.atlasBg = { ...defaultAtlasBg };
-    state.atlasBg[state.domain] = "user";
-    state.photoScale = 100;
-    state.photoY = 0;
+    setUserPhoto(state, state.domain, URL.createObjectURL(file));
     return true;
   }
+
+  if (event.target.closest("input[data-xf-hairline]")) return true;
+  if (event.target.closest("input[data-xf-adj]")) return false;
 
   const input = event.target.closest("input[data-xf-part]");
   if (!input) return false;
@@ -494,23 +545,264 @@ export function handleXiangfaChange(event, state) {
 }
 
 export function handleXiangfaInput(event, state) {
-  const scaleInput = event.target.closest("input[data-xf-photo-scale]");
-  const yInput = event.target.closest("input[data-xf-photo-y]");
-  if (!scaleInput && !yInput) return false;
-  if (scaleInput) state.photoScale = Number(scaleInput.value) || 100;
-  if (yInput) state.photoY = Number(yInput.value) || 0;
-  const img = event.target.closest(".xf-atlas")?.querySelector("image[data-xf-user-bg-img]");
-  if (img) {
-    const domain = img.dataset.xfDomain || state.domain;
-    const [vbW, vbH] = atlasBox[domain] ?? [360, 400];
-    const scale = (Number(state.photoScale) || 100) / 100;
-    const w = Math.round(vbW * scale);
-    const h = Math.round(vbH * scale);
-    img.setAttribute("x", String(Math.round((vbW - w) / 2)));
-    img.setAttribute("y", String(Math.round((vbH - h) / 2 + (Number(state.photoY) || 0))));
-    img.setAttribute("width", String(w));
-    img.setAttribute("height", String(h));
+  const hairline = event.target.closest("input[data-xf-hairline]");
+  if (hairline) {
+    const job = state.measure?.[state.domain];
+    if (!job || job.status !== "done") return false;
+    job.hairlineY = Number(hairline.value);
+    updateThirdsInPlace(hairline.closest(".xf-measure"), state);
     return false;
   }
-  return true;
+  const adjInput = event.target.closest("input[data-xf-adj]");
+  if (!adjInput) return false;
+  const key = adjInput.dataset.xfAdj;
+  if (key === "keystone") return false; // 梯形校正需重繪影像，放開滑桿（change）時才處理
+  const adj = getPhotoAdjust(state, state.domain);
+  adj[key] = Number(adjInput.value) || 0;
+  refreshPhotoTransform(adjInput.closest(".xf-atlas"), state);
+  return false;
+}
+
+// ───────────────────────── 本機量測建議卡 ─────────────────────────
+import { measureFace, measureHand, thirdsFromLines, thirdsLines, toPixels } from "./measure.mjs";
+
+/** 照片更換或移除時清掉舊量測與其暫存影像 */
+export function clearMeasure(state, domain) {
+  state.measure ??= { face: null, palm: null };
+  const prev = state.measure[domain];
+  if (prev?.photo && typeof URL !== "undefined" && URL.revokeObjectURL) {
+    try { URL.revokeObjectURL(prev.photo); } catch {}
+  }
+  state.measure[domain] = null;
+}
+
+/** 寫入本機照片（上傳或鏡頭拍攝）並切換底圖為「我的照片」 */
+export function setUserPhoto(state, domain, url) {
+  if (typeof state.userPhoto !== "object" || state.userPhoto === null) state.userPhoto = { face: null, palm: null };
+  const prev = state.userPhoto[domain];
+  if (prev && prev !== url && typeof URL !== "undefined" && URL.revokeObjectURL) {
+    try { URL.revokeObjectURL(prev); } catch {}
+  }
+  state.userPhoto[domain] = url;
+  clearMeasure(state, domain);
+  if (typeof state.atlasBg !== "object" || state.atlasBg === null) state.atlasBg = { ...defaultAtlasBg };
+  state.atlasBg[domain] = "user";
+  resetPhotoAdjust(state, domain);
+}
+
+function measureReport(domain, state) {
+  const job = state.measure?.[domain];
+  if (job?.status !== "done") return null;
+  const size = { width: job.width, height: job.height };
+  return domain === "face"
+    ? measureFace(job.landmarks, { ...size, hairlineY: job.hairlineY })
+    : measureHand(job.landmarks, { ...size, label: job.label });
+}
+
+const findPart = (domain, partId) => listParts(domain).find(({ id }) => id === partId);
+const optionLabel = (part, optionId) => part?.options.find(({ id }) => id === optionId)?.label ?? "";
+const currentChoice = (state, domain, partId) => [state[domain]?.[partId]].flat()[0];
+
+function renderSuggestionRow(domain, state, { partId, optionId, value, note }) {
+  const part = findPart(domain, partId);
+  const current = currentChoice(state, domain, partId);
+  const status = !optionId ? "" : current === optionId ? '<small class="xf-m-same">✓ 已勾選</small>'
+    : current ? `<small class="xf-m-diff">目前勾選：${esc(optionLabel(part, current))}</small>` : "";
+  return `<tr data-xf-m-row="${esc(partId)}">
+    <th scope="row">${esc(part?.name ?? partId)}</th>
+    <td data-xf-m-value>${esc(value)}</td>
+    <td data-xf-m-sugg>${optionId ? `<strong>${esc(optionLabel(part, optionId))}</strong>` : `<span class="muted">${esc(note ?? "無明顯特徵")}</span>`} ${status}</td>
+  </tr>`;
+}
+
+function faceOverlay(job, report) {
+  const lines = thirdsLines(toPixels(job.landmarks, job.width, job.height), { hairlineY: job.hairlineY });
+  const { rollDeg } = report.pose;
+  const pts = toPixels(job.landmarks, job.width, job.height);
+  const ox = (pts[33].x + pts[133].x + pts[263].x + pts[362].x) / 4;
+  const oy = (pts[33].y + pts[133].y + pts[263].y + pts[362].y) / 4;
+  const names = ["髮際", "眉心", "鼻底", "下巴"];
+  const stroke = Math.max(2, job.width / 260);
+  const font = Math.max(14, job.width / 34);
+  const min = Math.max(0, Math.round(lines.y1 - (lines.y3 - lines.y1) * 0.95));
+  const max = Math.round(lines.y1 - (lines.y3 - lines.y1) * 0.2);
+  return `<div class="xf-m-photo">
+    <svg viewBox="0 0 ${job.width} ${job.height}" role="img" aria-label="三停參考線">
+      <image href="${esc(job.photo)}" x="0" y="0" width="${job.width}" height="${job.height}"/>
+      <g transform="rotate(${rollDeg} ${ox.toFixed(1)} ${oy.toFixed(1)})" style="font-size:${font.toFixed(0)}px">
+        ${[lines.y0, lines.y1, lines.y2, lines.y3].map((y, i) => `<line data-xf-m-line="${i}" x1="0" x2="${job.width}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}"
+          class="${i === 0 ? "xf-m-hair" : "xf-m-line"}" stroke-width="${stroke.toFixed(1)}"/>
+          <text data-xf-m-label="${i}" x="${(job.width * 0.02).toFixed(0)}" y="${(y - stroke * 2).toFixed(1)}">${names[i]}</text>`).join("")}
+      </g>
+    </svg>
+    <label class="xf-m-slider">髮際線微調（瀏海或額高誤差時拖動）
+      <input type="range" data-xf-hairline min="${min}" max="${max}" step="1" value="${Math.round(Math.min(max, Math.max(min, lines.y0)))}">
+    </label>
+  </div>`;
+}
+
+const HAND_DOTS = [0, 5, 8, 9, 12, 13, 16];
+function handOverlay(job) {
+  const pts = toPixels(job.landmarks, job.width, job.height);
+  const r = Math.max(4, job.width / 120);
+  const seg = (a, b) => `<line x1="${pts[a].x.toFixed(1)}" y1="${pts[a].y.toFixed(1)}" x2="${pts[b].x.toFixed(1)}" y2="${pts[b].y.toFixed(1)}"/>`;
+  return `<div class="xf-m-photo">
+    <svg viewBox="0 0 ${job.width} ${job.height}" role="img" aria-label="手部量測點">
+      <image href="${esc(job.photo)}" x="0" y="0" width="${job.width}" height="${job.height}"/>
+      <g class="xf-m-hand" stroke-width="${(r / 2).toFixed(1)}">
+        ${seg(0, 9)}${[[5, 6, 7, 8], [9, 10, 11, 12], [13, 14, 15, 16]].map((f) => f.slice(1).map((b, i) => seg(f[i], b)).join("")).join("")}
+        ${HAND_DOTS.map((i) => `<circle cx="${pts[i].x.toFixed(1)}" cy="${pts[i].y.toFixed(1)}" r="${r.toFixed(1)}"/>`).join("")}
+      </g>
+    </svg>
+  </div>`;
+}
+
+export function renderMeasureCard(domain, state) {
+  const job = state.measure?.[domain];
+  if (!job || !getUserPhoto(state, domain)) return "";
+  const head = `<h4>✨ 本機量測建議卡</h4>`;
+  if (job.status === "loading") {
+    return `<section class="xf-measure" aria-live="polite">${head}
+      <p class="muted">正在本機載入模型並量測……首次使用需從本站下載約 ${domain === "face" ? "18" : "22"} MB 模型，之後在本次瀏覽中直接重用。照片不會上傳。</p></section>`;
+  }
+  if (job.status === "error") {
+    return `<section class="xf-measure" aria-live="polite">${head}<p class="xf-m-warn">${esc(job.message)}</p></section>`;
+  }
+  const report = measureReport(domain, state);
+  const warnings = [];
+  if (domain === "face" && !report.pose.ok) {
+    warnings.push(`照片略偏斜，建議正視鏡頭重拍會更準（傾斜 ${Math.abs(report.pose.rollDeg)}°、左右臉寬比 ${report.pose.yawRatio}）。`);
+  }
+  if (domain === "palm" && report.hand.side === "left") {
+    warnings.push("偵測到左手，本工具圖鑑以右手為基準（非慣用手看先天、慣用手看後天）。");
+  }
+  const pending = report.suggestions.filter(({ partId, optionId }) => optionId && currentChoice(state, domain, partId) !== optionId);
+  return `<section class="xf-measure" aria-live="polite">
+    ${warnings.map((text) => `<p class="xf-m-warn">⚠️ ${esc(text)}</p>`).join("")}
+    ${head}
+    <div class="xf-m-body">
+      ${domain === "face" ? faceOverlay(job, report) : handOverlay(job)}
+      <div class="xf-m-table">
+        <table>
+          <thead><tr><th scope="col">部位</th><th scope="col">量測數值</th><th scope="col">系統建議</th></tr></thead>
+          <tbody>${report.suggestions.map((item) => renderSuggestionRow(domain, state, item)).join("")}</tbody>
+        </table>
+        ${domain === "palm" ? `<p class="muted">判定為${report.hand.side === "right" ? "右手" : "左手"}（${report.hand.source === "handedness" ? "MediaPipe 左右手判斷" : "依手指方向推估"}）</p>` : ""}
+        <p class="muted">幾何比例僅供參考；${domain === "face" ? "氣色、紋理" : "掌紋深淺、紋理"}請搭配右側 A/B 範例圖以人眼判讀。量測只在本機瀏覽器運算，照片不會上傳。</p>
+        <button type="button" class="xf-m-apply" data-xf-measure-apply ${pending.length ? "" : 'aria-disabled="true"'}>
+          ${pending.length ? `一鍵套用建議勾選（${pending.length} 項）` : "建議已全部套用"}</button>
+      </div>
+    </div>
+  </section>`;
+}
+
+/** 髮際線微調時就地更新參考線與三停數字，避免重繪打斷拖動 */
+function updateThirdsInPlace(card, state) {
+  const job = state.measure?.face;
+  if (!card || !job) return;
+  const lines = thirdsLines(toPixels(job.landmarks, job.width, job.height), { hairlineY: job.hairlineY });
+  const result = thirdsFromLines(lines);
+  const stroke = Math.max(2, job.width / 260);
+  for (const node of card.querySelectorAll('[data-xf-m-line="0"]')) {
+    node.setAttribute("y1", lines.y0.toFixed(1));
+    node.setAttribute("y2", lines.y0.toFixed(1));
+  }
+  card.querySelector('[data-xf-m-label="0"]')?.setAttribute("y", (lines.y0 - stroke * 2).toFixed(1));
+  const row = card.querySelector('[data-xf-m-row="thirds-ratio"]');
+  if (row) {
+    row.querySelector("[data-xf-m-value]").textContent = `上 ${result.upper}%／中 ${result.middle}%／下 ${result.lower}%`;
+    const strong = row.querySelector("[data-xf-m-sugg] strong");
+    if (strong) strong.textContent = optionLabel(findPart("face", "thirds-ratio"), result.optionId);
+  }
+}
+
+// ───────────────────────── 本機照片調整與自動對齊 ─────────────────────────
+import alignTemplates from "./align-templates.json";
+
+const newAdjust = () => ({ w: 0, h: 0, x: 0, y: 0, scale: 100, rot: 0, flip: false, keystone: 0, fit: null, original: null, align: null });
+
+export function getPhotoAdjust(state, domain) {
+  if (typeof state.photoAdjust !== "object" || state.photoAdjust === null) state.photoAdjust = { face: null, palm: null };
+  state.photoAdjust[domain] ??= newAdjust();
+  return state.photoAdjust[domain];
+}
+
+export function resetPhotoAdjust(state, domain) {
+  const prev = state.photoAdjust?.[domain];
+  if (prev?.original && prev.original !== state.userPhoto?.[domain] && typeof URL !== "undefined" && URL.revokeObjectURL) {
+    try { URL.revokeObjectURL(prev.original); } catch {}
+  }
+  getPhotoAdjust(state, domain);
+  state.photoAdjust[domain] = newAdjust();
+}
+
+const fmt = (v) => String(Math.round(v * 1000) / 1000);
+
+/**
+ * 照片在圖鑑中的 SVG transform：手動調整（以圖鑑中心平移、旋轉、縮放）∘ 基準擺放 ∘ 左右翻轉。
+ * 基準擺放為自動對齊結果，未對齊時以「填滿圖鑑、置中」擺放。
+ */
+export function photoTransform(domain, adj) {
+  const [vbW, vbH] = atlasBox[domain];
+  const cx = vbW / 2;
+  const cy = vbH / 2;
+  let base;
+  if (adj.fit) base = `matrix(${adj.fit.matrix.map(fmt).join(" ")})`;
+  else {
+    const s = Math.max(vbW / adj.w, vbH / adj.h);
+    base = `translate(${fmt((vbW - adj.w * s) / 2)} ${fmt((vbH - adj.h * s) / 2)}) scale(${fmt(s)})`;
+  }
+  const flip = (adj.fit ? adj.fit.flip : adj.flip) ? ` translate(${adj.w} 0) scale(-1 1)` : "";
+  return `translate(${fmt(cx + adj.x)} ${fmt(cy + adj.y)}) rotate(${fmt(adj.rot)}) scale(${fmt(adj.scale / 100)}) translate(${-cx} ${-cy}) ${base}${flip}`;
+}
+
+/** 自動對齊後，圖鑑改用範本底圖量測好的對齊幾何 */
+function alignedGeometry(state, domain) {
+  const adj = state.photoAdjust?.[domain];
+  if (!adj?.fit || getAtlasBg(state, domain) !== "user") return null;
+  const preset = alignTemplates[domain].preset;
+  return domain === "face" ? faceGeometry[preset] : palmGeometry[preset];
+}
+
+export function refreshPhotoTransform(atlas, state) {
+  const img = atlas?.querySelector("image[data-xf-user-bg-img]");
+  const adj = getPhotoAdjust(state, state.domain);
+  if (img && adj.w) img.setAttribute("transform", photoTransform(state.domain, adj));
+  for (const input of atlas?.querySelectorAll("input[data-xf-adj]") ?? []) {
+    const key = input.dataset.xfAdj;
+    if (key !== "keystone" && input.ownerDocument.activeElement !== input) input.value = String(adj[key]);
+    const out = input.parentElement?.querySelector("output");
+    if (out) out.textContent = adjLabel(key, adj[key]);
+  }
+}
+
+const adjLabel = (key, value) => (key === "scale" ? `${value}%` : key === "rot" ? `${value}°` : String(value));
+
+function renderPhotoAdjust(domain, state) {
+  const adj = getPhotoAdjust(state, domain);
+  const align = adj.align;
+  const slider = (key, label, min, max, step = 1) => `<label><span>${label}</span>
+    <input type="range" min="${min}" max="${max}" step="${step}" value="${esc(adj[key])}" data-xf-adj="${key}">
+    <output>${esc(adjLabel(key, adj[key]))}</output></label>`;
+  const alignNote = align?.status === "loading" ? "正在本機偵測並對齊……"
+    : align?.status === "error" ? align.message
+    : adj.fit ? `已自動對齊${adj.fit.flip ? "（已左右翻轉以配合圖鑑方向）" : ""}，圖鑑線條已改用對齊範本；可再用下方滑桿微調。`
+    : "可先按「自動對齊」，再用滑桿或拖曳微調。";
+  return `<div class="xf-adjust">
+    <div class="xf-adjust-bar">
+      <button type="button" class="xf-mini-btn xf-measure-btn" data-xf-align ${align?.status === "loading" ? 'aria-disabled="true"' : ""}>✨ 自動對齊</button>
+      <button type="button" class="xf-mini-btn" data-xf-drag aria-pressed="${esc(Boolean(state.photoDrag))}">✋ 拖曳移動照片</button>
+      <button type="button" class="xf-mini-btn" data-xf-flip aria-pressed="${esc(Boolean(adj.fit ? adj.fit.flip : adj.flip))}">⇋ 左右翻轉</button>
+      <button type="button" class="xf-mini-btn" data-xf-adj-reset>↺ 重設位置</button>
+    </div>
+    <p class="xf-adjust-note${align?.status === "error" ? " xf-m-warn" : ""}" aria-live="polite">${esc(alignNote)}</p>
+    <div class="xf-adjust-grid">
+      ${slider("x", "左右", -180, 180)}
+      ${slider("y", "上下", -220, 220)}
+      ${slider("scale", "縮放", 50, 250)}
+      ${slider("rot", "旋轉", -45, 45, 0.5)}
+      ${slider("keystone", "梯形", -40, 40)}
+    </div>
+    <small class="muted">梯形：往右拉讓照片上方變寬（修正由下往上仰拍），往左拉讓上方變窄。</small>
+  </div>`;
 }
