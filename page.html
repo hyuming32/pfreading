@@ -50,6 +50,24 @@ footer{margin-top:28px;color:var(--muted);font-size:14px}
 .xf-part legend{font-weight:700;padding:0 4px}
 .xf-option{display:flex;align-items:center;gap:8px;margin:0;padding:4px;font-size:15px;min-height:34px}
 .xf-option input[type=radio],.xf-option input[type=checkbox]{width:17px;height:17px;margin:0;flex:none;accent-color:var(--gold)}
+.xf-fig{width:72px;height:54px;flex:none;fill:none;stroke:var(--fg);stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round;border-radius:5px}
+.xf-fig-gold{stroke:var(--gold)}
+.xf-fig-faint{opacity:.48}
+.xf-fig-strong{stroke-width:2}
+.xf-fig-thin{stroke-width:.8;opacity:.7}
+.xf-fig-broken{stroke-linecap:butt;opacity:.7}
+.xf-fig-guide{stroke:var(--muted);stroke-width:.9;stroke-dasharray:.5 1.5;opacity:.25}
+.xf-fig-marker{fill:var(--gold);stroke:none}
+.xf-fig-highlight{stroke:#fff;stroke-width:1.5}
+.xf-fig-wash{fill:var(--gold);fill-opacity:.2}
+.xf-fig-solid{fill:var(--gold);fill-opacity:.76}
+.xf-fig-ink{fill:var(--fg);stroke:none}
+.xf-fig-muted,.xf-fig-shadow{fill:var(--muted);fill-opacity:.35}
+.xf-fig-eye{fill:var(--fg);fill-opacity:.88}
+.xf-fig-pupil{fill:#20222a;stroke:var(--fg);stroke-width:.55}
+.xf-fig-glint{fill:#fff;stroke:none}
+.xf-fig-lip{fill:#d57d82;fill-opacity:.65}
+.xf-option:has(input:checked) .xf-fig{outline:1px solid var(--gold)}
 .xf-results{margin:16px 0}
 .xf-disclaimer{padding:10px 12px;border-inline-start:3px solid var(--gold);background:var(--inner);color:var(--gold)}
 .xf-readings{list-style:none;padding:0}

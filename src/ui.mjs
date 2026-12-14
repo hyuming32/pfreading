@@ -1,4 +1,5 @@
 import { KB, TOPIC_NAMES, partsByRegion, readFeatures } from "./engine.mjs";
+import { optionFigure } from "./figures.mjs";
 
 export const xiangfaState = { domain: "palm", palm: {}, face: {}, focus: null };
 export const esc = (value) => String(value).replace(/[&<>"']/g, (character) => ({
@@ -98,7 +99,7 @@ function renderAtlas(domain, focus) {
   </svg>`;
 }
 
-function renderPart(part, selected, focused) {
+function renderPart(domain, part, selected, focused) {
   const chosen = Array.isArray(selected) ? selected : [selected];
   const single = part.select === "one";
   const options = single ? [{ id: "", label: "未選／不確定" }, ...part.options] : part.options;
@@ -108,7 +109,7 @@ function renderPart(part, selected, focused) {
     ${options.map(({ id, label }) => `<label class="xf-option">
       <input id="xf-option-${esc(part.id)}-${esc(id)}" name="xf-${esc(part.id)}" data-xf-part="${esc(part.id)}"
         type="${single ? "radio" : "checkbox"}" value="${esc(id)}" ${(single ? id === active : chosen.includes(id)) ? "checked" : ""}>
-      <span>${esc(label)}</span></label>`).join("")}
+      ${optionFigure(domain, part.id, id)}<span>${esc(label)}</span></label>`).join("")}
     </fieldset>`;
 }
 
@@ -160,7 +161,7 @@ export function renderXiangfa(state) {
       <div class="xf-groups">${groups.map((group) => `<details data-xf-group="${esc(group.id)}" ${opened.includes(group.id) ? "open" : ""}>
         <summary>${esc(group.name)} <span>已選 ${esc(selectedCount(group.parts))} 項</span></summary>
         <p>${esc(group.intro)}</p>
-        ${group.parts.map((part) => renderPart(part, selections[part.id], part.region === focusRegion)).join("")}
+        ${group.parts.map((part) => renderPart(domain, part, selections[part.id], part.region === focusRegion)).join("")}
       </details>`).join("")}</div>
     </div>
     ${renderResults(result)}
