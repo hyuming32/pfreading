@@ -1,4 +1,6 @@
 import { KB, TOPIC_NAMES, listParts, partsByRegion, readFeatures } from "./engine.mjs";
+import faceGeometry from "./face-geometry.json";
+import palmGeometry from "./palm-geometry.json";
 
 export const xiangfaState = {
   domain: "palm",
@@ -86,6 +88,32 @@ const moleDots = [
   ]],
 ];
 
+const defaultPalmGeometry = {
+  outline: palmOutline,
+  shape: [190, 483],
+  fingers: [185, 143],
+  thumb: [52, 270],
+  mounts: Object.fromEntries(palmHills.map(([region, , ...rest]) => [region, rest])),
+  lines: Object.fromEntries(palmLines.map(([region, , ...rest]) => [region, rest])),
+};
+const faceFeatureNames = [["ears", "耳"], ["brows", "眉"], ["eyes", "眼"], ["nose", "鼻"], ["mouth", "口"]];
+const defaultFaceGeometry = {
+  outline: faceOutline,
+  hairline: "M73 113 Q95 70 128 69 Q157 69 180 51 Q203 69 232 69 Q265 70 287 113",
+  dividers: [156, 248],
+  thirds: [105, 238, 315],
+  features: {
+    ears: ["M69 150 C38 137 38 178 51 213 Q59 240 78 224 M291 150 C322 137 322 178 309 213 Q301 240 282 224", 43, 197],
+    brows: ["M103 153 Q124 143 153 153 M207 153 Q236 143 257 153", 93, 151],
+    eyes: ["M106 184 Q131 168 154 185 Q130 198 106 184 M206 185 Q229 168 254 184 Q230 198 206 185", 93, 193],
+    nose: ["M172 190 L155 234 Q180 258 205 234 L188 190", 214, 238],
+    mouth: ["M145 297 Q166 282 180 290 Q194 282 215 297 Q180 322 145 297 Z M145 297 Q180 303 215 297", 232, 299],
+  },
+  pupils: [[131, 184], [229, 184]],
+  palaces: Object.fromEntries(facePalaces.map(([region, , ...rest]) => [region, rest])),
+  moles: Object.fromEntries(moleDots.map(([group, dots]) => [group, Object.fromEntries(dots.map(([id, x, y]) => [id, [x, y]]))])),
+};
+
 function renderAtlasBackground(domain, state) {
   const mode = getAtlasBg(state, domain);
   const [vbW, vbH] = atlasBox[domain];
@@ -123,37 +151,41 @@ function renderAtlas(domain, focus, { interactive = true, done = new Set(), spot
   if (domain === "palm") {
     const bgMarkup = interactive ? renderAtlasBackground("palm", state) : "";
     const photoClass = bgMarkup ? ' class="xf-atlas-photo"' : "";
+    // 真人手掌底圖各自有量測過的幾何（tools/gen_palm_geometry.py 產生），線條示意與本機照片沿用預設線稿
+    const geo = (bgMarkup && palmGeometry[getAtlasBg(state, "palm")]) || defaultPalmGeometry;
     return `<svg viewBox="0 0 355 495"${photoClass} ${svgLabel}>
       ${bgMarkup}
-      ${target("shape", "手型", `<path class="xf-outline" d="${esc(palmOutline)}"/>${labelAt("手型", 190, 483)}`)}
-      ${areas([["fingers", "四指", 185, 143, 25, 17], ["thumb", "拇指", 52, 270, 26, 18]])}
-      ${areas(palmHills)}
-      ${palmLines.map(([region, label, path, x, y], index) =>
-        target(region, label, line(path, index < 3 ? "major-line" : "minor-line") + labelAt(label, x, y))).join("")}
+      ${target("shape", "手型", `<path class="xf-outline" d="${esc(geo.outline)}"/>${labelAt("手型", ...geo.shape)}`)}
+      ${areas([["fingers", "四指", ...geo.fingers, 25, 17], ["thumb", "拇指", ...geo.thumb, 26, 18]])}
+      ${areas(palmHills.map(([region, label]) => [region, label, ...geo.mounts[region]]))}
+      ${palmLines.map(([region, label], index) => {
+        const [path, x, y] = geo.lines[region];
+        return target(region, label, line(path, index < 3 ? "major-line" : "minor-line") + labelAt(label, x, y));
+      }).join("")}
     </svg>`;
   }
 
   const bgMarkup = interactive ? renderAtlasBackground("face", state) : "";
   const photoClass = bgMarkup ? ' class="xf-atlas-photo"' : "";
-  const faceFeatures = [
-    ["ears", "耳", "M69 150 C38 137 38 178 51 213 Q59 240 78 224 M291 150 C322 137 322 178 309 213 Q301 240 282 224", 43, 197],
-    ["brows", "眉", "M103 153 Q124 143 153 153 M207 153 Q236 143 257 153", 93, 151],
-    ["eyes", "眼", "M106 184 Q131 168 154 185 Q130 198 106 184 M206 185 Q229 168 254 184 Q230 198 206 185", 93, 193],
-    ["nose", "鼻", "M172 190 L155 234 Q180 258 205 234 L188 190", 214, 238],
-    ["mouth", "口", "M145 297 Q166 282 180 290 Q194 282 215 297 Q180 322 145 297 Z M145 297 Q180 303 215 297", 232, 299],
-  ];
+  // 真人底圖各自有量測過的幾何（tools/gen_face_geometry.py 產生），線條示意與本機照片沿用預設線稿
+  const geo = (bgMarkup && faceGeometry[getAtlasBg(state, "face")]) || defaultFaceGeometry;
+  const [div1, div2] = geo.dividers;
+  const [t1, t2, t3] = geo.thirds;
   return `<svg viewBox="0 0 360 400"${photoClass} ${svgLabel}>
     ${bgMarkup}
-    <path class="xf-outline" d="${esc(faceOutline)}"/>
-    <path class="xf-feature-line" d="M73 113 Q95 70 128 69 Q157 69 180 51 Q203 69 232 69 Q265 70 287 113"/>
-    <path class="xf-divider" d="M29 156 H331 M29 248 H331"/>
-    ${areas([["upper", "上停", 35, 105, 24, 14], ["middle", "中停", 35, 238, 24, 14], ["lower", "下停", 35, 315, 24, 14]])}
-    ${faceFeatures.map(([region, label, path, x, y]) =>
-      target(region, label, line(path, "feature-line") + labelAt(label, x, y))).join("")}
-    <circle class="xf-pupil" cx="131" cy="184" r="5"/><circle class="xf-pupil" cx="229" cy="184" r="5"/>
-    ${areas(facePalaces)}
-    ${moleDots.map(([group, dots]) => dots.map(([id, x, y], index) => {
+    <path class="xf-outline" d="${esc(geo.outline)}"/>
+    <path class="xf-feature-line" d="${esc(geo.hairline)}"/>
+    <path class="xf-divider" d="M29 ${div1} H331 M29 ${div2} H331"/>
+    ${areas([["upper", "上停", 35, t1, 24, 14], ["middle", "中停", 35, t2, 24, 14], ["lower", "下停", 35, t3, 24, 14]])}
+    ${faceFeatureNames.map(([region, label]) => {
+      const [path, x, y] = geo.features[region];
+      return target(region, label, line(path, "feature-line") + labelAt(label, x, y));
+    }).join("")}
+    ${geo.pupils.map(([x, y]) => `<circle class="xf-pupil" cx="${x}" cy="${y}" r="5"/>`).join("")}
+    ${areas(facePalaces.map(([region, label]) => [region, label, ...geo.palaces[region]]))}
+    ${moleDots.map(([group, dots]) => dots.map(([id], index) => {
       const region = `mole-${group}`;
+      const [x, y] = geo.moles[group][id];
       const [part] = partsByRegion("face", region);
       const label = part.options.find((option) => option.id === id).label;
       return target(index === 0 ? region : `mole-${group}-${id}`, `${label}痣`,

@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import { DISCLAIMER, KB, TOPIC_NAMES, listParts, partsByRegion, readFeatures } from "./engine.mjs";
 import { esc, renderXiangfa, xiangfaState } from "./ui.mjs";
+import faceGeometry from "./face-geometry.json";
+import palmGeometry from "./palm-geometry.json";
 
 const tones = ["good", "neutral", "caution"];
 const validId = (value) => typeof value === "string" && /^[a-z][a-z0-9-]*$/.test(value);
@@ -157,5 +159,26 @@ assert.ok(palmPhotoHtml.includes("assets/palm/palm-lines-quality-ab.webp"));
 const palmFemaleHtml = renderXiangfa({ ...xiangfaState, domain: "palm", atlasBg: { ...xiangfaState.atlasBg, palm: "palmFemale33" }, partRegion: "venus" });
 assert.ok(palmFemaleHtml.includes("assets/palm/palm-female-33.webp"));
 assert.ok(palmFemaleHtml.includes("assets/palm/palm-mounts-ab.webp"));
+
+
+// 真人底圖的對齊幾何：每張底圖都要有完整的部位資料，且切換底圖後圖鑑仍標出每個部位
+const finite = (values) => values.every((value) => Number.isFinite(value));
+for (const [domain, geometry, presets] of [["face", faceGeometry, ["male38", "female33", "male48", "male62"]], ["palm", palmGeometry, ["palmMale38", "palmFemale33"]]]) {
+  for (const preset of presets) {
+    const geo = geometry[preset];
+    assert.ok(geo && geo.outline.startsWith("M"), `${preset} 缺少輪廓`);
+    if (domain === "face") {
+      for (const key of ["ears", "brows", "eyes", "nose", "mouth"]) assert.ok(geo.features[key][0].startsWith("M") && finite(geo.features[key].slice(1)), `${preset} ${key}`);
+      for (const key of ["yintang", "nosetip", "tianzhai", "leitang", "nupu", "yuwei", "shangen", "yima", "guanlu", "tiancang", "riyue"]) assert.ok(finite(geo.palaces[key]), `${preset} ${key}`);
+      for (const group of Object.values(geo.moles)) for (const point of Object.values(group)) assert.ok(finite(point));
+      assert.equal(Object.values(geo.moles).flatMap(Object.keys).length, 24);
+    } else {
+      for (const key of ["life", "head", "heart", "fate", "sun", "health", "marriage", "girdle", "wrist"]) assert.ok(geo.lines[key][0].startsWith("M") && finite(geo.lines[key].slice(1)), `${preset} ${key}`);
+      for (const key of ["venus", "jupiter", "saturn", "apollo", "mercury", "luna", "mars1", "mars2", "plain"]) assert.ok(finite(geo.mounts[key]), `${preset} ${key}`);
+    }
+    const html = renderXiangfa({ ...xiangfaState, domain, atlasBg: { face: "male38", palm: "palmMale38", [domain]: preset } });
+    for (const part of listParts(domain)) assert.ok(html.includes(`data-xf-part-region="${part.region}"`), `${preset} 圖鑑缺少 ${part.region}`);
+  }
+}
 
 console.log(`手相面相驗證通過：${statistics.join("；")}。`);
