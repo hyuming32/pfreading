@@ -28,6 +28,39 @@ for (const [domain, minParts, minOptions] of [["palm", 20, 110], ["face", 25, 12
   }
 
   const parts = listParts(domain);
+  const nav = emptyHtml.match(/<nav class="xf-nav"[\s\S]*?<\/nav>/)?.[0];
+  assert.ok(nav);
+  for (const part of parts) assert.ok(nav.includes(`>${esc(part.name)}</button>`));
+
+  const detailCard = (html) => html.match(/<section class="xf-detail" id="xf-detail"[\s\S]*?<\/section>/)?.[0];
+  const legends = (detail) => [...detail.matchAll(/<legend>(.*?)<\/legend>/g)].map(([, name]) => name);
+  const expectedLegends = (region) => partsByRegion(domain, region).map(({ name }) => esc(name));
+  const defaultDetail = detailCard(emptyHtml);
+  assert.ok(defaultDetail);
+  assert.deepEqual(legends(defaultDetail), expectedLegends(parts[0].region));
+
+  const region = domain === "palm" ? "head" : "mole-forehead";
+  const [part] = partsByRegion(domain, region);
+  const [option] = part.options;
+  const focus = domain === "face" ? "mole-forehead-hairline" : region;
+  const focused = { ...state, focus, partRegion: region };
+  const focusedDetail = detailCard(renderXiangfa(focused));
+  assert.ok(focusedDetail);
+  assert.deepEqual(legends(focusedDetail), expectedLegends(region));
+  const locator = focusedDetail.match(/<div class="xf-locator" aria-hidden="true">([\s\S]*?)<\/div>/)?.[1];
+  assert.ok(locator?.includes('class="xf-loc-on"'));
+  assert.doesNotMatch(locator, /role="button"|tabindex|data-xf-region/);
+  if (domain === "face") {
+    assert.match(focusedDetail, /data-xf-spot="true">\s*<input[^>]*value="hairline"/);
+  }
+
+  const chosenHtml = renderXiangfa({ ...focused, [domain]: { [part.id]: option.id } });
+  const explain = detailCard(chosenHtml).match(/<div class="xf-explain">([\s\S]*?)<\/div>/)?.[1];
+  assert.ok(explain?.includes(esc(option.reading)));
+  const chosenAtlas = chosenHtml.match(/<svg[\s\S]*?<\/svg>/)?.[0];
+  const marked = [...chosenAtlas.matchAll(/<g [^>]*>/g)].some(([tag]) =>
+    tag.includes(`data-xf-region="${region}"`) && tag.includes('data-xf-done="true"'));
+  assert.ok(marked);
   assert.ok(parts.length >= minParts);
   unique([...kb.groups.map(({ id }) => id), ...parts.map(({ id }) => id)]);
   const selections = {};
