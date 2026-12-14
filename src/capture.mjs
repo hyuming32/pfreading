@@ -1,6 +1,8 @@
 // 鏡頭拍攝與 MediaPipe 懶載入：只在使用者按下按鈕時才開鏡頭或下載模型，所有檔案皆來自本站 assets/。
 // 照片以 blob: URL 留在瀏覽器記憶體，絕不上傳。
-import { clearMeasure } from "./ui.mjs";
+import { clearMeasure, getPhotoAdjust } from "./ui.mjs";
+import { autoAlign } from "./measure.mjs";
+import alignTemplates from "./align-templates.json";
 
 const assetUrl = (path) => new URL(`assets/${path}`, document.baseURI).href;
 
@@ -71,6 +73,32 @@ function friendlyLoadError(error) {
   return `本機模型載入失敗：${error?.message ?? error}。請確認 assets/models 與 assets/vendor 檔案完整後重新整理。`;
 }
 
+// 同一張照片只偵測一次：量測與自動對齊共用結果
+const detections = new Map();
+function detect(domain, photo) {
+  const key = `${domain} ${photo}`;
+  if (!detections.has(key)) {
+    detections.set(key, (async () => {
+      const [landmarker, canvas] = await Promise.all([getLandmarker(domain), normalizePhoto(photo)]);
+      const result = landmarker.detect(canvas);
+      const landmarks = domain === "face" ? result.faceLandmarks?.[0] : result.landmarks?.[0];
+      return {
+        canvas,
+        landmarks: landmarks?.map(({ x, y }) => [x, y]) ?? null,
+        label: result.handedness?.[0]?.[0]?.categoryName,
+      };
+    })().catch((error) => {
+      detections.delete(key);
+      throw error;
+    }));
+  }
+  return detections.get(key);
+}
+
+const notFound = (domain) => (domain === "face"
+  ? "未偵測到臉部。請換一張正面、光線均勻、五官清楚的照片再試。"
+  : "未偵測到手掌。請拍攝掌心朝上、五指併攏微張、整隻手入鏡的照片再試。");
+
 export async function runMeasure(state, domain, render) {
   const photo = state.userPhoto?.[domain];
   if (!photo) return;
@@ -80,22 +108,12 @@ export async function runMeasure(state, domain, render) {
   render();
   const stale = () => state.measure?.[domain] !== job;
   try {
-    const [landmarker, canvas] = await Promise.all([getLandmarker(domain), normalizePhoto(photo)]);
+    const { canvas, landmarks, label } = await detect(domain, photo);
     if (stale()) return;
-    const result = landmarker.detect(canvas);
-    const landmarks = domain === "face" ? result.faceLandmarks?.[0] : result.landmarks?.[0];
-    if (!landmarks?.length) {
-      Object.assign(job, { status: "error", message: domain === "face"
-        ? "未偵測到臉部。請換一張正面、光線均勻、五官清楚的照片再試。"
-        : "未偵測到手掌。請拍攝掌心朝上、五指併攏微張、整隻手入鏡的照片再試。" });
-    } else {
+    if (!landmarks?.length) Object.assign(job, { status: "error", message: notFound(domain) });
+    else {
       Object.assign(job, {
-        status: "done",
-        photo: await canvasToBlobUrl(canvas),
-        width: canvas.width,
-        height: canvas.height,
-        landmarks: landmarks.map(({ x, y }) => [x, y]),
-        label: result.handedness?.[0]?.[0]?.categoryName,
+        status: "done", photo: await canvasToBlobUrl(canvas), width: canvas.width, height: canvas.height, landmarks, label,
       });
     }
   } catch (error) {
@@ -103,6 +121,93 @@ export async function runMeasure(state, domain, render) {
     Object.assign(job, { status: "error", message: friendlyLoadError(error) });
   }
   if (!stale()) render();
+}
+
+/** 讀取照片原始尺寸，圖鑑才能以正確長寬比擺放與變形 */
+export async function ensurePhotoSize(state, domain, render) {
+  const photo = state.userPhoto?.[domain];
+  const adj = getPhotoAdjust(state, domain);
+  if (!photo || adj.w) return;
+  try {
+    const img = await loadImage(photo);
+    if (state.userPhoto?.[domain] !== photo) return;
+    Object.assign(adj, { w: img.naturalWidth, h: img.naturalHeight });
+    render();
+  } catch {}
+}
+
+/** ✨ 自動對齊：偵測點位後旋轉、縮放、平移（必要時左右翻轉）貼合圖鑑範本 */
+export async function runAutoAlign(state, domain, render) {
+  const photo = state.userPhoto?.[domain];
+  if (!photo) return;
+  const adj = getPhotoAdjust(state, domain);
+  const token = {};
+  adj.align = { status: "loading", token };
+  render();
+  const stale = () => state.userPhoto?.[domain] !== photo || getPhotoAdjust(state, domain).align?.token !== token;
+  try {
+    const { canvas, landmarks } = await detect(domain, photo);
+    if (stale()) return;
+    if (!landmarks?.length) {
+      adj.align = { status: "error", message: notFound(domain) };
+    } else {
+      if (!adj.w) Object.assign(adj, { w: canvas.width, h: canvas.height });
+      // 偵測座標是正規化值，換成照片原始像素，與圖鑑中的 <image> 尺寸一致
+      adj.fit = autoAlign(domain, landmarks, alignTemplates[domain].points, { width: adj.w, height: adj.h });
+      Object.assign(adj, { x: 0, y: 0, scale: 100, rot: 0, flip: false, align: null });
+    }
+  } catch (error) {
+    if (stale()) return;
+    adj.align = { status: "error", message: friendlyLoadError(error) };
+  }
+  render();
+}
+
+/**
+ * 梯形校正：逐列水平縮放，k > 0 讓上方變寬、下方不變（修正仰拍造成的上窄下寬）。
+ * 一律從原始照片重算，避免多次校正累積失真；圖鑑中的長寬不變。
+ */
+export async function applyKeystone(state, domain, k, render) {
+  const adj = getPhotoAdjust(state, domain);
+  const current = state.userPhoto?.[domain];
+  if (!current) return;
+  const original = adj.original ?? current;
+  adj.keystone = k;
+  let next = original;
+  if (k) {
+    const img = await loadImage(original);
+    const scale = Math.min(1, 1600 / Math.max(img.naturalWidth, img.naturalHeight));
+    const W = Math.round(img.naturalWidth * scale);
+    const H = Math.round(img.naturalHeight * scale);
+    const src = document.createElement("canvas");
+    src.width = W;
+    src.height = H;
+    src.getContext("2d").drawImage(img, 0, 0, W, H);
+    const out = document.createElement("canvas");
+    out.width = W;
+    out.height = H;
+    const ctx = out.getContext("2d");
+    ctx.fillStyle = "#000";
+    ctx.fillRect(0, 0, W, H);
+    const amount = k / 100;
+    for (let y = 0; y < H; y++) {
+      const f = 1 + amount * (1 - y / H); // 最上列放大 1+k%，最下列維持原寬
+      const w = W * f;
+      ctx.drawImage(src, 0, y, W, 1, (W - w) / 2, y, w, 1);
+    }
+    next = await canvasToBlobUrl(out);
+  }
+  if (state.userPhoto?.[domain] !== current) return;
+  if (current !== original) {
+    try { URL.revokeObjectURL(current); } catch {}
+  }
+  adj.original = original;
+  state.userPhoto[domain] = next;
+  clearMeasure(state, domain);
+  const wasAligned = Boolean(adj.fit);
+  adj.fit = null;
+  render();
+  if (wasAligned) runAutoAlign(state, domain, render);
 }
 
 // ───────────────────────── 鏡頭拍攝 ─────────────────────────

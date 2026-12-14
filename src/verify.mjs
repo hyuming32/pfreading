@@ -109,8 +109,10 @@ for (const [domain, minParts, minOptions] of [["palm", 20, 110], ["face", 25, 12
 // ───────────────────────── src/measure.mjs 純函式量測 ─────────────────────────
 import { createHash } from "node:crypto";
 import { readFileSync, statSync } from "node:fs";
-import { handleXiangfaClick } from "./ui.mjs";
-import { measureFace, measureHand, facePose, thirdsFromLines, handSide, toPixels, THRESHOLDS } from "./measure.mjs";
+import { handleXiangfaClick, photoTransform } from "./ui.mjs";
+import alignTemplates from "./align-templates.json";
+import faceGeometryForAlign from "./face-geometry.json";
+import { measureFace, measureHand, facePose, thirdsFromLines, handSide, toPixels, THRESHOLDS, autoAlign, ALIGN_POINTS, MAX_STRETCH } from "./measure.mjs";
 
 // 合成 478 點臉部座標：只設定量測會用到的點，其餘點放在臉中央
 function synthFace({ browGap = 40, lidGap = 22, cornerLift = 0, top = 106.6, mid = 260, chin = 350, nose = 160 } = {}) {
@@ -299,6 +301,65 @@ assert.throws(() => measureHand([]));
   assert.ok(!/https?:\/\//.test(bundle), "vision_bundle.mjs 不應含外部網址");
   const page = readFileSync(new URL("page.html", root), "utf8");
   assert.ok(page.includes(`content="default-src 'none'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; connect-src 'self'; img-src 'self' data: blob:; worker-src 'self' blob:; base-uri 'none'; form-action 'none'"`));
+}
+// 10. 照片自動對齊與手動調整
+{
+  const apply = (m, [x, y]) => [m[0] * x + m[2] * y + m[4], m[1] * x + m[3] * y + m[5]];
+  for (const domain of ["face", "palm"]) {
+    const tpl = alignTemplates[domain].points;
+    assert.deepEqual(Object.keys(tpl).map(Number).sort((a, b) => a - b), [...ALIGN_POINTS[domain]].sort((a, b) => a - b));
+    // 把範本點位旋轉 15°、放大 2.4 倍、平移，當成照片點位；對齊後應回到範本
+    const a = (15 * Math.PI) / 180;
+    const size = domain === "face" ? 478 : 21;
+    const lm = Array.from({ length: size }, (_, i) => {
+      const [x, y] = tpl[i] ?? [0, 0];
+      return [2.4 * (x * Math.cos(a) - y * Math.sin(a)) + 300, 2.4 * (x * Math.sin(a) + y * Math.cos(a)) + 120];
+    });
+    const fit = autoAlign(domain, lm, tpl);
+    assert.equal(fit.flip, false);
+    assert.ok(fit.error < 0.05 && Math.abs(fit.rotationDeg + 15) < 0.1, `${domain} 對齊誤差 ${fit.error}`);
+    for (const i of ALIGN_POINTS[domain]) {
+      const [x, y] = apply(fit.matrix, lm[i]);
+      assert.ok(Math.hypot(x - tpl[i][0], y - tpl[i][1]) < 0.1);
+    }
+    // 橫向拉長 1.5 倍的照片只會被修正到 MAX_STRETCH，保留本人比例
+    const wide = lm.map(([x, y]) => [x * 1.5, y]);
+    assert.ok(Math.abs(autoAlign(domain, wide, tpl).stretch - 1 / MAX_STRETCH) < 0.01);
+  }
+  // 與範本左右相反的手會自動翻轉
+  const tpl = alignTemplates.palm.points;
+  const mirrored = Array.from({ length: 21 }, (_, i) => [600 - (tpl[i]?.[0] ?? 0), tpl[i]?.[1] ?? 0]);
+  const flipped = autoAlign("palm", mirrored.map(([x, y]) => [x / 600, y / 500]), tpl, { width: 600, height: 500 });
+  assert.equal(flipped.flip, true);
+  assert.ok(flipped.error < 0.05);
+
+  const adj = { w: 800, h: 600, x: 10, y: -5, scale: 120, rot: 3, flip: false, keystone: 0, fit: null };
+  assert.equal(photoTransform("face", adj), "translate(190 195) rotate(3) scale(1.2) translate(-180 -200) translate(-86.667 0) scale(0.667)");
+  assert.ok(photoTransform("face", { ...adj, flip: true }).endsWith("translate(800 0) scale(-1 1)"));
+  const aligned = { ...adj, x: 0, y: 0, scale: 100, rot: 0, fit: { matrix: [0.5, 0, 0, 0.5, 3, 4], flip: false } };
+  assert.ok(photoTransform("face", aligned).endsWith("matrix(0.5 0 0 0.5 3 4)"));
+
+  const base = { ...xiangfaState, domain: "face", atlasBg: { face: "user", palm: "palmMale38" }, userPhoto: { face: "blob:adj", palm: null } };
+  const unaligned = renderXiangfa({ ...base, photoAdjust: { face: { ...adj }, palm: null } });
+  for (const key of ["x", "y", "scale", "rot", "keystone"]) assert.ok(unaligned.includes(`data-xf-adj="${key}"`));
+  assert.ok(unaligned.includes("data-xf-align") && unaligned.includes("data-xf-drag") && unaligned.includes("data-xf-flip"));
+  assert.ok(!unaligned.includes(esc(faceGeometryForAlign.male38.outline)));
+  const alignedHtml = renderXiangfa({ ...base, photoAdjust: { face: aligned, palm: null } });
+  assert.ok(alignedHtml.includes(esc(faceGeometryForAlign.male38.outline)), "對齊後應改用範本幾何");
+  assert.ok(alignedHtml.includes("已自動對齊"));
+  assert.ok(renderXiangfa({ ...base, photoDrag: true, photoAdjust: { face: { ...adj }, palm: null } }).includes("xf-atlas-dragging"));
+
+  // 左右翻轉、重設按鈕
+  const st = { ...base, photoAdjust: { face: { ...aligned }, palm: null } };
+  const press = (attr) => {
+    const button = { hasAttribute: (a) => a === attr, closest: (sel) => (sel === ".xf-panel" ? { querySelector: () => ({ open: false }) } : null) };
+    return { target: { closest: (sel) => (sel.includes(`[${attr}]`) ? button : null), matches: () => false } };
+  };
+  assert.ok(handleXiangfaClick(press("data-xf-flip"), st));
+  assert.equal(st.photoAdjust.face.flip, true);
+  assert.equal(st.photoAdjust.face.fit, null);
+  assert.ok(handleXiangfaClick(press("data-xf-adj-reset"), st));
+  assert.deepEqual([st.photoAdjust.face.x, st.photoAdjust.face.scale, st.photoAdjust.face.flip], [0, 100, false]);
 }
 statistics.push("本機量測 20 種建議選項");
 

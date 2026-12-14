@@ -241,3 +241,78 @@ export function measureHand(landmarks, { width = 1, height = 1, label } = {}) {
     ],
   };
 }
+
+// ───────────────────────── 照片自動對齊 ─────────────────────────
+
+// 用來貼合範本的點：臉取輪廓、眼角、鼻、口、下巴；手取掌根與指根（手指張開程度因人而異，不納入）
+export const ALIGN_POINTS = {
+  face: [10, 338, 297, 332, 284, 251, 389, 356, 454, 323, 361, 288, 397, 365, 379, 378, 400, 377, 152, 148, 176, 149,
+    150, 136, 172, 58, 132, 93, 234, 127, 162, 21, 54, 103, 67, 109, 33, 133, 263, 362, 1, 2, 61, 291],
+  palm: [0, 1, 2, 5, 9, 13, 17],
+};
+// 決定旋轉角的軸線：臉為右眼中心→左眼中心，手為掌根→中指根
+const ALIGN_AXIS = {
+  face: (p) => [mid(p[33], p[133]), mid(p[263], p[362])],
+  palm: (p) => [p[HAND_IDX.wrist], p[HAND_IDX.middleMcp]],
+};
+export const MAX_STRETCH = 1.2; // 橫向與縱向縮放比最多差 20%，保留本人臉型與掌型
+
+/** 手掌在畫面中的鏡像方向：掌心照右手為 -1、左手為 1（與 handSide 的幾何判斷一致） */
+export function handChirality(pts) {
+  const up = sub(pts[HAND_IDX.middleMcp], pts[HAND_IDX.wrist]);
+  const across = sub(pts[HAND_IDX.pinkyMcp], pts[HAND_IDX.indexMcp]);
+  return Math.sign(up.x * across.y - up.y * across.x) || 1;
+}
+
+/**
+ * 求出把照片貼合到範本的變換：旋轉（依軸線）＋橫縱各自縮放（限制差距）＋平移，不含剪切。
+ * points：照片像素座標（全部點位）；template：{ index: [x, y] } 圖鑑座標。
+ * 回傳 SVG matrix(a b c d e f)，x' = a·x + c·y + e、y' = b·x + d·y + f。
+ * flip=true 代表先把照片左右翻轉（x → width − x）再貼合，供左右手與圖鑑方向不同時使用。
+ */
+export function fitToTemplate(domain, points, template, { width = 1, flip = false } = {}) {
+  const src = flip ? points.map((p) => ({ x: width - p.x, y: p.y })) : points;
+  const tpl = [];
+  for (const [i, xy] of Object.entries(template)) tpl[i] = { x: xy[0], y: xy[1] };
+  const [sa, sb] = ALIGN_AXIS[domain](src);
+  const [ta, tb] = ALIGN_AXIS[domain](tpl);
+  const angle = Math.atan2(tb.y - ta.y, tb.x - ta.x) - Math.atan2(sb.y - sa.y, sb.x - sa.x);
+  const cos = Math.cos(angle);
+  const sin = Math.sin(angle);
+  const ids = ALIGN_POINTS[domain].filter((i) => tpl[i] && src[i]);
+  const r = ids.map((i) => ({ x: src[i].x * cos - src[i].y * sin, y: src[i].x * sin + src[i].y * cos }));
+  const t = ids.map((i) => tpl[i]);
+  const mean = (arr, k) => arr.reduce((s, p) => s + p[k], 0) / arr.length;
+  const slope = (k) => {
+    const mr = mean(r, k);
+    const mt = mean(t, k);
+    let num = 0;
+    let den = 0;
+    r.forEach((p, n) => { num += (p[k] - mr) * (t[n][k] - mt); den += (p[k] - mr) ** 2; });
+    return num / (den || 1e-9);
+  };
+  let sx = slope("x");
+  let sy = slope("y");
+  const s = Math.sqrt(Math.abs(sx * sy));
+  const ratio = Math.min(MAX_STRETCH, Math.max(1 / MAX_STRETCH, Math.abs(sx / sy)));
+  sx = s * Math.sqrt(ratio);
+  sy = s / Math.sqrt(ratio);
+  const tx = mean(t, "x") - sx * mean(r, "x");
+  const ty = mean(t, "y") - sy * mean(r, "y");
+  const matrix = [sx * cos, sy * sin, -sx * sin, sy * cos, tx, ty].map((v) => round(v, 5));
+  const apply = (p) => ({ x: matrix[0] * p.x + matrix[2] * p.y + matrix[4], y: matrix[1] * p.x + matrix[3] * p.y + matrix[5] });
+  const error = ids.reduce((sum, i) => sum + dist(apply(src[i]), tpl[i]), 0) / ids.length;
+  return { matrix, flip, rotationDeg: round((angle * 180) / Math.PI, 1), stretch: round(sx / sy), error: round(error, 2) };
+}
+
+/** 自動對齊：手相會依左右手與範本方向決定是否翻轉 */
+export function autoAlign(domain, landmarks, template, { width = 1, height = 1 } = {}) {
+  const pts = toPixels(landmarks, width, height);
+  let flip = false;
+  if (domain === "palm") {
+    const tpl = [];
+    for (const [i, xy] of Object.entries(template)) tpl[i] = { x: xy[0], y: xy[1] };
+    flip = handChirality(pts) !== handChirality(tpl);
+  }
+  return fitToTemplate(domain, pts, template, { width, flip });
+}

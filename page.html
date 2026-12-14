@@ -105,6 +105,17 @@ footer{margin-top:28px;color:var(--muted);font-size:14px}
 .xf-lightbox-box{max-width:min(960px,96vw);background:var(--panel);border:1px solid var(--gold);border-radius:12px;padding:14px}
 .xf-lightbox-box img{display:block;max-width:100%;max-height:72vh;margin:0 auto;border-radius:8px}
 .xf-lightbox-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}
+.xf-adjust{margin-top:8px;padding:8px 10px;border:1px solid var(--border);border-radius:8px;background:var(--panel);font-size:13px}
+.xf-adjust-bar{display:flex;flex-wrap:wrap;gap:6px}
+.xf-adjust-bar [aria-pressed=true]{color:var(--gold);border-color:var(--gold);background:var(--inner)}
+.xf-adjust-note{margin:6px 0;color:var(--muted)}
+.xf-adjust-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:4px 12px}
+.xf-adjust-grid label{display:grid;grid-template-columns:34px 1fr 42px;align-items:center;gap:6px;color:var(--muted)}
+.xf-adjust-grid input{width:100%;accent-color:var(--gold)}
+.xf-adjust-grid output{text-align:end;color:var(--fg);font-variant-numeric:tabular-nums}
+.xf-atlas-dragging svg{cursor:grab;touch-action:none}
+.xf-atlas-dragging svg:active{cursor:grabbing}
+.xf-atlas-dragging svg [role=button]{pointer-events:none}
 .xf-cam-btn{color:var(--mint);border-color:var(--mint)}
 .xf-measure-btn{color:var(--gold);border-color:var(--gold)}
 .xf-measure{margin:16px 0 0;padding:14px;border:1px solid var(--gold);border-radius:10px;background:var(--inner)}

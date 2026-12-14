@@ -9,8 +9,8 @@ export const xiangfaState = {
   focus: null,
   atlasBg: { face: "male38", palm: "palmMale38" },
   userPhoto: { face: null, palm: null },
-  photoScale: 100,
-  photoY: 0,
+  photoAdjust: { face: null, palm: null },
+  photoDrag: false,
   lightbox: null,
   measure: { face: null, palm: null },
 };
@@ -121,13 +121,13 @@ function renderAtlasBackground(domain, state) {
   const clipId = `xf-${domain}-bg-clip`;
   const userPhoto = getUserPhoto(state, domain);
   if (mode === "user" && userPhoto) {
-    const scale = (Number(state.photoScale) || 100) / 100;
-    const w = Math.round(vbW * scale);
-    const h = Math.round(vbH * scale);
-    const x = Math.round((vbW - w) / 2);
-    const y = Math.round((vbH - h) / 2 + (Number(state.photoY) || 0));
-    return `<defs><clipPath id="${clipId}"><rect x="0" y="0" width="${vbW}" height="${vbH}" rx="12"/></clipPath></defs>
-      <image data-xf-user-bg-img data-xf-domain="${domain}" href="${esc(userPhoto)}" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid slice" clip-path="url(#${clipId})"/>`;
+    const adj = getPhotoAdjust(state, domain);
+    const clip = `<defs><clipPath id="${clipId}"><rect x="0" y="0" width="${vbW}" height="${vbH}" rx="12"/></clipPath></defs>`;
+    if (!adj.w) {
+      return `${clip}<image data-xf-user-bg-img data-xf-domain="${domain}" href="${esc(userPhoto)}" x="0" y="0" width="${vbW}" height="${vbH}" preserveAspectRatio="xMidYMid slice" clip-path="url(#${clipId})"/>`;
+    }
+    return `${clip}<g clip-path="url(#${clipId})"><image data-xf-user-bg-img data-xf-domain="${domain}" href="${esc(userPhoto)}" x="0" y="0"
+      width="${adj.w}" height="${adj.h}" preserveAspectRatio="none" transform="${photoTransform(domain, adj)}"/></g>`;
   }
   const preset = atlasPresetsByDomain[domain]?.[mode];
   if (!preset?.src) return "";
@@ -153,7 +153,7 @@ function renderAtlas(domain, focus, { interactive = true, done = new Set(), spot
     const bgMarkup = interactive ? renderAtlasBackground("palm", state) : "";
     const photoClass = bgMarkup ? ' class="xf-atlas-photo"' : "";
     // 真人手掌底圖各自有量測過的幾何（tools/gen_palm_geometry.py 產生），線條示意與本機照片沿用預設線稿
-    const geo = (bgMarkup && palmGeometry[getAtlasBg(state, "palm")]) || defaultPalmGeometry;
+    const geo = (bgMarkup && (palmGeometry[getAtlasBg(state, "palm")] ?? alignedGeometry(state, "palm"))) || defaultPalmGeometry;
     return `<svg viewBox="0 0 355 495"${photoClass} ${svgLabel}>
       ${bgMarkup}
       ${target("shape", "手型", `<path class="xf-outline" d="${esc(geo.outline)}"/>${labelAt("手型", ...geo.shape)}`)}
@@ -169,7 +169,7 @@ function renderAtlas(domain, focus, { interactive = true, done = new Set(), spot
   const bgMarkup = interactive ? renderAtlasBackground("face", state) : "";
   const photoClass = bgMarkup ? ' class="xf-atlas-photo"' : "";
   // 真人底圖各自有量測過的幾何（tools/gen_face_geometry.py 產生），線條示意與本機照片沿用預設線稿
-  const geo = (bgMarkup && faceGeometry[getAtlasBg(state, "face")]) || defaultFaceGeometry;
+  const geo = (bgMarkup && (faceGeometry[getAtlasBg(state, "face")] ?? alignedGeometry(state, "face"))) || defaultFaceGeometry;
   const [div1, div2] = geo.dividers;
   const [t1, t2, t3] = geo.thirds;
   return `<svg viewBox="0 0 360 400"${photoClass} ${svgLabel}>
@@ -289,10 +289,9 @@ function renderAtlasControls(domain, state) {
     <button type="button" class="xf-mini-btn xf-cam-btn" data-xf-camera>🎥 開鏡頭拍攝</button>
     ${userPhoto ? `<button type="button" class="xf-mini-btn xf-measure-btn" data-xf-measure
       ${state.measure?.[domain]?.status === "loading" ? 'aria-disabled="true"' : ""}>✨ 本機自動量測</button>
-      <button type="button" class="xf-mini-btn" data-xf-photo-clear>移除照片</button>
-      ${active === "user" ? `<label>縮放 <input type="range" min="70" max="170" value="${esc(state.photoScale ?? 100)}" data-xf-photo-scale></label>
-      <label>上下 <input type="range" min="-80" max="80" value="${esc(state.photoY ?? 0)}" data-xf-photo-y></label>` : ""}` : ""}
-  </div>`;
+      <button type="button" class="xf-mini-btn" data-xf-photo-clear>移除照片</button>` : ""}
+  </div>
+  ${userPhoto && active === "user" ? renderPhotoAdjust(domain, state) : ""}`;
 }
 
 function renderLightbox(lightbox) {
@@ -336,7 +335,7 @@ export function renderXiangfa(state) {
       <button type="button" data-xf-clear>清除選擇</button>
     </div>
     <div class="xf-grid">
-      <figure class="xf-atlas">
+      <figure class="xf-atlas${state.photoDrag && getAtlasBg(state, domain) === "user" && getUserPhoto(state, domain) ? " xf-atlas-dragging" : ""}">
         <figcaption>${esc(title)}圖鑑 · ${domain === "palm" ? "點選右手掌心部位，可切換真人標準底圖或本機手掌照" : "點選臉部宮位，可切換真人標準底圖或本機照片"}</figcaption>
         ${renderAtlasControls(domain, state)}
         ${renderAtlas(domain, spot ? focus : focusRegion, { done, spot, state })}
@@ -425,6 +424,17 @@ export function handleXiangfaClick(event, state) {
     state.lightbox = null;
     return true;
   }
+  const adjButton = event.target.closest("[data-xf-flip], [data-xf-adj-reset], [data-xf-drag]");
+  if (adjButton) {
+    rememberDetails(adjButton.closest(".xf-panel"), state);
+    const adj = getPhotoAdjust(state, state.domain);
+    if (adjButton.hasAttribute("data-xf-drag")) state.photoDrag = !state.photoDrag;
+    else if (adjButton.hasAttribute("data-xf-flip")) {
+      adj.flip = !adj.flip;
+      adj.fit = null;
+    } else Object.assign(adj, { x: 0, y: 0, scale: 100, rot: 0, flip: false, fit: null });
+    return true;
+  }
   const apply = event.target.closest("[data-xf-measure-apply]");
   if (apply) {
     if (apply.getAttribute("aria-disabled") === "true") return false;
@@ -463,8 +473,7 @@ export function handleXiangfaClick(event, state) {
     if (typeof state.userPhoto !== "object" || state.userPhoto === null) state.userPhoto = { face: null, palm: null };
     state.userPhoto[state.domain] = null;
     clearMeasure(state, state.domain);
-    state.photoScale = 100;
-    state.photoY = 0;
+    resetPhotoAdjust(state, state.domain);
     if (getAtlasBg(state, state.domain) === "user") {
       if (typeof state.atlasBg !== "object" || state.atlasBg === null) state.atlasBg = { ...defaultAtlasBg };
       state.atlasBg[state.domain] = defaultAtlasBg[state.domain];
@@ -512,6 +521,7 @@ export function handleXiangfaChange(event, state) {
   }
 
   if (event.target.closest("input[data-xf-hairline]")) return true;
+  if (event.target.closest("input[data-xf-adj]")) return false;
 
   const input = event.target.closest("input[data-xf-part]");
   if (!input) return false;
@@ -543,25 +553,14 @@ export function handleXiangfaInput(event, state) {
     updateThirdsInPlace(hairline.closest(".xf-measure"), state);
     return false;
   }
-  const scaleInput = event.target.closest("input[data-xf-photo-scale]");
-  const yInput = event.target.closest("input[data-xf-photo-y]");
-  if (!scaleInput && !yInput) return false;
-  if (scaleInput) state.photoScale = Number(scaleInput.value) || 100;
-  if (yInput) state.photoY = Number(yInput.value) || 0;
-  const img = event.target.closest(".xf-atlas")?.querySelector("image[data-xf-user-bg-img]");
-  if (img) {
-    const domain = img.dataset.xfDomain || state.domain;
-    const [vbW, vbH] = atlasBox[domain] ?? [360, 400];
-    const scale = (Number(state.photoScale) || 100) / 100;
-    const w = Math.round(vbW * scale);
-    const h = Math.round(vbH * scale);
-    img.setAttribute("x", String(Math.round((vbW - w) / 2)));
-    img.setAttribute("y", String(Math.round((vbH - h) / 2 + (Number(state.photoY) || 0))));
-    img.setAttribute("width", String(w));
-    img.setAttribute("height", String(h));
-    return false;
-  }
-  return true;
+  const adjInput = event.target.closest("input[data-xf-adj]");
+  if (!adjInput) return false;
+  const key = adjInput.dataset.xfAdj;
+  if (key === "keystone") return false; // 梯形校正需重繪影像，放開滑桿（change）時才處理
+  const adj = getPhotoAdjust(state, state.domain);
+  adj[key] = Number(adjInput.value) || 0;
+  refreshPhotoTransform(adjInput.closest(".xf-atlas"), state);
+  return false;
 }
 
 // ───────────────────────── 本機量測建議卡 ─────────────────────────
@@ -588,8 +587,7 @@ export function setUserPhoto(state, domain, url) {
   clearMeasure(state, domain);
   if (typeof state.atlasBg !== "object" || state.atlasBg === null) state.atlasBg = { ...defaultAtlasBg };
   state.atlasBg[domain] = "user";
-  state.photoScale = 100;
-  state.photoY = 0;
+  resetPhotoAdjust(state, domain);
 }
 
 function measureReport(domain, state) {
@@ -716,4 +714,95 @@ function updateThirdsInPlace(card, state) {
     const strong = row.querySelector("[data-xf-m-sugg] strong");
     if (strong) strong.textContent = optionLabel(findPart("face", "thirds-ratio"), result.optionId);
   }
+}
+
+// ───────────────────────── 本機照片調整與自動對齊 ─────────────────────────
+import alignTemplates from "./align-templates.json";
+
+const newAdjust = () => ({ w: 0, h: 0, x: 0, y: 0, scale: 100, rot: 0, flip: false, keystone: 0, fit: null, original: null, align: null });
+
+export function getPhotoAdjust(state, domain) {
+  if (typeof state.photoAdjust !== "object" || state.photoAdjust === null) state.photoAdjust = { face: null, palm: null };
+  state.photoAdjust[domain] ??= newAdjust();
+  return state.photoAdjust[domain];
+}
+
+export function resetPhotoAdjust(state, domain) {
+  const prev = state.photoAdjust?.[domain];
+  if (prev?.original && prev.original !== state.userPhoto?.[domain] && typeof URL !== "undefined" && URL.revokeObjectURL) {
+    try { URL.revokeObjectURL(prev.original); } catch {}
+  }
+  getPhotoAdjust(state, domain);
+  state.photoAdjust[domain] = newAdjust();
+}
+
+const fmt = (v) => String(Math.round(v * 1000) / 1000);
+
+/**
+ * 照片在圖鑑中的 SVG transform：手動調整（以圖鑑中心平移、旋轉、縮放）∘ 基準擺放 ∘ 左右翻轉。
+ * 基準擺放為自動對齊結果，未對齊時以「填滿圖鑑、置中」擺放。
+ */
+export function photoTransform(domain, adj) {
+  const [vbW, vbH] = atlasBox[domain];
+  const cx = vbW / 2;
+  const cy = vbH / 2;
+  let base;
+  if (adj.fit) base = `matrix(${adj.fit.matrix.map(fmt).join(" ")})`;
+  else {
+    const s = Math.max(vbW / adj.w, vbH / adj.h);
+    base = `translate(${fmt((vbW - adj.w * s) / 2)} ${fmt((vbH - adj.h * s) / 2)}) scale(${fmt(s)})`;
+  }
+  const flip = (adj.fit ? adj.fit.flip : adj.flip) ? ` translate(${adj.w} 0) scale(-1 1)` : "";
+  return `translate(${fmt(cx + adj.x)} ${fmt(cy + adj.y)}) rotate(${fmt(adj.rot)}) scale(${fmt(adj.scale / 100)}) translate(${-cx} ${-cy}) ${base}${flip}`;
+}
+
+/** 自動對齊後，圖鑑改用範本底圖量測好的對齊幾何 */
+function alignedGeometry(state, domain) {
+  const adj = state.photoAdjust?.[domain];
+  if (!adj?.fit || getAtlasBg(state, domain) !== "user") return null;
+  const preset = alignTemplates[domain].preset;
+  return domain === "face" ? faceGeometry[preset] : palmGeometry[preset];
+}
+
+export function refreshPhotoTransform(atlas, state) {
+  const img = atlas?.querySelector("image[data-xf-user-bg-img]");
+  const adj = getPhotoAdjust(state, state.domain);
+  if (img && adj.w) img.setAttribute("transform", photoTransform(state.domain, adj));
+  for (const input of atlas?.querySelectorAll("input[data-xf-adj]") ?? []) {
+    const key = input.dataset.xfAdj;
+    if (key !== "keystone" && input.ownerDocument.activeElement !== input) input.value = String(adj[key]);
+    const out = input.parentElement?.querySelector("output");
+    if (out) out.textContent = adjLabel(key, adj[key]);
+  }
+}
+
+const adjLabel = (key, value) => (key === "scale" ? `${value}%` : key === "rot" ? `${value}°` : String(value));
+
+function renderPhotoAdjust(domain, state) {
+  const adj = getPhotoAdjust(state, domain);
+  const align = adj.align;
+  const slider = (key, label, min, max, step = 1) => `<label><span>${label}</span>
+    <input type="range" min="${min}" max="${max}" step="${step}" value="${esc(adj[key])}" data-xf-adj="${key}">
+    <output>${esc(adjLabel(key, adj[key]))}</output></label>`;
+  const alignNote = align?.status === "loading" ? "正在本機偵測並對齊……"
+    : align?.status === "error" ? align.message
+    : adj.fit ? `已自動對齊${adj.fit.flip ? "（已左右翻轉以配合圖鑑方向）" : ""}，圖鑑線條已改用對齊範本；可再用下方滑桿微調。`
+    : "可先按「自動對齊」，再用滑桿或拖曳微調。";
+  return `<div class="xf-adjust">
+    <div class="xf-adjust-bar">
+      <button type="button" class="xf-mini-btn xf-measure-btn" data-xf-align ${align?.status === "loading" ? 'aria-disabled="true"' : ""}>✨ 自動對齊</button>
+      <button type="button" class="xf-mini-btn" data-xf-drag aria-pressed="${esc(Boolean(state.photoDrag))}">✋ 拖曳移動照片</button>
+      <button type="button" class="xf-mini-btn" data-xf-flip aria-pressed="${esc(Boolean(adj.fit ? adj.fit.flip : adj.flip))}">⇋ 左右翻轉</button>
+      <button type="button" class="xf-mini-btn" data-xf-adj-reset>↺ 重設位置</button>
+    </div>
+    <p class="xf-adjust-note${align?.status === "error" ? " xf-m-warn" : ""}" aria-live="polite">${esc(alignNote)}</p>
+    <div class="xf-adjust-grid">
+      ${slider("x", "左右", -180, 180)}
+      ${slider("y", "上下", -220, 220)}
+      ${slider("scale", "縮放", 50, 250)}
+      ${slider("rot", "旋轉", -45, 45, 0.5)}
+      ${slider("keystone", "梯形", -40, 40)}
+    </div>
+    <small class="muted">梯形：往右拉讓照片上方變寬（修正由下往上仰拍），往左拉讓上方變窄。</small>
+  </div>`;
 }
