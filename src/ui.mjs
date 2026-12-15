@@ -1,8 +1,10 @@
 import { KB, TOPIC_NAMES, listParts, partsByRegion, readFeatures } from "./engine.mjs";
+import { createNoviceState, handleNoviceClick, renderAppNav, renderHomeView, renderNoviceView } from "./novice-ui.mjs";
 import faceGeometry from "./face-geometry.json";
 import palmGeometry from "./palm-geometry.json";
 
 export const xiangfaState = {
+  appView: "atlas",
   domain: "palm",
   palmHand: "right",
   palm: {},
@@ -14,6 +16,7 @@ export const xiangfaState = {
   photoDrag: false,
   lightbox: null,
   measure: { face: null, palm: null },
+  novice: createNoviceState(),
 };
 
 export const getPalmHand = (state) => (state?.palmHand === "left" ? "left" : "right");
@@ -377,6 +380,8 @@ function renderLightbox(lightbox) {
 }
 
 export function renderXiangfa(state) {
+  if (state?.appView === "home") return renderHomeView(state);
+  if (state?.appView === "novice") return renderNoviceView(state);
   const { domain, focus } = state;
   const { title, groups, notes, school } = KB[domain];
   const regions = listRegions(domain);
@@ -394,6 +399,7 @@ export function renderXiangfa(state) {
   }
 
   return `<section class="xf-panel">
+    ${renderAppNav(state)}
     <p>依圖鑑點選部位，對照真人範例圖勾選觀察到的特徵，即可即時查閱傳統相法解讀。</p>
     <div class="xf-controls">
       ${Object.entries(KB).map(([key, kb]) => `<button type="button" data-xf-domain="${esc(key)}" aria-pressed="${key === domain}">${esc(kb.title)}</button>`).join("")}
@@ -453,8 +459,10 @@ export function renderXiangfa(state) {
 }
 
 function rememberDetails(panel, state) {
+  const details = panel?.querySelector(".xf-notes");
+  if (!details) return;
   state.notesOpen ??= {};
-  state.notesOpen[state.domain] = panel.querySelector(".xf-notes").open;
+  state.notesOpen[state.domain] = details.open;
 }
 
 function findRefByKey(key) {
@@ -499,6 +507,7 @@ export function mountXiangfa(output, state) {
 }
 
 export function handleXiangfaClick(event, state) {
+  if (handleNoviceClick(event, state)) return true;
   if (state.lightbox && (event.target.matches("[data-xf-lightbox-close]") || event.target.closest("button[data-xf-lightbox-close]"))) {
     state.lightbox = null;
     return true;
@@ -603,7 +612,8 @@ export function handleXiangfaChange(event, state) {
     if (!file) return false;
     const panel = upload.closest(".xf-panel");
     rememberDetails(panel, state);
-    setUserPhoto(state, state.domain, URL.createObjectURL(file));
+    const targetDomain = upload.dataset.nvPhotoDomain || state.domain;
+    setUserPhoto(state, targetDomain, URL.createObjectURL(file));
     return true;
   }
 

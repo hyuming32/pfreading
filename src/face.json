@@ -29,7 +29,27 @@
                 "career",
                 "family"
               ],
-              "reading": "上停主早年，前額廣且飽滿在相書常配受教或長輩提攜之象。回看早年經驗時，可整理哪些資源曾幫助自己建立能力。"
+              "reading": "上停主早年，前額廣且飽滿在相書常配受教或長輩提攜之象。回看早年經驗時，可整理哪些資源曾幫助自己建立能力。",
+              "topicReadings": {
+                "family": {
+                  "rating": "favorable",
+                  "weight": 3,
+                  "summary": "從上停來看，你的家庭根基溫暖和諧，家人之間能互相扶持。",
+                  "advice": null
+                },
+                "talent": {
+                  "rating": "favorable",
+                  "weight": 3,
+                  "summary": "從上停來看，你的領悟力與吸收力強，在專業或才藝上很有亮點。",
+                  "advice": null
+                },
+                "career": {
+                  "rating": "favorable",
+                  "weight": 2,
+                  "summary": "從上停來看，你在職場上有清晰方向與推動力，容易獲得重用。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "upper-third-2",
@@ -39,7 +59,27 @@
                 "career",
                 "family"
               ],
-              "reading": "額形寬窄相宜常取早年循序累積之意。學習新事物時，可以把基本功排在固定時段，試看穩定練習能帶來什麼變化。"
+              "reading": "額形寬窄相宜常取早年循序累積之意。學習新事物時，可以把基本功排在固定時段，試看穩定練習能帶來什麼變化。",
+              "topicReadings": {
+                "family": {
+                  "rating": "steady",
+                  "weight": 3,
+                  "summary": "從上停來看，你與六親關係平和，保持適當距離反而更融洽。",
+                  "advice": null
+                },
+                "talent": {
+                  "rating": "steady",
+                  "weight": 3,
+                  "summary": "從上停來看，你的學習節奏踏實，肯花時間鑽研就能練出真功夫。",
+                  "advice": null
+                },
+                "career": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從上停來看，你的事業節奏穩紮穩打，靠實力一步步累積口碑。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "upper-third-3",
@@ -49,7 +89,27 @@
                 "career",
                 "family"
               ],
-              "reading": "額部狹短在舊說取早年要自己摸索、較早接手實務。若要轉換方向，可以從短期課程或實際專案找出適合的入門方式。"
+              "reading": "額部狹短在舊說取早年要自己摸索、較早接手實務。若要轉換方向，可以從短期課程或實際專案找出適合的入門方式。",
+              "topicReadings": {
+                "family": {
+                  "rating": "caution",
+                  "weight": 3,
+                  "summary": "上停顯示你較早學會獨立，或對家務瑣事容易放在心上。",
+                  "advice": "跟家人溝通時多報喜也適度表達需求，不必把所有事都獨自扛下。"
+                },
+                "talent": {
+                  "rating": "caution",
+                  "weight": 3,
+                  "summary": "上停顯示你學習時容易分心或急於求成，需要更有系統的方法。",
+                  "advice": "一次鎖定一項核心技能做小步練習，累積成就感會進步更快。"
+                },
+                "career": {
+                  "rating": "caution",
+                  "weight": 2,
+                  "summary": "上停顯示職場步調較易遇到變動或獨自扛責的情況。",
+                  "advice": "遇到任務高峰時先排出優先順序，主動尋求協作分攤壓力。"
+                }
+              }
             },
             {
               "id": "upper-third-4",
@@ -59,7 +119,27 @@
                 "career",
                 "family"
               ],
-              "reading": "上停有紋或痕，傳統常用來比喻早年操心。可回顧當時遇到的具體困難，分辨哪些習慣曾幫過自己、哪些已可以調整。"
+              "reading": "上停有紋或痕，傳統常用來比喻早年操心。可回顧當時遇到的具體困難，分辨哪些習慣曾幫過自己、哪些已可以調整。",
+              "topicReadings": {
+                "family": {
+                  "rating": "caution",
+                  "weight": 3,
+                  "summary": "上停顯示你較早學會獨立，或對家務瑣事容易放在心上。",
+                  "advice": "跟家人溝通時多報喜也適度表達需求，不必把所有事都獨自扛下。"
+                },
+                "talent": {
+                  "rating": "caution",
+                  "weight": 3,
+                  "summary": "上停顯示你學習時容易分心或急於求成，需要更有系統的方法。",
+                  "advice": "一次鎖定一項核心技能做小步練習，累積成就感會進步更快。"
+                },
+                "career": {
+                  "rating": "caution",
+                  "weight": 2,
+                  "summary": "上停顯示職場步調較易遇到變動或獨自扛責的情況。",
+                  "advice": "遇到任務高峰時先排出優先順序，主動尋求協作分攤壓力。"
+                }
+              }
             }
           ],
           "refs": [
@@ -69,7 +149,37 @@
               "a": "左 A：上停高廣豐隆、額角開闊、額中明淨無雜紋",
               "b": "右 B：髮際偏低短窄、額角內縮、額中帶橫紋"
             }
-          ]
+          ],
+          "quickTopics": [
+            "family",
+            "talent"
+          ],
+          "autoMeasure": {
+            "status": "expandable",
+            "skipWhenMeasured": false
+          },
+          "noviceQuestion": {
+            "prompt": "看你的額頭（髮際到眉毛），比較像左邊寬廣飽滿，還是右邊偏窄或有橫紋？",
+            "mode": "ab",
+            "refIndex": 0,
+            "choices": [
+              {
+                "key": "left",
+                "label": "像左邊（寬廣飽滿）",
+                "optionId": "upper-third-1"
+              },
+              {
+                "key": "mid",
+                "label": "兩者中間（適中）",
+                "optionId": "upper-third-2"
+              },
+              {
+                "key": "right",
+                "label": "像右邊（偏窄或有紋）",
+                "optionId": "upper-third-3"
+              }
+            ]
+          }
         },
         {
           "id": "middle-third",
@@ -86,7 +196,27 @@
                 "career",
                 "wealth"
               ],
-              "reading": "中停見鼻顴舒展，傳統取中年能主事且有資源可用。當職務增多時，可把分工和財務記錄整理清楚，照顧長期運作。"
+              "reading": "中停見鼻顴舒展，傳統取中年能主事且有資源可用。當職務增多時，可把分工和財務記錄整理清楚，照顧長期運作。",
+              "topicReadings": {
+                "career": {
+                  "rating": "favorable",
+                  "weight": 3,
+                  "summary": "從中停來看，你在職場上有清晰方向與推動力，容易獲得重用。",
+                  "advice": null
+                },
+                "wealth": {
+                  "rating": "favorable",
+                  "weight": 2,
+                  "summary": "從中停來看，你的理財直覺與蓄財底氣不錯，資源容易越聚越穩。",
+                  "advice": null
+                },
+                "personality": {
+                  "rating": "favorable",
+                  "weight": 2,
+                  "summary": "從中停來看，你自帶沉穩自信的氣場，待人接物大方得體。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "middle-third-2",
@@ -96,7 +226,27 @@
                 "career",
                 "wealth"
               ],
-              "reading": "眉鼻距離與兩顴相稱，相書常配中年事務逐步安定。可定期回顧手頭工作，判斷哪些值得加深、哪些適合交接。"
+              "reading": "眉鼻距離與兩顴相稱，相書常配中年事務逐步安定。可定期回顧手頭工作，判斷哪些值得加深、哪些適合交接。",
+              "topicReadings": {
+                "career": {
+                  "rating": "steady",
+                  "weight": 3,
+                  "summary": "從中停來看，你的事業節奏穩紮穩打，靠實力一步步累積口碑。",
+                  "advice": null
+                },
+                "wealth": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從中停來看，你的財務屬於細水長流型，穩健規劃就能安心累積。",
+                  "advice": null
+                },
+                "personality": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從中停來看，你的性格平衡務實，懂得視情況調整步調。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "middle-third-3",
@@ -106,7 +256,27 @@
                 "career",
                 "wealth"
               ],
-              "reading": "中停偏短或鼻顴陷，舊說常解作中年多靠自己協調。工作或家務同時增加時，可以找出能共享的人力與資源。"
+              "reading": "中停偏短或鼻顴陷，舊說常解作中年多靠自己協調。工作或家務同時增加時，可以找出能共享的人力與資源。",
+              "topicReadings": {
+                "career": {
+                  "rating": "caution",
+                  "weight": 3,
+                  "summary": "中停顯示職場步調較易遇到變動或獨自扛責的情況。",
+                  "advice": "遇到任務高峰時先排出優先順序，主動尋求協作分攤壓力。"
+                },
+                "wealth": {
+                  "rating": "caution",
+                  "weight": 2,
+                  "summary": "中停提醒你現金流或大筆開銷容易出現波動，守財需要紀律。",
+                  "advice": "建立「先存後花」的固定儲蓄習慣，投資前先設好停損與預算。"
+                },
+                "personality": {
+                  "rating": "caution",
+                  "weight": 2,
+                  "summary": "中停顯示你內心承壓時容易急躁或想太多，情緒起伏較明顯。",
+                  "advice": "做重要決定前先深呼吸沉澱五分鐘，給自己一點緩衝空間。"
+                }
+              }
             },
             {
               "id": "middle-third-4",
@@ -116,7 +286,27 @@
                 "career",
                 "wealth"
               ],
-              "reading": "中段有顯眼紋痕，相法多取要在事務變動中調整節奏。遇職責更動，可先確認現有資源、截止時間與可以延後的部分。"
+              "reading": "中段有顯眼紋痕，相法多取要在事務變動中調整節奏。遇職責更動，可先確認現有資源、截止時間與可以延後的部分。",
+              "topicReadings": {
+                "career": {
+                  "rating": "caution",
+                  "weight": 3,
+                  "summary": "中停顯示職場步調較易遇到變動或獨自扛責的情況。",
+                  "advice": "遇到任務高峰時先排出優先順序，主動尋求協作分攤壓力。"
+                },
+                "wealth": {
+                  "rating": "caution",
+                  "weight": 2,
+                  "summary": "中停提醒你現金流或大筆開銷容易出現波動，守財需要紀律。",
+                  "advice": "建立「先存後花」的固定儲蓄習慣，投資前先設好停損與預算。"
+                },
+                "personality": {
+                  "rating": "caution",
+                  "weight": 2,
+                  "summary": "中停顯示你內心承壓時容易急躁或想太多，情緒起伏較明顯。",
+                  "advice": "做重要決定前先深呼吸沉澱五分鐘，給自己一點緩衝空間。"
+                }
+              }
             }
           ],
           "refs": [
@@ -132,7 +322,36 @@
               "a": "左 A：寬廣外擴「鐘形法令」",
               "b": "右 B：紋路往內鑽進嘴角「騰蛇入口」"
             }
-          ]
+          ],
+          "quickTopics": [
+            "career"
+          ],
+          "autoMeasure": {
+            "status": "expandable",
+            "skipWhenMeasured": false
+          },
+          "noviceQuestion": {
+            "prompt": "看眉眼到鼻頭這段（包含兩側顴骨），比較像左邊舒展有肉，還是右邊偏瘦削？",
+            "mode": "ab",
+            "refIndex": 0,
+            "choices": [
+              {
+                "key": "left",
+                "label": "像左邊（舒展飽滿）",
+                "optionId": "middle-third-1"
+              },
+              {
+                "key": "mid",
+                "label": "兩者中間（適中）",
+                "optionId": "middle-third-2"
+              },
+              {
+                "key": "right",
+                "label": "像右邊（偏窄或削瘦）",
+                "optionId": "middle-third-3"
+              }
+            ]
+          }
         },
         {
           "id": "lower-third",
@@ -149,7 +368,33 @@
                 "family",
                 "wealth"
               ],
-              "reading": "下停豐厚，傳統多取晚年根基充足、有人往來之象。想長久維持生活品質，可提早整理居住和社交安排。"
+              "reading": "下停豐厚，傳統多取晚年根基充足、有人往來之象。想長久維持生活品質，可提早整理居住和社交安排。",
+              "topicReadings": {
+                "wealth": {
+                  "rating": "favorable",
+                  "weight": 3,
+                  "summary": "從下停來看，你的理財直覺與蓄財底氣不錯，資源容易越聚越穩。",
+                  "advice": null
+                },
+                "children": {
+                  "rating": "favorable",
+                  "weight": 3,
+                  "summary": "從下停來看，你與晚輩或子女緣分溫暖，互動親近有默契。",
+                  "advice": null
+                },
+                "late_life": {
+                  "rating": "favorable",
+                  "weight": 3,
+                  "summary": "從下停來看，你的中晚年根基厚實，越往後走越能享受累積的成果。",
+                  "advice": null
+                },
+                "family": {
+                  "rating": "favorable",
+                  "weight": 2,
+                  "summary": "從下停來看，你的家庭根基溫暖和諧，家人之間能互相扶持。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "lower-third-2",
@@ -159,7 +404,33 @@
                 "family",
                 "wealth"
               ],
-              "reading": "口與地閣比例協調，在三停說取晚年平穩、日常自得。可替自己留一些能穩定維持的活動，照顧生活與親友往來。"
+              "reading": "口與地閣比例協調，在三停說取晚年平穩、日常自得。可替自己留一些能穩定維持的活動，照顧生活與親友往來。",
+              "topicReadings": {
+                "wealth": {
+                  "rating": "steady",
+                  "weight": 3,
+                  "summary": "從下停來看，你的財務屬於細水長流型，穩健規劃就能安心累積。",
+                  "advice": null
+                },
+                "children": {
+                  "rating": "steady",
+                  "weight": 3,
+                  "summary": "從下停來看，你對晚輩教養態度平和，重視陪伴與自然成長。",
+                  "advice": null
+                },
+                "late_life": {
+                  "rating": "steady",
+                  "weight": 3,
+                  "summary": "從下停來看，你的後半生節奏安穩，生活自在有餘裕。",
+                  "advice": null
+                },
+                "family": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從下停來看，你與六親關係平和，保持適當距離反而更融洽。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "lower-third-3",
@@ -169,7 +440,33 @@
                 "family",
                 "wealth"
               ],
-              "reading": "下停偏短或下巴收窄，舊說談晚年要留意生活依靠。可及早討論居住地點與日常分工，讓選擇貼近實際需求。"
+              "reading": "下停偏短或下巴收窄，舊說談晚年要留意生活依靠。可及早討論居住地點與日常分工，讓選擇貼近實際需求。",
+              "topicReadings": {
+                "wealth": {
+                  "rating": "caution",
+                  "weight": 3,
+                  "summary": "下停提醒你現金流或大筆開銷容易出現波動，守財需要紀律。",
+                  "advice": "建立「先存後花」的固定儲蓄習慣，投資前先設好停損與預算。"
+                },
+                "children": {
+                  "rating": "caution",
+                  "weight": 3,
+                  "summary": "下停提醒你在照顧晚輩或規畫家庭時容易操心過度，負荷偏重。",
+                  "advice": "適度放手與家人分擔責任，照顧好自己的精力才能長久陪伴。"
+                },
+                "late_life": {
+                  "rating": "caution",
+                  "weight": 3,
+                  "summary": "下停提醒你後半生安穩來自提早鋪路，現在的理財與健康習慣很關鍵。",
+                  "advice": "提早規劃退休財務與生活興趣，穩步累積就能越走越踏實。"
+                },
+                "family": {
+                  "rating": "caution",
+                  "weight": 2,
+                  "summary": "下停顯示你較早學會獨立，或對家務瑣事容易放在心上。",
+                  "advice": "跟家人溝通時多報喜也適度表達需求，不必把所有事都獨自扛下。"
+                }
+              }
             },
             {
               "id": "lower-third-4",
@@ -179,7 +476,33 @@
                 "family",
                 "wealth"
               ],
-              "reading": "下停見深紋或痕，傳統取家務與生活習慣有過轉折。整理往來與家中安排時，可先問清每個人目前能配合的時間。"
+              "reading": "下停見深紋或痕，傳統取家務與生活習慣有過轉折。整理往來與家中安排時，可先問清每個人目前能配合的時間。",
+              "topicReadings": {
+                "wealth": {
+                  "rating": "caution",
+                  "weight": 3,
+                  "summary": "下停提醒你現金流或大筆開銷容易出現波動，守財需要紀律。",
+                  "advice": "建立「先存後花」的固定儲蓄習慣，投資前先設好停損與預算。"
+                },
+                "children": {
+                  "rating": "caution",
+                  "weight": 3,
+                  "summary": "下停提醒你在照顧晚輩或規畫家庭時容易操心過度，負荷偏重。",
+                  "advice": "適度放手與家人分擔責任，照顧好自己的精力才能長久陪伴。"
+                },
+                "late_life": {
+                  "rating": "caution",
+                  "weight": 3,
+                  "summary": "下停提醒你後半生安穩來自提早鋪路，現在的理財與健康習慣很關鍵。",
+                  "advice": "提早規劃退休財務與生活興趣，穩步累積就能越走越踏實。"
+                },
+                "family": {
+                  "rating": "caution",
+                  "weight": 2,
+                  "summary": "下停顯示你較早學會獨立，或對家務瑣事容易放在心上。",
+                  "advice": "跟家人溝通時多報喜也適度表達需求，不必把所有事都獨自扛下。"
+                }
+              }
             }
           ],
           "refs": [
@@ -201,7 +524,38 @@
               "a": "左 A：寬廣外擴「鐘形法令」",
               "b": "右 B：紋路往內鑽進嘴角「騰蛇入口」"
             }
-          ]
+          ],
+          "quickTopics": [
+            "wealth",
+            "children",
+            "late_life"
+          ],
+          "autoMeasure": {
+            "status": "expandable",
+            "skipWhenMeasured": false
+          },
+          "noviceQuestion": {
+            "prompt": "看鼻頭以下到下巴的輪廓，比較像左邊方圓厚實，還是右邊尖削內收？",
+            "mode": "ab",
+            "refIndex": 0,
+            "choices": [
+              {
+                "key": "left",
+                "label": "像左邊（方圓飽滿）",
+                "optionId": "lower-third-1"
+              },
+              {
+                "key": "mid",
+                "label": "兩者中間（適中）",
+                "optionId": "lower-third-2"
+              },
+              {
+                "key": "right",
+                "label": "像右邊（偏尖或單薄）",
+                "optionId": "lower-third-3"
+              }
+            ]
+          }
         },
         {
           "id": "thirds-ratio",
@@ -218,7 +572,33 @@
                 "career",
                 "family"
               ],
-              "reading": "相書以三停相稱為行事與生活各階段分布均衡之象。可以回看求學、工作和家庭安排，找出自己想繼續保留的步調。"
+              "reading": "相書以三停相稱為行事與生活各階段分布均衡之象。可以回看求學、工作和家庭安排，找出自己想繼續保留的步調。",
+              "topicReadings": {
+                "late_life": {
+                  "rating": "favorable",
+                  "weight": 3,
+                  "summary": "從三停比例來看，你的中晚年根基厚實，越往後走越能享受累積的成果。",
+                  "advice": null
+                },
+                "career": {
+                  "rating": "favorable",
+                  "weight": 2,
+                  "summary": "從三停比例來看，你在職場上有清晰方向與推動力，容易獲得重用。",
+                  "advice": null
+                },
+                "family": {
+                  "rating": "favorable",
+                  "weight": 2,
+                  "summary": "從三停比例來看，你的家庭根基溫暖和諧，家人之間能互相扶持。",
+                  "advice": null
+                },
+                "talent": {
+                  "rating": "favorable",
+                  "weight": 2,
+                  "summary": "從三停比例來看，你的領悟力與吸收力強，在專業或才藝上很有亮點。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "thirds-ratio-2",
@@ -228,7 +608,33 @@
                 "career",
                 "family"
               ],
-              "reading": "上停長常取早年學習、長輩資源較突出的象。可盤點早年常接觸的人與學問，想想有哪些技能在現階段還能運用。"
+              "reading": "上停長常取早年學習、長輩資源較突出的象。可盤點早年常接觸的人與學問，想想有哪些技能在現階段還能運用。",
+              "topicReadings": {
+                "late_life": {
+                  "rating": "steady",
+                  "weight": 3,
+                  "summary": "從三停比例來看，你的後半生節奏安穩，生活自在有餘裕。",
+                  "advice": null
+                },
+                "career": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從三停比例來看，你的事業節奏穩紮穩打，靠實力一步步累積口碑。",
+                  "advice": null
+                },
+                "family": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從三停比例來看，你與六親關係平和，保持適當距離反而更融洽。",
+                  "advice": null
+                },
+                "talent": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從三停比例來看，你的學習節奏踏實，肯花時間鑽研就能練出真功夫。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "thirds-ratio-3",
@@ -238,7 +644,33 @@
                 "career",
                 "family"
               ],
-              "reading": "眉至鼻的中停較長，舊說取中段歲月主事較多。可先安排持續進修與資源分配，讓職涯投入與日常時間相稱。"
+              "reading": "眉至鼻的中停較長，舊說取中段歲月主事較多。可先安排持續進修與資源分配，讓職涯投入與日常時間相稱。",
+              "topicReadings": {
+                "late_life": {
+                  "rating": "steady",
+                  "weight": 3,
+                  "summary": "從三停比例來看，你的後半生節奏安穩，生活自在有餘裕。",
+                  "advice": null
+                },
+                "career": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從三停比例來看，你的事業節奏穩紮穩打，靠實力一步步累積口碑。",
+                  "advice": null
+                },
+                "family": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從三停比例來看，你與六親關係平和，保持適當距離反而更融洽。",
+                  "advice": null
+                },
+                "talent": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從三停比例來看，你的學習節奏踏實，肯花時間鑽研就能練出真功夫。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "thirds-ratio-4",
@@ -248,7 +680,33 @@
                 "career",
                 "family"
               ],
-              "reading": "鼻下至地閣較長，古法常把生活重心放到較後階段。可藉此盤點長期居所與社交習慣，看看哪些安排有機會穩定延續。"
+              "reading": "鼻下至地閣較長，古法常把生活重心放到較後階段。可藉此盤點長期居所與社交習慣，看看哪些安排有機會穩定延續。",
+              "topicReadings": {
+                "late_life": {
+                  "rating": "steady",
+                  "weight": 3,
+                  "summary": "從三停比例來看，你的後半生節奏安穩，生活自在有餘裕。",
+                  "advice": null
+                },
+                "career": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從三停比例來看，你的事業節奏穩紮穩打，靠實力一步步累積口碑。",
+                  "advice": null
+                },
+                "family": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從三停比例來看，你與六親關係平和，保持適當距離反而更融洽。",
+                  "advice": null
+                },
+                "talent": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從三停比例來看，你的學習節奏踏實，肯花時間鑽研就能練出真功夫。",
+                  "advice": null
+                }
+              }
             }
           ],
           "refs": [
@@ -258,7 +716,41 @@
               "a": "左 A：上、中、下三停約 1:1:1 均等平衡",
               "b": "右 B：中停明顯偏長、上停與下停相對較短"
             }
-          ]
+          ],
+          "quickTopics": [
+            "late_life"
+          ],
+          "autoMeasure": {
+            "status": "auto",
+            "skipWhenMeasured": true
+          },
+          "noviceQuestion": {
+            "prompt": "把臉分成「額頭、眉到鼻頭、鼻頭到下巴」三段，你的比例比較接近哪一種？",
+            "mode": "cards",
+            "refIndex": 0,
+            "choices": [
+              {
+                "key": "opt1",
+                "label": "三段差不多長",
+                "optionId": "thirds-ratio-1"
+              },
+              {
+                "key": "opt2",
+                "label": "額頭（上段）最長",
+                "optionId": "thirds-ratio-2"
+              },
+              {
+                "key": "opt3",
+                "label": "眉到鼻（中段）最長",
+                "optionId": "thirds-ratio-3"
+              },
+              {
+                "key": "opt4",
+                "label": "鼻到下巴（下段）最長",
+                "optionId": "thirds-ratio-4"
+              }
+            ]
+          }
         }
       ]
     },
@@ -282,7 +774,39 @@
                 "character",
                 "family"
               ],
-              "reading": "耳大有垂珠在相書常稱耳珠朝口，取厚福、待人寬和之意。可用日常往來看看自己如何養成照顧與接受照顧的習慣。"
+              "reading": "耳大有垂珠在相書常稱耳珠朝口，取厚福、待人寬和之意。可用日常往來看看自己如何養成照顧與接受照顧的習慣。",
+              "topicReadings": {
+                "health": {
+                  "rating": "favorable",
+                  "weight": 3,
+                  "summary": "從耳來看，你的先天體質與元氣底子不錯，恢復力相對穩健。",
+                  "advice": null
+                },
+                "talent": {
+                  "rating": "favorable",
+                  "weight": 3,
+                  "summary": "從耳來看，你的領悟力與吸收力強，在專業或才藝上很有亮點。",
+                  "advice": null
+                },
+                "late_life": {
+                  "rating": "favorable",
+                  "weight": 2,
+                  "summary": "從耳來看，你的中晚年根基厚實，越往後走越能享受累積的成果。",
+                  "advice": null
+                },
+                "family": {
+                  "rating": "favorable",
+                  "weight": 2,
+                  "summary": "從耳來看，你的家庭根基溫暖和諧，家人之間能互相扶持。",
+                  "advice": null
+                },
+                "personality": {
+                  "rating": "favorable",
+                  "weight": 2,
+                  "summary": "從耳來看，你自帶沉穩自信的氣場，待人接物大方得體。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "ear-form-2",
@@ -292,7 +816,39 @@
                 "character",
                 "family"
               ],
-              "reading": "耳尖高過眉，傳統相書有主聰慧早發的說法。可回想自己從小常上手的事情，觀察何種練習最能維持學習興趣。"
+              "reading": "耳尖高過眉，傳統相書有主聰慧早發的說法。可回想自己從小常上手的事情，觀察何種練習最能維持學習興趣。",
+              "topicReadings": {
+                "health": {
+                  "rating": "favorable",
+                  "weight": 3,
+                  "summary": "從耳來看，你的先天體質與元氣底子不錯，恢復力相對穩健。",
+                  "advice": null
+                },
+                "talent": {
+                  "rating": "favorable",
+                  "weight": 3,
+                  "summary": "從耳來看，你的領悟力與吸收力強，在專業或才藝上很有亮點。",
+                  "advice": null
+                },
+                "late_life": {
+                  "rating": "favorable",
+                  "weight": 2,
+                  "summary": "從耳來看，你的中晚年根基厚實，越往後走越能享受累積的成果。",
+                  "advice": null
+                },
+                "family": {
+                  "rating": "favorable",
+                  "weight": 2,
+                  "summary": "從耳來看，你的家庭根基溫暖和諧，家人之間能互相扶持。",
+                  "advice": null
+                },
+                "personality": {
+                  "rating": "favorable",
+                  "weight": 2,
+                  "summary": "從耳來看，你自帶沉穩自信的氣場，待人接物大方得體。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "ear-form-3",
@@ -302,7 +858,39 @@
                 "character",
                 "family"
               ],
-              "reading": "輪廓完整而貼頭在耳相中常取自守、擅聽與做事有條理。交流時可以適度重述對方說的要點，確認彼此理解一致。"
+              "reading": "輪廓完整而貼頭在耳相中常取自守、擅聽與做事有條理。交流時可以適度重述對方說的要點，確認彼此理解一致。",
+              "topicReadings": {
+                "health": {
+                  "rating": "favorable",
+                  "weight": 3,
+                  "summary": "從耳來看，你的先天體質與元氣底子不錯，恢復力相對穩健。",
+                  "advice": null
+                },
+                "talent": {
+                  "rating": "favorable",
+                  "weight": 3,
+                  "summary": "從耳來看，你的領悟力與吸收力強，在專業或才藝上很有亮點。",
+                  "advice": null
+                },
+                "late_life": {
+                  "rating": "favorable",
+                  "weight": 2,
+                  "summary": "從耳來看，你的中晚年根基厚實，越往後走越能享受累積的成果。",
+                  "advice": null
+                },
+                "family": {
+                  "rating": "favorable",
+                  "weight": 2,
+                  "summary": "從耳來看，你的家庭根基溫暖和諧，家人之間能互相扶持。",
+                  "advice": null
+                },
+                "personality": {
+                  "rating": "favorable",
+                  "weight": 2,
+                  "summary": "從耳來看，你自帶沉穩自信的氣場，待人接物大方得體。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "ear-form-4",
@@ -312,7 +900,39 @@
                 "character",
                 "family"
               ],
-              "reading": "耳肉較薄又少垂珠，舊說多取早年資源需自己累積。若要承擔新事務，可以先盤點現有支持，從可維持的小目標起步。"
+              "reading": "耳肉較薄又少垂珠，舊說多取早年資源需自己累積。若要承擔新事務，可以先盤點現有支持，從可維持的小目標起步。",
+              "topicReadings": {
+                "health": {
+                  "rating": "caution",
+                  "weight": 3,
+                  "summary": "耳提醒你近期體力與作息容易受壓力影響，別忽略身體疲勞訊號。",
+                  "advice": "把睡眠與規律運動排進日常行程，定期健檢就是最好的保養。"
+                },
+                "talent": {
+                  "rating": "caution",
+                  "weight": 3,
+                  "summary": "耳顯示你學習時容易分心或急於求成，需要更有系統的方法。",
+                  "advice": "一次鎖定一項核心技能做小步練習，累積成就感會進步更快。"
+                },
+                "late_life": {
+                  "rating": "caution",
+                  "weight": 2,
+                  "summary": "耳提醒你後半生安穩來自提早鋪路，現在的理財與健康習慣很關鍵。",
+                  "advice": "提早規劃退休財務與生活興趣，穩步累積就能越走越踏實。"
+                },
+                "family": {
+                  "rating": "caution",
+                  "weight": 2,
+                  "summary": "耳顯示你較早學會獨立，或對家務瑣事容易放在心上。",
+                  "advice": "跟家人溝通時多報喜也適度表達需求，不必把所有事都獨自扛下。"
+                },
+                "personality": {
+                  "rating": "caution",
+                  "weight": 2,
+                  "summary": "耳顯示你內心承壓時容易急躁或想太多，情緒起伏較明顯。",
+                  "advice": "做重要決定前先深呼吸沉澱五分鐘，給自己一點緩衝空間。"
+                }
+              }
             },
             {
               "id": "ear-form-5",
@@ -322,7 +942,39 @@
                 "character",
                 "family"
               ],
-              "reading": "外張的耳在舊法稱招風耳，常配自立、走動和喜接觸新環境。探索新地方時，可先安排明確日程和能聯繫的對象。"
+              "reading": "外張的耳在舊法稱招風耳，常配自立、走動和喜接觸新環境。探索新地方時，可先安排明確日程和能聯繫的對象。",
+              "topicReadings": {
+                "health": {
+                  "rating": "steady",
+                  "weight": 3,
+                  "summary": "從耳來看，你的精力狀態平順，維持規律生活就能保持好氣色。",
+                  "advice": null
+                },
+                "talent": {
+                  "rating": "steady",
+                  "weight": 3,
+                  "summary": "從耳來看，你的學習節奏踏實，肯花時間鑽研就能練出真功夫。",
+                  "advice": null
+                },
+                "late_life": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從耳來看，你的後半生節奏安穩，生活自在有餘裕。",
+                  "advice": null
+                },
+                "family": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從耳來看，你與六親關係平和，保持適當距離反而更融洽。",
+                  "advice": null
+                },
+                "personality": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從耳來看，你的性格平衡務實，懂得視情況調整步調。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "ear-form-6",
@@ -332,7 +984,39 @@
                 "character",
                 "family"
               ],
-              "reading": "相書喜耳色清潤，有「耳白於面」主清秀的說法。觀察時宜以同一光線比較，並把它當作傳統描述儀容的用語。"
+              "reading": "相書喜耳色清潤，有「耳白於面」主清秀的說法。觀察時宜以同一光線比較，並把它當作傳統描述儀容的用語。",
+              "topicReadings": {
+                "health": {
+                  "rating": "favorable",
+                  "weight": 3,
+                  "summary": "從耳來看，你的先天體質與元氣底子不錯，恢復力相對穩健。",
+                  "advice": null
+                },
+                "talent": {
+                  "rating": "favorable",
+                  "weight": 3,
+                  "summary": "從耳來看，你的領悟力與吸收力強，在專業或才藝上很有亮點。",
+                  "advice": null
+                },
+                "late_life": {
+                  "rating": "favorable",
+                  "weight": 2,
+                  "summary": "從耳來看，你的中晚年根基厚實，越往後走越能享受累積的成果。",
+                  "advice": null
+                },
+                "family": {
+                  "rating": "favorable",
+                  "weight": 2,
+                  "summary": "從耳來看，你的家庭根基溫暖和諧，家人之間能互相扶持。",
+                  "advice": null
+                },
+                "personality": {
+                  "rating": "favorable",
+                  "weight": 2,
+                  "summary": "從耳來看，你自帶沉穩自信的氣場，待人接物大方得體。",
+                  "advice": null
+                }
+              }
             }
           ],
           "refs": [
@@ -342,7 +1026,37 @@
               "a": "左 A：耳大厚實、耳輪包覆分明、耳垂圓厚垂珠、上緣齊眉",
               "b": "右 B：耳形較小偏薄、外輪平薄內廓微顯（輪飛廓反）、無耳垂貼臉"
             }
-          ]
+          ],
+          "quickTopics": [
+            "health",
+            "talent"
+          ],
+          "autoMeasure": {
+            "status": "manual",
+            "skipWhenMeasured": false
+          },
+          "noviceQuestion": {
+            "prompt": "看你的耳朵，比較像左邊厚實貼腦、耳垂飽滿，還是右邊偏薄、無垂或向外張開？",
+            "mode": "ab",
+            "refIndex": 0,
+            "choices": [
+              {
+                "key": "left",
+                "label": "像左邊（厚實有耳垂）",
+                "optionId": "ear-form-1"
+              },
+              {
+                "key": "mid",
+                "label": "兩者中間（貼腦分明）",
+                "optionId": "ear-form-3"
+              },
+              {
+                "key": "right",
+                "label": "像右邊（偏薄或招風）",
+                "optionId": "ear-form-4"
+              }
+            ]
+          }
         },
         {
           "id": "brow-form",
@@ -359,7 +1073,33 @@
                 "character",
                 "family"
               ],
-              "reading": "眉形平直在傳統以處事直爽、重規矩為象。若和親近的人對話易顯急切，可先聽完對方如何看一件事，再說自己的判斷。"
+              "reading": "眉形平直在傳統以處事直爽、重規矩為象。若和親近的人對話易顯急切，可先聽完對方如何看一件事，再說自己的判斷。",
+              "topicReadings": {
+                "personality": {
+                  "rating": "steady",
+                  "weight": 3,
+                  "summary": "從眉來看，你的性格平衡務實，懂得視情況調整步調。",
+                  "advice": null
+                },
+                "talent": {
+                  "rating": "steady",
+                  "weight": 3,
+                  "summary": "從眉來看，你的學習節奏踏實，肯花時間鑽研就能練出真功夫。",
+                  "advice": null
+                },
+                "social": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從眉來看，你的人際互動自然不浮誇，重質不重量。",
+                  "advice": null
+                },
+                "family": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從眉來看，你與六親關係平和，保持適當距離反而更融洽。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "brow-form-2",
@@ -369,7 +1109,33 @@
                 "character",
                 "family"
               ],
-              "reading": "細長彎順如柳葉，舊說配溫和與體察人情。要協調多方意見時，可以把各方關切的事分開記下，再找共同的部分。"
+              "reading": "細長彎順如柳葉，舊說配溫和與體察人情。要協調多方意見時，可以把各方關切的事分開記下，再找共同的部分。",
+              "topicReadings": {
+                "personality": {
+                  "rating": "favorable",
+                  "weight": 3,
+                  "summary": "從眉來看，你自帶沉穩自信的氣場，待人接物大方得體。",
+                  "advice": null
+                },
+                "talent": {
+                  "rating": "favorable",
+                  "weight": 3,
+                  "summary": "從眉來看，你的領悟力與吸收力強，在專業或才藝上很有亮點。",
+                  "advice": null
+                },
+                "social": {
+                  "rating": "favorable",
+                  "weight": 2,
+                  "summary": "從眉來看，你親和力佳、容易結交志同道合的朋友與貴人。",
+                  "advice": null
+                },
+                "family": {
+                  "rating": "favorable",
+                  "weight": 2,
+                  "summary": "從眉來看，你的家庭根基溫暖和諧，家人之間能互相扶持。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "brow-form-3",
@@ -379,7 +1145,33 @@
                 "character",
                 "family"
               ],
-              "reading": "眉尾上挑如劍，相法常取敢做決斷、遇事有骨氣之意。需要保護團隊利益時，可以把立場與理由一同說明。"
+              "reading": "眉尾上挑如劍，相法常取敢做決斷、遇事有骨氣之意。需要保護團隊利益時，可以把立場與理由一同說明。",
+              "topicReadings": {
+                "personality": {
+                  "rating": "favorable",
+                  "weight": 3,
+                  "summary": "從眉來看，你自帶沉穩自信的氣場，待人接物大方得體。",
+                  "advice": null
+                },
+                "talent": {
+                  "rating": "favorable",
+                  "weight": 3,
+                  "summary": "從眉來看，你的領悟力與吸收力強，在專業或才藝上很有亮點。",
+                  "advice": null
+                },
+                "social": {
+                  "rating": "favorable",
+                  "weight": 2,
+                  "summary": "從眉來看，你親和力佳、容易結交志同道合的朋友與貴人。",
+                  "advice": null
+                },
+                "family": {
+                  "rating": "favorable",
+                  "weight": 2,
+                  "summary": "從眉來看，你的家庭根基溫暖和諧，家人之間能互相扶持。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "brow-form-4",
@@ -389,7 +1181,33 @@
                 "character",
                 "family"
               ],
-              "reading": "新月眉弧線圓柔，在眉相常配親和與善調和。面對家人的不同節奏時，可以先討論大家都能接受的固定安排。"
+              "reading": "新月眉弧線圓柔，在眉相常配親和與善調和。面對家人的不同節奏時，可以先討論大家都能接受的固定安排。",
+              "topicReadings": {
+                "personality": {
+                  "rating": "favorable",
+                  "weight": 3,
+                  "summary": "從眉來看，你自帶沉穩自信的氣場，待人接物大方得體。",
+                  "advice": null
+                },
+                "talent": {
+                  "rating": "favorable",
+                  "weight": 3,
+                  "summary": "從眉來看，你的領悟力與吸收力強，在專業或才藝上很有亮點。",
+                  "advice": null
+                },
+                "social": {
+                  "rating": "favorable",
+                  "weight": 2,
+                  "summary": "從眉來看，你親和力佳、容易結交志同道合的朋友與貴人。",
+                  "advice": null
+                },
+                "family": {
+                  "rating": "favorable",
+                  "weight": 2,
+                  "summary": "從眉來看，你的家庭根基溫暖和諧，家人之間能互相扶持。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "brow-form-5",
@@ -399,7 +1217,33 @@
                 "character",
                 "family"
               ],
-              "reading": "眉尾往下，傳統常取性情寬緩、不喜正面爭執。若心中其實有不同意見，可挑一個合適時間具體說出想調整的做法。"
+              "reading": "眉尾往下，傳統常取性情寬緩、不喜正面爭執。若心中其實有不同意見，可挑一個合適時間具體說出想調整的做法。",
+              "topicReadings": {
+                "personality": {
+                  "rating": "steady",
+                  "weight": 3,
+                  "summary": "從眉來看，你的性格平衡務實，懂得視情況調整步調。",
+                  "advice": null
+                },
+                "talent": {
+                  "rating": "steady",
+                  "weight": 3,
+                  "summary": "從眉來看，你的學習節奏踏實，肯花時間鑽研就能練出真功夫。",
+                  "advice": null
+                },
+                "social": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從眉來看，你的人際互動自然不浮誇，重質不重量。",
+                  "advice": null
+                },
+                "family": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從眉來看，你與六親關係平和，保持適當距離反而更融洽。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "brow-form-6",
@@ -409,7 +1253,33 @@
                 "character",
                 "family"
               ],
-              "reading": "眉頭相連常稱連心，古法有印堂受遮、掛慮較多的解讀。碰到難解的問題時，可列出確定的事和還需詢問的事。"
+              "reading": "眉頭相連常稱連心，古法有印堂受遮、掛慮較多的解讀。碰到難解的問題時，可列出確定的事和還需詢問的事。",
+              "topicReadings": {
+                "personality": {
+                  "rating": "caution",
+                  "weight": 3,
+                  "summary": "眉顯示你內心承壓時容易急躁或想太多，情緒起伏較明顯。",
+                  "advice": "做重要決定前先深呼吸沉澱五分鐘，給自己一點緩衝空間。"
+                },
+                "talent": {
+                  "rating": "caution",
+                  "weight": 3,
+                  "summary": "眉顯示你學習時容易分心或急於求成，需要更有系統的方法。",
+                  "advice": "一次鎖定一項核心技能做小步練習，累積成就感會進步更快。"
+                },
+                "social": {
+                  "rating": "caution",
+                  "weight": 2,
+                  "summary": "眉顯示你在人際往來中容易吃悶虧，或因太直率產生小摩擦。",
+                  "advice": "合作前先把界線與分工講清楚，多一分傾聽就能減少誤會。"
+                },
+                "family": {
+                  "rating": "caution",
+                  "weight": 2,
+                  "summary": "眉顯示你較早學會獨立，或對家務瑣事容易放在心上。",
+                  "advice": "跟家人溝通時多報喜也適度表達需求，不必把所有事都獨自扛下。"
+                }
+              }
             },
             {
               "id": "brow-form-7",
@@ -419,7 +1289,33 @@
                 "character",
                 "family"
               ],
-              "reading": "短淡眉古法常連兄弟宮一起看，取手足往來淡而自立。想維持情分時，可以用日常問候約出彼此都舒服的聯繫頻率。"
+              "reading": "短淡眉古法常連兄弟宮一起看，取手足往來淡而自立。想維持情分時，可以用日常問候約出彼此都舒服的聯繫頻率。",
+              "topicReadings": {
+                "personality": {
+                  "rating": "steady",
+                  "weight": 3,
+                  "summary": "從眉來看，你的性格平衡務實，懂得視情況調整步調。",
+                  "advice": null
+                },
+                "talent": {
+                  "rating": "steady",
+                  "weight": 3,
+                  "summary": "從眉來看，你的學習節奏踏實，肯花時間鑽研就能練出真功夫。",
+                  "advice": null
+                },
+                "social": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從眉來看，你的人際互動自然不浮誇，重質不重量。",
+                  "advice": null
+                },
+                "family": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從眉來看，你與六親關係平和，保持適當距離反而更融洽。",
+                  "advice": null
+                }
+              }
             }
           ],
           "refs": [
@@ -429,7 +1325,37 @@
               "a": "左 A：印堂寬展、眉清目秀、眼神藏神",
               "b": "右 B：眉粗壓眼、印堂狹窄、眼神緊繃帶露"
             }
-          ]
+          ],
+          "quickTopics": [
+            "personality",
+            "talent"
+          ],
+          "autoMeasure": {
+            "status": "manual",
+            "skipWhenMeasured": false
+          },
+          "noviceQuestion": {
+            "prompt": "看你的眉形，比較像左邊清順均勻，還是右邊偏濃密相連、稀疏或明顯下垂？",
+            "mode": "ab",
+            "refIndex": 0,
+            "choices": [
+              {
+                "key": "left",
+                "label": "像左邊（清順有型）",
+                "optionId": "brow-form-2"
+              },
+              {
+                "key": "mid",
+                "label": "兩者中間（平直適中）",
+                "optionId": "brow-form-1"
+              },
+              {
+                "key": "right",
+                "label": "像右邊（濃連或稀疏）",
+                "optionId": "brow-form-7"
+              }
+            ]
+          }
         },
         {
           "id": "eye-form",
@@ -446,7 +1372,33 @@
                 "character",
                 "love"
               ],
-              "reading": "鳳眼以眼形長、眼尾微挑為特徵，舊說常配內斂而有神。若平日較少開口，也可用簡潔具體的語句讓人知道立場。"
+              "reading": "鳳眼以眼形長、眼尾微挑為特徵，舊說常配內斂而有神。若平日較少開口，也可用簡潔具體的語句讓人知道立場。",
+              "topicReadings": {
+                "personality": {
+                  "rating": "favorable",
+                  "weight": 3,
+                  "summary": "從眼來看，你自帶沉穩自信的氣場，待人接物大方得體。",
+                  "advice": null
+                },
+                "love": {
+                  "rating": "favorable",
+                  "weight": 3,
+                  "summary": "從眼來看，你在感情中真誠溫暖，容易建立互信長久的關係。",
+                  "advice": null
+                },
+                "social": {
+                  "rating": "favorable",
+                  "weight": 2,
+                  "summary": "從眼來看，你親和力佳、容易結交志同道合的朋友與貴人。",
+                  "advice": null
+                },
+                "talent": {
+                  "rating": "favorable",
+                  "weight": 2,
+                  "summary": "從眼來看，你的領悟力與吸收力強，在專業或才藝上很有亮點。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "eye-form-2",
@@ -456,7 +1408,33 @@
                 "character",
                 "love"
               ],
-              "reading": "眼形帶弧且神態含笑，在相書常取人緣與吸引力。相處中可直接確認彼此的期待，讓好感逐步變成清楚的共識。"
+              "reading": "眼形帶弧且神態含笑，在相書常取人緣與吸引力。相處中可直接確認彼此的期待，讓好感逐步變成清楚的共識。",
+              "topicReadings": {
+                "personality": {
+                  "rating": "favorable",
+                  "weight": 3,
+                  "summary": "情感豐富、善於共鳴，對美感與人情都有敏銳感受力。",
+                  "advice": null
+                },
+                "love": {
+                  "rating": "caution",
+                  "weight": 3,
+                  "summary": "異性緣佳、浪漫細膩，但容易因界線模糊而惹來誤會。",
+                  "advice": "對重要對象多一分明確承諾，社交場合拿捏好分寸即可。"
+                },
+                "social": {
+                  "rating": "favorable",
+                  "weight": 2,
+                  "summary": "眼神帶笑、親和力強，很容易在人群中獲得好感與善意。",
+                  "advice": null
+                },
+                "talent": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從眼來看，你的學習節奏踏實，肯花時間鑽研就能練出真功夫。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "eye-form-3",
@@ -466,7 +1444,33 @@
                 "character",
                 "love"
               ],
-              "reading": "圓眼常被舊說形容為情緒表達明快、對環境回應直接。遇重要話題時，可稍留停頓聽清對方的意思，再回應自己的感受。"
+              "reading": "圓眼常被舊說形容為情緒表達明快、對環境回應直接。遇重要話題時，可稍留停頓聽清對方的意思，再回應自己的感受。",
+              "topicReadings": {
+                "personality": {
+                  "rating": "steady",
+                  "weight": 3,
+                  "summary": "從眼來看，你的性格平衡務實，懂得視情況調整步調。",
+                  "advice": null
+                },
+                "love": {
+                  "rating": "steady",
+                  "weight": 3,
+                  "summary": "從眼來看，你的感情態度踏實自然，重細水長流的陪伴。",
+                  "advice": null
+                },
+                "social": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從眼來看，你的人際互動自然不浮誇，重質不重量。",
+                  "advice": null
+                },
+                "talent": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從眼來看，你的學習節奏踏實，肯花時間鑽研就能練出真功夫。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "eye-form-4",
@@ -476,7 +1480,33 @@
                 "character",
                 "love"
               ],
-              "reading": "細長眼在傳統有善觀察、神氣內收的取象。需要提出建議時，可以選一個親眼見到的細節，說明自己的判斷由來。"
+              "reading": "細長眼在傳統有善觀察、神氣內收的取象。需要提出建議時，可以選一個親眼見到的細節，說明自己的判斷由來。",
+              "topicReadings": {
+                "personality": {
+                  "rating": "steady",
+                  "weight": 3,
+                  "summary": "從眼來看，你的性格平衡務實，懂得視情況調整步調。",
+                  "advice": null
+                },
+                "love": {
+                  "rating": "steady",
+                  "weight": 3,
+                  "summary": "從眼來看，你的感情態度踏實自然，重細水長流的陪伴。",
+                  "advice": null
+                },
+                "social": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從眼來看，你的人際互動自然不浮誇，重質不重量。",
+                  "advice": null
+                },
+                "talent": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從眼來看，你的學習節奏踏實，肯花時間鑽研就能練出真功夫。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "eye-form-5",
@@ -486,7 +1516,33 @@
                 "character",
                 "love"
               ],
-              "reading": "平視時瞳仁三面見白，古相有目光銳利的說法。協商時可以先說自己關切的事，再口頭確認雙方對問題的理解。"
+              "reading": "平視時瞳仁三面見白，古相有目光銳利的說法。協商時可以先說自己關切的事，再口頭確認雙方對問題的理解。",
+              "topicReadings": {
+                "personality": {
+                  "rating": "caution",
+                  "weight": 3,
+                  "summary": "眼顯示你內心承壓時容易急躁或想太多，情緒起伏較明顯。",
+                  "advice": "做重要決定前先深呼吸沉澱五分鐘，給自己一點緩衝空間。"
+                },
+                "love": {
+                  "rating": "caution",
+                  "weight": 3,
+                  "summary": "眼提醒你在親密關係中容易敏感或溝通卡關，需要多點耐心。",
+                  "advice": "有委屈或期待時溫和直說，別悶在心裡讓小誤會累積。"
+                },
+                "social": {
+                  "rating": "caution",
+                  "weight": 2,
+                  "summary": "眼顯示你在人際往來中容易吃悶虧，或因太直率產生小摩擦。",
+                  "advice": "合作前先把界線與分工講清楚，多一分傾聽就能減少誤會。"
+                },
+                "talent": {
+                  "rating": "caution",
+                  "weight": 2,
+                  "summary": "眼顯示你學習時容易分心或急於求成，需要更有系統的方法。",
+                  "advice": "一次鎖定一項核心技能做小步練習，累積成就感會進步更快。"
+                }
+              }
             },
             {
               "id": "eye-form-6",
@@ -496,7 +1552,33 @@
                 "character",
                 "love"
               ],
-              "reading": "杏眼輪廓圓而兩端略收，相法常取神態明快、容易親近。初次合作可先聊清分工和聯繫方式，讓親切感延續到日常。"
+              "reading": "杏眼輪廓圓而兩端略收，相法常取神態明快、容易親近。初次合作可先聊清分工和聯繫方式，讓親切感延續到日常。",
+              "topicReadings": {
+                "personality": {
+                  "rating": "favorable",
+                  "weight": 3,
+                  "summary": "從眼來看，你自帶沉穩自信的氣場，待人接物大方得體。",
+                  "advice": null
+                },
+                "love": {
+                  "rating": "favorable",
+                  "weight": 3,
+                  "summary": "從眼來看，你在感情中真誠溫暖，容易建立互信長久的關係。",
+                  "advice": null
+                },
+                "social": {
+                  "rating": "favorable",
+                  "weight": 2,
+                  "summary": "從眼來看，你親和力佳、容易結交志同道合的朋友與貴人。",
+                  "advice": null
+                },
+                "talent": {
+                  "rating": "favorable",
+                  "weight": 2,
+                  "summary": "從眼來看，你的領悟力與吸收力強，在專業或才藝上很有亮點。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "eye-form-7",
@@ -506,7 +1588,33 @@
                 "character",
                 "love"
               ],
-              "reading": "眼窩較深在舊相法往往配審思和慢熟。進入新環境時，可以先選一位熟悉流程的同伴請教，逐漸建立自在的交流方式。"
+              "reading": "眼窩較深在舊相法往往配審思和慢熟。進入新環境時，可以先選一位熟悉流程的同伴請教，逐漸建立自在的交流方式。",
+              "topicReadings": {
+                "personality": {
+                  "rating": "steady",
+                  "weight": 3,
+                  "summary": "從眼來看，你的性格平衡務實，懂得視情況調整步調。",
+                  "advice": null
+                },
+                "love": {
+                  "rating": "steady",
+                  "weight": 3,
+                  "summary": "從眼來看，你的感情態度踏實自然，重細水長流的陪伴。",
+                  "advice": null
+                },
+                "social": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從眼來看，你的人際互動自然不浮誇，重質不重量。",
+                  "advice": null
+                },
+                "talent": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從眼來看，你的學習節奏踏實，肯花時間鑽研就能練出真功夫。",
+                  "advice": null
+                }
+              }
             }
           ],
           "refs": [
@@ -516,7 +1624,37 @@
               "a": "左 A：印堂寬展、眉清目秀、眼神藏神",
               "b": "右 B：眉粗壓眼、印堂狹窄、眼神緊繃帶露"
             }
-          ]
+          ],
+          "quickTopics": [
+            "personality",
+            "love"
+          ],
+          "autoMeasure": {
+            "status": "expandable",
+            "skipWhenMeasured": false
+          },
+          "noviceQuestion": {
+            "prompt": "看你的眼型與眼神，比較像左邊清亮均稱、帶笑意，還是右邊偏露白或深陷？",
+            "mode": "ab",
+            "refIndex": 0,
+            "choices": [
+              {
+                "key": "left",
+                "label": "像左邊（清亮有神）",
+                "optionId": "eye-form-6"
+              },
+              {
+                "key": "mid",
+                "label": "兩者中間（柔和圓大）",
+                "optionId": "eye-form-3"
+              },
+              {
+                "key": "right",
+                "label": "像右邊（露白或深陷）",
+                "optionId": "eye-form-5"
+              }
+            ]
+          }
         },
         {
           "id": "nose-form",
@@ -533,7 +1671,33 @@
                 "wealth",
                 "career"
               ],
-              "reading": "懸膽鼻以鼻準圓厚、鼻形如懸膽為徵，相書常以此稱財帛豐厚。可從實際收入和存款紀錄觀察積累是否符合自己的目標。"
+              "reading": "懸膽鼻以鼻準圓厚、鼻形如懸膽為徵，相書常以此稱財帛豐厚。可從實際收入和存款紀錄觀察積累是否符合自己的目標。",
+              "topicReadings": {
+                "wealth": {
+                  "rating": "favorable",
+                  "weight": 3,
+                  "summary": "從鼻來看，你的理財直覺與蓄財底氣不錯，資源容易越聚越穩。",
+                  "advice": null
+                },
+                "career": {
+                  "rating": "favorable",
+                  "weight": 3,
+                  "summary": "從鼻來看，你在職場上有清晰方向與推動力，容易獲得重用。",
+                  "advice": null
+                },
+                "personality": {
+                  "rating": "favorable",
+                  "weight": 2,
+                  "summary": "從鼻來看，你自帶沉穩自信的氣場，待人接物大方得體。",
+                  "advice": null
+                },
+                "health": {
+                  "rating": "favorable",
+                  "weight": 2,
+                  "summary": "從鼻來看，你的先天體質與元氣底子不錯，恢復力相對穩健。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "nose-form-2",
@@ -543,7 +1707,33 @@
                 "wealth",
                 "career"
               ],
-              "reading": "鼻梁挺直在鼻相常取做事有主意、能循序經營。擔任主事者時可安排定期核對成果，讓計畫隨條件改變得到修正。"
+              "reading": "鼻梁挺直在鼻相常取做事有主意、能循序經營。擔任主事者時可安排定期核對成果，讓計畫隨條件改變得到修正。",
+              "topicReadings": {
+                "wealth": {
+                  "rating": "favorable",
+                  "weight": 3,
+                  "summary": "從鼻來看，你的理財直覺與蓄財底氣不錯，資源容易越聚越穩。",
+                  "advice": null
+                },
+                "career": {
+                  "rating": "favorable",
+                  "weight": 3,
+                  "summary": "從鼻來看，你在職場上有清晰方向與推動力，容易獲得重用。",
+                  "advice": null
+                },
+                "personality": {
+                  "rating": "favorable",
+                  "weight": 2,
+                  "summary": "從鼻來看，你自帶沉穩自信的氣場，待人接物大方得體。",
+                  "advice": null
+                },
+                "health": {
+                  "rating": "favorable",
+                  "weight": 2,
+                  "summary": "從鼻來看，你的先天體質與元氣底子不錯，恢復力相對穩健。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "nose-form-3",
@@ -553,7 +1743,33 @@
                 "wealth",
                 "career"
               ],
-              "reading": "鼻頭寬圓如蒜，傳統多取務實與重日常資源；鼻翼厚時亦配庫藏之象。需要管理開銷時，可先掌握幾筆最大的固定支出。"
+              "reading": "鼻頭寬圓如蒜，傳統多取務實與重日常資源；鼻翼厚時亦配庫藏之象。需要管理開銷時，可先掌握幾筆最大的固定支出。",
+              "topicReadings": {
+                "wealth": {
+                  "rating": "steady",
+                  "weight": 3,
+                  "summary": "從鼻來看，你的財務屬於細水長流型，穩健規劃就能安心累積。",
+                  "advice": null
+                },
+                "career": {
+                  "rating": "steady",
+                  "weight": 3,
+                  "summary": "從鼻來看，你的事業節奏穩紮穩打，靠實力一步步累積口碑。",
+                  "advice": null
+                },
+                "personality": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從鼻來看，你的性格平衡務實，懂得視情況調整步調。",
+                  "advice": null
+                },
+                "health": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從鼻來看，你的精力狀態平順，維持規律生活就能保持好氣色。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "nose-form-4",
@@ -563,7 +1779,33 @@
                 "wealth",
                 "career"
               ],
-              "reading": "鼻端尖彎在舊說常取精於權衡、對條件敏感。商談合作時，可以明說利益與責任怎樣分配，也讓對方保有討論空間。"
+              "reading": "鼻端尖彎在舊說常取精於權衡、對條件敏感。商談合作時，可以明說利益與責任怎樣分配，也讓對方保有討論空間。",
+              "topicReadings": {
+                "wealth": {
+                  "rating": "favorable",
+                  "weight": 3,
+                  "summary": "精打細算、成本意識高，不容易在財務上吃悶虧。",
+                  "advice": null
+                },
+                "career": {
+                  "rating": "favorable",
+                  "weight": 3,
+                  "summary": "觀察力銳利、目標感強，很懂得抓住資源與談判重點。",
+                  "advice": null
+                },
+                "personality": {
+                  "rating": "caution",
+                  "weight": 2,
+                  "summary": "得失心較重、防衛感稍高，有時容易顯得太精明。",
+                  "advice": "合作時適度讓利分享功勞，長遠反而能換來更大信任。"
+                },
+                "health": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從鼻來看，你的精力狀態平順，維持規律生活就能保持好氣色。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "nose-form-5",
@@ -573,7 +1815,33 @@
                 "wealth",
                 "career"
               ],
-              "reading": "鼻孔從正面較易看見，古法有所謂財庫外露，取花用流轉快。可以按月整理經常性支出，預留一筆可自由使用的額度。"
+              "reading": "鼻孔從正面較易看見，古法有所謂財庫外露，取花用流轉快。可以按月整理經常性支出，預留一筆可自由使用的額度。",
+              "topicReadings": {
+                "wealth": {
+                  "rating": "caution",
+                  "weight": 3,
+                  "summary": "花錢爽快、重視當下體驗，進帳後容易隨手流走。",
+                  "advice": "設定自動轉帳先把儲蓄扣起來，剩下的再放心花用。"
+                },
+                "career": {
+                  "rating": "steady",
+                  "weight": 3,
+                  "summary": "行事海派、願意投資人脈與工具，適合靠資源流通拓展。",
+                  "advice": null
+                },
+                "personality": {
+                  "rating": "favorable",
+                  "weight": 2,
+                  "summary": "個性直率大方、不愛斤斤計較，相處起來很舒服。",
+                  "advice": null
+                },
+                "health": {
+                  "rating": "caution",
+                  "weight": 2,
+                  "summary": "鼻提醒你近期體力與作息容易受壓力影響，別忽略身體疲勞訊號。",
+                  "advice": "把睡眠與規律運動排進日常行程，定期健檢就是最好的保養。"
+                }
+              }
             },
             {
               "id": "nose-form-6",
@@ -583,7 +1851,33 @@
                 "wealth",
                 "career"
               ],
-              "reading": "鼻梁隆節在相書常取中年行事有轉折。遇到條件突變時，可先把原有計畫拆開，確認哪些工作能接續、哪些要重談。"
+              "reading": "鼻梁隆節在相書常取中年行事有轉折。遇到條件突變時，可先把原有計畫拆開，確認哪些工作能接續、哪些要重談。",
+              "topicReadings": {
+                "wealth": {
+                  "rating": "caution",
+                  "weight": 3,
+                  "summary": "鼻提醒你現金流或大筆開銷容易出現波動，守財需要紀律。",
+                  "advice": "建立「先存後花」的固定儲蓄習慣，投資前先設好停損與預算。"
+                },
+                "career": {
+                  "rating": "caution",
+                  "weight": 3,
+                  "summary": "鼻顯示職場步調較易遇到變動或獨自扛責的情況。",
+                  "advice": "遇到任務高峰時先排出優先順序，主動尋求協作分攤壓力。"
+                },
+                "personality": {
+                  "rating": "caution",
+                  "weight": 2,
+                  "summary": "鼻顯示你內心承壓時容易急躁或想太多，情緒起伏較明顯。",
+                  "advice": "做重要決定前先深呼吸沉澱五分鐘，給自己一點緩衝空間。"
+                },
+                "health": {
+                  "rating": "caution",
+                  "weight": 2,
+                  "summary": "鼻提醒你近期體力與作息容易受壓力影響，別忽略身體疲勞訊號。",
+                  "advice": "把睡眠與規律運動排進日常行程，定期健檢就是最好的保養。"
+                }
+              }
             }
           ],
           "refs": [
@@ -593,7 +1887,37 @@
               "a": "左 A：山根貫通挺直、鼻頭圓潤不露孔",
               "b": "右 B：山根低陷、鼻頭偏短露孔朝天"
             }
-          ]
+          ],
+          "quickTopics": [
+            "wealth",
+            "career"
+          ],
+          "autoMeasure": {
+            "status": "manual",
+            "skipWhenMeasured": false
+          },
+          "noviceQuestion": {
+            "prompt": "看你的鼻梁與鼻頭，比較像左邊直挺、鼻頭圓潤有肉，還是右邊露孔、有節或偏尖？",
+            "mode": "ab",
+            "refIndex": 0,
+            "choices": [
+              {
+                "key": "left",
+                "label": "像左邊（直挺有肉）",
+                "optionId": "nose-form-1"
+              },
+              {
+                "key": "mid",
+                "label": "兩者中間（平直適中）",
+                "optionId": "nose-form-2"
+              },
+              {
+                "key": "right",
+                "label": "像右邊（露孔或有節）",
+                "optionId": "nose-form-5"
+              }
+            ]
+          }
         },
         {
           "id": "mouth-form",
@@ -610,7 +1934,39 @@
                 "character",
                 "family"
               ],
-              "reading": "方口唇色明潤在傳統取言語可信、待人有分寸。談及承諾時可把交付範圍和時間說清，讓信用落在具體行動上。"
+              "reading": "方口唇色明潤在傳統取言語可信、待人有分寸。談及承諾時可把交付範圍和時間說清，讓信用落在具體行動上。",
+              "topicReadings": {
+                "personality": {
+                  "rating": "favorable",
+                  "weight": 3,
+                  "summary": "從口來看，你自帶沉穩自信的氣場，待人接物大方得體。",
+                  "advice": null
+                },
+                "love": {
+                  "rating": "favorable",
+                  "weight": 3,
+                  "summary": "從口來看，你在感情中真誠溫暖，容易建立互信長久的關係。",
+                  "advice": null
+                },
+                "social": {
+                  "rating": "favorable",
+                  "weight": 3,
+                  "summary": "從口來看，你親和力佳、容易結交志同道合的朋友與貴人。",
+                  "advice": null
+                },
+                "children": {
+                  "rating": "favorable",
+                  "weight": 3,
+                  "summary": "從口來看，你與晚輩或子女緣分溫暖，互動親近有默契。",
+                  "advice": null
+                },
+                "late_life": {
+                  "rating": "favorable",
+                  "weight": 2,
+                  "summary": "從口來看，你的中晚年根基厚實，越往後走越能享受累積的成果。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "mouth-form-2",
@@ -620,7 +1976,39 @@
                 "character",
                 "family"
               ],
-              "reading": "古法以小而圓潤的口形取說話含蓄、神態秀氣。需要表達需求時，可先用簡短一句說清想得到什麼樣的協助。"
+              "reading": "古法以小而圓潤的口形取說話含蓄、神態秀氣。需要表達需求時，可先用簡短一句說清想得到什麼樣的協助。",
+              "topicReadings": {
+                "personality": {
+                  "rating": "steady",
+                  "weight": 3,
+                  "summary": "從口來看，你的性格平衡務實，懂得視情況調整步調。",
+                  "advice": null
+                },
+                "love": {
+                  "rating": "steady",
+                  "weight": 3,
+                  "summary": "從口來看，你的感情態度踏實自然，重細水長流的陪伴。",
+                  "advice": null
+                },
+                "social": {
+                  "rating": "steady",
+                  "weight": 3,
+                  "summary": "從口來看，你的人際互動自然不浮誇，重質不重量。",
+                  "advice": null
+                },
+                "children": {
+                  "rating": "steady",
+                  "weight": 3,
+                  "summary": "從口來看，你對晚輩教養態度平和，重視陪伴與自然成長。",
+                  "advice": null
+                },
+                "late_life": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從口來看，你的後半生節奏安穩，生活自在有餘裕。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "mouth-form-3",
@@ -630,7 +2018,39 @@
                 "character",
                 "family"
               ],
-              "reading": "唇厚在相書常被讀作情分濃、願意照料。付出較多時，可向親近的人說明自己也需要的休息或幫忙。"
+              "reading": "唇厚在相書常被讀作情分濃、願意照料。付出較多時，可向親近的人說明自己也需要的休息或幫忙。",
+              "topicReadings": {
+                "personality": {
+                  "rating": "steady",
+                  "weight": 3,
+                  "summary": "從口來看，你的性格平衡務實，懂得視情況調整步調。",
+                  "advice": null
+                },
+                "love": {
+                  "rating": "steady",
+                  "weight": 3,
+                  "summary": "從口來看，你的感情態度踏實自然，重細水長流的陪伴。",
+                  "advice": null
+                },
+                "social": {
+                  "rating": "steady",
+                  "weight": 3,
+                  "summary": "從口來看，你的人際互動自然不浮誇，重質不重量。",
+                  "advice": null
+                },
+                "children": {
+                  "rating": "steady",
+                  "weight": 3,
+                  "summary": "從口來看，你對晚輩教養態度平和，重視陪伴與自然成長。",
+                  "advice": null
+                },
+                "late_life": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從口來看，你的後半生節奏安穩，生活自在有餘裕。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "mouth-form-4",
@@ -640,7 +2060,39 @@
                 "character",
                 "family"
               ],
-              "reading": "薄唇古法多配言辭精簡、善辨。若擔心直述讓對方難以理解，可以先簡述背景，再說出自己要討論的那一點。"
+              "reading": "薄唇古法多配言辭精簡、善辨。若擔心直述讓對方難以理解，可以先簡述背景，再說出自己要討論的那一點。",
+              "topicReadings": {
+                "personality": {
+                  "rating": "steady",
+                  "weight": 3,
+                  "summary": "從口來看，你的性格平衡務實，懂得視情況調整步調。",
+                  "advice": null
+                },
+                "love": {
+                  "rating": "steady",
+                  "weight": 3,
+                  "summary": "從口來看，你的感情態度踏實自然，重細水長流的陪伴。",
+                  "advice": null
+                },
+                "social": {
+                  "rating": "steady",
+                  "weight": 3,
+                  "summary": "從口來看，你的人際互動自然不浮誇，重質不重量。",
+                  "advice": null
+                },
+                "children": {
+                  "rating": "steady",
+                  "weight": 3,
+                  "summary": "從口來看，你對晚輩教養態度平和，重視陪伴與自然成長。",
+                  "advice": null
+                },
+                "late_life": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從口來看，你的後半生節奏安穩，生活自在有餘裕。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "mouth-form-5",
@@ -650,7 +2102,39 @@
                 "character",
                 "family"
               ],
-              "reading": "仰月口兩角向上，舊說配親切和善、言語容易讓人接近。在團體裡可邀平日較安靜的人分享自己的看法。"
+              "reading": "仰月口兩角向上，舊說配親切和善、言語容易讓人接近。在團體裡可邀平日較安靜的人分享自己的看法。",
+              "topicReadings": {
+                "personality": {
+                  "rating": "favorable",
+                  "weight": 3,
+                  "summary": "從口來看，你自帶沉穩自信的氣場，待人接物大方得體。",
+                  "advice": null
+                },
+                "love": {
+                  "rating": "favorable",
+                  "weight": 3,
+                  "summary": "從口來看，你在感情中真誠溫暖，容易建立互信長久的關係。",
+                  "advice": null
+                },
+                "social": {
+                  "rating": "favorable",
+                  "weight": 3,
+                  "summary": "從口來看，你親和力佳、容易結交志同道合的朋友與貴人。",
+                  "advice": null
+                },
+                "children": {
+                  "rating": "favorable",
+                  "weight": 3,
+                  "summary": "從口來看，你與晚輩或子女緣分溫暖，互動親近有默契。",
+                  "advice": null
+                },
+                "late_life": {
+                  "rating": "favorable",
+                  "weight": 2,
+                  "summary": "從口來看，你的中晚年根基厚實，越往後走越能享受累積的成果。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "mouth-form-6",
@@ -660,7 +2144,39 @@
                 "character",
                 "family"
               ],
-              "reading": "覆船口的嘴角自然向下，傳統取言談較嚴整之象。若交流氣氛顯得緊繃，可先說明原意，再問對方聽到的重點。"
+              "reading": "覆船口的嘴角自然向下，傳統取言談較嚴整之象。若交流氣氛顯得緊繃，可先說明原意，再問對方聽到的重點。",
+              "topicReadings": {
+                "personality": {
+                  "rating": "caution",
+                  "weight": 3,
+                  "summary": "口顯示你內心承壓時容易急躁或想太多，情緒起伏較明顯。",
+                  "advice": "做重要決定前先深呼吸沉澱五分鐘，給自己一點緩衝空間。"
+                },
+                "love": {
+                  "rating": "caution",
+                  "weight": 3,
+                  "summary": "口提醒你在親密關係中容易敏感或溝通卡關，需要多點耐心。",
+                  "advice": "有委屈或期待時溫和直說，別悶在心裡讓小誤會累積。"
+                },
+                "social": {
+                  "rating": "caution",
+                  "weight": 3,
+                  "summary": "口顯示你在人際往來中容易吃悶虧，或因太直率產生小摩擦。",
+                  "advice": "合作前先把界線與分工講清楚，多一分傾聽就能減少誤會。"
+                },
+                "children": {
+                  "rating": "caution",
+                  "weight": 3,
+                  "summary": "口提醒你在照顧晚輩或規畫家庭時容易操心過度，負荷偏重。",
+                  "advice": "適度放手與家人分擔責任，照顧好自己的精力才能長久陪伴。"
+                },
+                "late_life": {
+                  "rating": "caution",
+                  "weight": 2,
+                  "summary": "口提醒你後半生安穩來自提早鋪路，現在的理財與健康習慣很關鍵。",
+                  "advice": "提早規劃退休財務與生活興趣，穩步累積就能越走越踏實。"
+                }
+              }
             }
           ],
           "refs": [
@@ -670,7 +2186,39 @@
               "a": "左 A：唇形端正微揚（仰月口趨勢）",
               "b": "右 B：口角下垂（覆船口）"
             }
-          ]
+          ],
+          "quickTopics": [
+            "personality",
+            "love",
+            "social",
+            "children"
+          ],
+          "autoMeasure": {
+            "status": "partial",
+            "skipWhenMeasured": true
+          },
+          "noviceQuestion": {
+            "prompt": "放鬆看著鏡頭，你的嘴唇與嘴角像左邊厚潤微揚，還是右邊偏薄或嘴角略下垂？",
+            "mode": "ab",
+            "refIndex": 0,
+            "choices": [
+              {
+                "key": "left",
+                "label": "像左邊（飽滿微揚）",
+                "optionId": "mouth-form-5"
+              },
+              {
+                "key": "mid",
+                "label": "兩者中間（適中平直）",
+                "optionId": "mouth-form-1"
+              },
+              {
+                "key": "right",
+                "label": "像右邊（偏薄或下垂）",
+                "optionId": "mouth-form-6"
+              }
+            ]
+          }
         }
       ]
     },
@@ -693,7 +2241,33 @@
               "topics": [
                 "character"
               ],
-              "reading": "印堂開闊明淨，相書以命宮得展取心胸舒朗、遇事容易展開。開始新事務時，可先釐清目標，給自己一些試行空間。"
+              "reading": "印堂開闊明淨，相書以命宮得展取心胸舒朗、遇事容易展開。開始新事務時，可先釐清目標，給自己一些試行空間。",
+              "topicReadings": {
+                "personality": {
+                  "rating": "favorable",
+                  "weight": 3,
+                  "summary": "從命宮來看，你自帶沉穩自信的氣場，待人接物大方得體。",
+                  "advice": null
+                },
+                "health": {
+                  "rating": "favorable",
+                  "weight": 3,
+                  "summary": "從命宮來看，你的先天體質與元氣底子不錯，恢復力相對穩健。",
+                  "advice": null
+                },
+                "career": {
+                  "rating": "favorable",
+                  "weight": 2,
+                  "summary": "從命宮來看，你在職場上有清晰方向與推動力，容易獲得重用。",
+                  "advice": null
+                },
+                "late_life": {
+                  "rating": "favorable",
+                  "weight": 2,
+                  "summary": "從命宮來看，你的中晚年根基厚實，越往後走越能享受累積的成果。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "life-palace-2",
@@ -702,7 +2276,33 @@
               "topics": [
                 "character"
               ],
-              "reading": "印堂寬窄適中，傳統取思慮有度。碰到多種說法時，可把眼下需要確定的事情按重要性排列，再逐項核對。"
+              "reading": "印堂寬窄適中，傳統取思慮有度。碰到多種說法時，可把眼下需要確定的事情按重要性排列，再逐項核對。",
+              "topicReadings": {
+                "personality": {
+                  "rating": "steady",
+                  "weight": 3,
+                  "summary": "從命宮來看，你的性格平衡務實，懂得視情況調整步調。",
+                  "advice": null
+                },
+                "health": {
+                  "rating": "steady",
+                  "weight": 3,
+                  "summary": "從命宮來看，你的精力狀態平順，維持規律生活就能保持好氣色。",
+                  "advice": null
+                },
+                "career": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從命宮來看，你的事業節奏穩紮穩打，靠實力一步步累積口碑。",
+                  "advice": null
+                },
+                "late_life": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從命宮來看，你的後半生節奏安穩，生活自在有餘裕。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "life-palace-3",
@@ -711,7 +2311,33 @@
               "topics": [
                 "character"
               ],
-              "reading": "印堂狹窄或微陷，舊說常配思慮集中、掛懷較深。若手頭事情多，可以先釐清哪些要自己處理，哪些可交由他人分擔。"
+              "reading": "印堂狹窄或微陷，舊說常配思慮集中、掛懷較深。若手頭事情多，可以先釐清哪些要自己處理，哪些可交由他人分擔。",
+              "topicReadings": {
+                "personality": {
+                  "rating": "caution",
+                  "weight": 3,
+                  "summary": "命宮顯示你內心承壓時容易急躁或想太多，情緒起伏較明顯。",
+                  "advice": "做重要決定前先深呼吸沉澱五分鐘，給自己一點緩衝空間。"
+                },
+                "health": {
+                  "rating": "caution",
+                  "weight": 3,
+                  "summary": "命宮提醒你近期體力與作息容易受壓力影響，別忽略身體疲勞訊號。",
+                  "advice": "把睡眠與規律運動排進日常行程，定期健檢就是最好的保養。"
+                },
+                "career": {
+                  "rating": "caution",
+                  "weight": 2,
+                  "summary": "命宮顯示職場步調較易遇到變動或獨自扛責的情況。",
+                  "advice": "遇到任務高峰時先排出優先順序，主動尋求協作分攤壓力。"
+                },
+                "late_life": {
+                  "rating": "caution",
+                  "weight": 2,
+                  "summary": "命宮提醒你後半生安穩來自提早鋪路，現在的理財與健康習慣很關鍵。",
+                  "advice": "提早規劃退休財務與生活興趣，穩步累積就能越走越踏實。"
+                }
+              }
             },
             {
               "id": "life-palace-4",
@@ -720,7 +2346,33 @@
               "topics": [
                 "character"
               ],
-              "reading": "印堂見直紋或色暗，古法多取操勞有阻。若近期常要處理臨時事務，可在每天行程中留出一段機動時間。"
+              "reading": "印堂見直紋或色暗，古法多取操勞有阻。若近期常要處理臨時事務，可在每天行程中留出一段機動時間。",
+              "topicReadings": {
+                "personality": {
+                  "rating": "caution",
+                  "weight": 3,
+                  "summary": "命宮顯示你內心承壓時容易急躁或想太多，情緒起伏較明顯。",
+                  "advice": "做重要決定前先深呼吸沉澱五分鐘，給自己一點緩衝空間。"
+                },
+                "health": {
+                  "rating": "caution",
+                  "weight": 3,
+                  "summary": "命宮提醒你近期體力與作息容易受壓力影響，別忽略身體疲勞訊號。",
+                  "advice": "把睡眠與規律運動排進日常行程，定期健檢就是最好的保養。"
+                },
+                "career": {
+                  "rating": "caution",
+                  "weight": 2,
+                  "summary": "命宮顯示職場步調較易遇到變動或獨自扛責的情況。",
+                  "advice": "遇到任務高峰時先排出優先順序，主動尋求協作分攤壓力。"
+                },
+                "late_life": {
+                  "rating": "caution",
+                  "weight": 2,
+                  "summary": "命宮提醒你後半生安穩來自提早鋪路，現在的理財與健康習慣很關鍵。",
+                  "advice": "提早規劃退休財務與生活興趣，穩步累積就能越走越踏實。"
+                }
+              }
             }
           ],
           "refs": [
@@ -736,7 +2388,37 @@
               "a": "左 A：全臉與印堂紅潤明淨有光澤",
               "b": "右 B：氣色蠟黃暗沉、眼下疲憊、唇色偏淡"
             }
-          ]
+          ],
+          "quickTopics": [
+            "personality",
+            "health"
+          ],
+          "autoMeasure": {
+            "status": "auto",
+            "skipWhenMeasured": true
+          },
+          "noviceQuestion": {
+            "prompt": "看兩眉中間的印堂，比較像左邊開闊平滑，還是右邊偏窄、凹陷或有直紋？",
+            "mode": "ab",
+            "refIndex": 0,
+            "choices": [
+              {
+                "key": "left",
+                "label": "像左邊（開闊明潤）",
+                "optionId": "life-palace-1"
+              },
+              {
+                "key": "mid",
+                "label": "兩者中間（適中）",
+                "optionId": "life-palace-2"
+              },
+              {
+                "key": "right",
+                "label": "像右邊（狹窄或有紋）",
+                "optionId": "life-palace-3"
+              }
+            ]
+          }
         },
         {
           "id": "wealth-palace",
@@ -752,7 +2434,21 @@
               "topics": [
                 "wealth"
               ],
-              "reading": "鼻準豐而明潤，相書常以財帛宮厚取資源易於積累。可按月核對實際結餘，再看要把多少留給長期目標。"
+              "reading": "鼻準豐而明潤，相書常以財帛宮厚取資源易於積累。可按月核對實際結餘，再看要把多少留給長期目標。",
+              "topicReadings": {
+                "wealth": {
+                  "rating": "favorable",
+                  "weight": 3,
+                  "summary": "從財帛宮來看，你的理財直覺與蓄財底氣不錯，資源容易越聚越穩。",
+                  "advice": null
+                },
+                "career": {
+                  "rating": "favorable",
+                  "weight": 2,
+                  "summary": "從財帛宮來看，你在職場上有清晰方向與推動力，容易獲得重用。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "wealth-palace-2",
@@ -761,7 +2457,21 @@
               "topics": [
                 "wealth"
               ],
-              "reading": "鼻準平和，財帛宮取收支平穩的象。每隔一段時間可回顧固定成本是否變動，使預算能反映目前的生活。"
+              "reading": "鼻準平和，財帛宮取收支平穩的象。每隔一段時間可回顧固定成本是否變動，使預算能反映目前的生活。",
+              "topicReadings": {
+                "wealth": {
+                  "rating": "steady",
+                  "weight": 3,
+                  "summary": "從財帛宮來看，你的財務屬於細水長流型，穩健規劃就能安心累積。",
+                  "advice": null
+                },
+                "career": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從財帛宮來看，你的事業節奏穩紮穩打，靠實力一步步累積口碑。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "wealth-palace-3",
@@ -770,7 +2480,21 @@
               "topics": [
                 "wealth"
               ],
-              "reading": "鼻準削薄，舊說以庫藏較窄比喻經營須費心。計畫大額支出時可先估算後續成本，再查實自己可負擔的範圍。"
+              "reading": "鼻準削薄，舊說以庫藏較窄比喻經營須費心。計畫大額支出時可先估算後續成本，再查實自己可負擔的範圍。",
+              "topicReadings": {
+                "wealth": {
+                  "rating": "caution",
+                  "weight": 3,
+                  "summary": "財帛宮提醒你現金流或大筆開銷容易出現波動，守財需要紀律。",
+                  "advice": "建立「先存後花」的固定儲蓄習慣，投資前先設好停損與預算。"
+                },
+                "career": {
+                  "rating": "caution",
+                  "weight": 2,
+                  "summary": "財帛宮顯示職場步調較易遇到變動或獨自扛責的情況。",
+                  "advice": "遇到任務高峰時先排出優先順序，主動尋求協作分攤壓力。"
+                }
+              }
             },
             {
               "id": "wealth-palace-4",
@@ -779,7 +2503,21 @@
               "topics": [
                 "wealth"
               ],
-              "reading": "鼻準有暗色、紋或痣，古法常取資源往來易起波折。共同付款或分攤之前，把付款期限和金額核對一次可減少誤會。"
+              "reading": "鼻準有暗色、紋或痣，古法常取資源往來易起波折。共同付款或分攤之前，把付款期限和金額核對一次可減少誤會。",
+              "topicReadings": {
+                "wealth": {
+                  "rating": "caution",
+                  "weight": 3,
+                  "summary": "財帛宮提醒你現金流或大筆開銷容易出現波動，守財需要紀律。",
+                  "advice": "建立「先存後花」的固定儲蓄習慣，投資前先設好停損與預算。"
+                },
+                "career": {
+                  "rating": "caution",
+                  "weight": 2,
+                  "summary": "財帛宮顯示職場步調較易遇到變動或獨自扛責的情況。",
+                  "advice": "遇到任務高峰時先排出優先順序，主動尋求協作分攤壓力。"
+                }
+              }
             }
           ],
           "refs": [
@@ -789,7 +2527,36 @@
               "a": "左 A：山根貫通挺直、鼻頭圓潤不露孔",
               "b": "右 B：山根低陷、鼻頭偏短露孔朝天"
             }
-          ]
+          ],
+          "quickTopics": [
+            "wealth"
+          ],
+          "autoMeasure": {
+            "status": "manual",
+            "skipWhenMeasured": false
+          },
+          "noviceQuestion": {
+            "prompt": "看鼻頭與兩側鼻翼，比較像左邊圓潤厚實、有光澤，還是右邊偏薄或暗沉？",
+            "mode": "ab",
+            "refIndex": 0,
+            "choices": [
+              {
+                "key": "left",
+                "label": "像左邊（圓潤明潤）",
+                "optionId": "wealth-palace-1"
+              },
+              {
+                "key": "mid",
+                "label": "兩者中間（適中）",
+                "optionId": "wealth-palace-2"
+              },
+              {
+                "key": "right",
+                "label": "像右邊（偏薄或暗沉）",
+                "optionId": "wealth-palace-3"
+              }
+            ]
+          }
         },
         {
           "id": "siblings-palace",
@@ -805,7 +2572,27 @@
               "topics": [
                 "family"
               ],
-              "reading": "眉具光澤且舒展，兄弟宮舊說取手足有照應之意。兄弟姊妹住得遠時，可以挑容易維持的方式定期更新近況。"
+              "reading": "眉具光澤且舒展，兄弟宮舊說取手足有照應之意。兄弟姊妹住得遠時，可以挑容易維持的方式定期更新近況。",
+              "topicReadings": {
+                "social": {
+                  "rating": "favorable",
+                  "weight": 3,
+                  "summary": "從兄弟宮來看，你親和力佳、容易結交志同道合的朋友與貴人。",
+                  "advice": null
+                },
+                "family": {
+                  "rating": "favorable",
+                  "weight": 3,
+                  "summary": "從兄弟宮來看，你的家庭根基溫暖和諧，家人之間能互相扶持。",
+                  "advice": null
+                },
+                "personality": {
+                  "rating": "favorable",
+                  "weight": 2,
+                  "summary": "從兄弟宮來看，你自帶沉穩自信的氣場，待人接物大方得體。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "siblings-palace-2",
@@ -814,7 +2601,27 @@
               "topics": [
                 "family"
               ],
-              "reading": "眉勢適中，傳統多解手足各有生活而往來有度。若要安排共同家務，可事先確認誰擅長什麼，以及各自能配合的時間。"
+              "reading": "眉勢適中，傳統多解手足各有生活而往來有度。若要安排共同家務，可事先確認誰擅長什麼，以及各自能配合的時間。",
+              "topicReadings": {
+                "social": {
+                  "rating": "steady",
+                  "weight": 3,
+                  "summary": "從兄弟宮來看，你的人際互動自然不浮誇，重質不重量。",
+                  "advice": null
+                },
+                "family": {
+                  "rating": "steady",
+                  "weight": 3,
+                  "summary": "從兄弟宮來看，你與六親關係平和，保持適當距離反而更融洽。",
+                  "advice": null
+                },
+                "personality": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從兄弟宮來看，你的性格平衡務實，懂得視情況調整步調。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "siblings-palace-3",
@@ -823,7 +2630,27 @@
               "topics": [
                 "family"
               ],
-              "reading": "眉勢短窄在相書常讀作手足緣淡、各自發展。想增加互動可以從簡單問候開始，讓見面頻率逐漸配合彼此習慣。"
+              "reading": "眉勢短窄在相書常讀作手足緣淡、各自發展。想增加互動可以從簡單問候開始，讓見面頻率逐漸配合彼此習慣。",
+              "topicReadings": {
+                "social": {
+                  "rating": "caution",
+                  "weight": 3,
+                  "summary": "兄弟宮顯示你在人際往來中容易吃悶虧，或因太直率產生小摩擦。",
+                  "advice": "合作前先把界線與分工講清楚，多一分傾聽就能減少誤會。"
+                },
+                "family": {
+                  "rating": "caution",
+                  "weight": 3,
+                  "summary": "兄弟宮顯示你較早學會獨立，或對家務瑣事容易放在心上。",
+                  "advice": "跟家人溝通時多報喜也適度表達需求，不必把所有事都獨自扛下。"
+                },
+                "personality": {
+                  "rating": "caution",
+                  "weight": 2,
+                  "summary": "兄弟宮顯示你內心承壓時容易急躁或想太多，情緒起伏較明顯。",
+                  "advice": "做重要決定前先深呼吸沉澱五分鐘，給自己一點緩衝空間。"
+                }
+              }
             },
             {
               "id": "siblings-palace-4",
@@ -832,7 +2659,27 @@
               "topics": [
                 "family"
               ],
-              "reading": "眉中見斷紋或痣，相法有手足往來時密時疏的解讀。共同討論家事時，宜把幾項待決的內容先交給各人查閱。"
+              "reading": "眉中見斷紋或痣，相法有手足往來時密時疏的解讀。共同討論家事時，宜把幾項待決的內容先交給各人查閱。",
+              "topicReadings": {
+                "social": {
+                  "rating": "caution",
+                  "weight": 3,
+                  "summary": "兄弟宮顯示你在人際往來中容易吃悶虧，或因太直率產生小摩擦。",
+                  "advice": "合作前先把界線與分工講清楚，多一分傾聽就能減少誤會。"
+                },
+                "family": {
+                  "rating": "caution",
+                  "weight": 3,
+                  "summary": "兄弟宮顯示你較早學會獨立，或對家務瑣事容易放在心上。",
+                  "advice": "跟家人溝通時多報喜也適度表達需求，不必把所有事都獨自扛下。"
+                },
+                "personality": {
+                  "rating": "caution",
+                  "weight": 2,
+                  "summary": "兄弟宮顯示你內心承壓時容易急躁或想太多，情緒起伏較明顯。",
+                  "advice": "做重要決定前先深呼吸沉澱五分鐘，給自己一點緩衝空間。"
+                }
+              }
             }
           ],
           "refs": [
@@ -842,7 +2689,37 @@
               "a": "左 A：印堂寬展、眉清目秀、眼神藏神",
               "b": "右 B：眉粗壓眼、印堂狹窄、眼神緊繃帶露"
             }
-          ]
+          ],
+          "quickTopics": [
+            "social",
+            "family"
+          ],
+          "autoMeasure": {
+            "status": "manual",
+            "skipWhenMeasured": false
+          },
+          "noviceQuestion": {
+            "prompt": "看眉毛整體的順暢度，比較像左邊濃淡得宜、眉尾完整，還是右邊雜亂或有斷裂？",
+            "mode": "ab",
+            "refIndex": 0,
+            "choices": [
+              {
+                "key": "left",
+                "label": "像左邊（順暢明潤）",
+                "optionId": "siblings-palace-1"
+              },
+              {
+                "key": "mid",
+                "label": "兩者中間（適中）",
+                "optionId": "siblings-palace-2"
+              },
+              {
+                "key": "right",
+                "label": "像右邊（雜亂或偏淡）",
+                "optionId": "siblings-palace-3"
+              }
+            ]
+          }
         },
         {
           "id": "property-palace",
@@ -859,7 +2736,27 @@
                 "wealth",
                 "family"
               ],
-              "reading": "眉眼相隔寬舒，田宅宮古說取居處寬穩、有營置之象。比較住處時可同時衡量採光、動線與每月可負擔的成本。"
+              "reading": "眉眼相隔寬舒，田宅宮古說取居處寬穩、有營置之象。比較住處時可同時衡量採光、動線與每月可負擔的成本。",
+              "topicReadings": {
+                "wealth": {
+                  "rating": "favorable",
+                  "weight": 3,
+                  "summary": "從田宅宮來看，你的理財直覺與蓄財底氣不錯，資源容易越聚越穩。",
+                  "advice": null
+                },
+                "family": {
+                  "rating": "favorable",
+                  "weight": 3,
+                  "summary": "從田宅宮來看，你的家庭根基溫暖和諧，家人之間能互相扶持。",
+                  "advice": null
+                },
+                "late_life": {
+                  "rating": "favorable",
+                  "weight": 2,
+                  "summary": "從田宅宮來看，你的中晚年根基厚實，越往後走越能享受累積的成果。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "property-palace-2",
@@ -869,7 +2766,27 @@
                 "wealth",
                 "family"
               ],
-              "reading": "眉眼距適中，在舊法多取居住安排可循序完成。若想改善房間，可先詢問同住者最想改動哪一處，再一起盤點經費。"
+              "reading": "眉眼距適中，在舊法多取居住安排可循序完成。若想改善房間，可先詢問同住者最想改動哪一處，再一起盤點經費。",
+              "topicReadings": {
+                "wealth": {
+                  "rating": "steady",
+                  "weight": 3,
+                  "summary": "從田宅宮來看，你的財務屬於細水長流型，穩健規劃就能安心累積。",
+                  "advice": null
+                },
+                "family": {
+                  "rating": "steady",
+                  "weight": 3,
+                  "summary": "從田宅宮來看，你與六親關係平和，保持適當距離反而更融洽。",
+                  "advice": null
+                },
+                "late_life": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從田宅宮來看，你的後半生節奏安穩，生活自在有餘裕。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "property-palace-3",
@@ -879,7 +2796,27 @@
                 "wealth",
                 "family"
               ],
-              "reading": "眉眼逼近或上眼瞼較凹，田宅宮常取居處有拘束。若同住空間易起摩擦，可先約定收納區域和公共空間使用時段。"
+              "reading": "眉眼逼近或上眼瞼較凹，田宅宮常取居處有拘束。若同住空間易起摩擦，可先約定收納區域和公共空間使用時段。",
+              "topicReadings": {
+                "wealth": {
+                  "rating": "caution",
+                  "weight": 3,
+                  "summary": "田宅宮提醒你現金流或大筆開銷容易出現波動，守財需要紀律。",
+                  "advice": "建立「先存後花」的固定儲蓄習慣，投資前先設好停損與預算。"
+                },
+                "family": {
+                  "rating": "caution",
+                  "weight": 3,
+                  "summary": "田宅宮顯示你較早學會獨立，或對家務瑣事容易放在心上。",
+                  "advice": "跟家人溝通時多報喜也適度表達需求，不必把所有事都獨自扛下。"
+                },
+                "late_life": {
+                  "rating": "caution",
+                  "weight": 2,
+                  "summary": "田宅宮提醒你後半生安穩來自提早鋪路，現在的理財與健康習慣很關鍵。",
+                  "advice": "提早規劃退休財務與生活興趣，穩步累積就能越走越踏實。"
+                }
+              }
             },
             {
               "id": "property-palace-4",
@@ -889,7 +2826,27 @@
                 "wealth",
                 "family"
               ],
-              "reading": "眉眼間見暗色、紋痕或痣，舊說常聯想到居所變動。租住或轉換住所之前，可把交接、搬運和支出逐項記下。"
+              "reading": "眉眼間見暗色、紋痕或痣，舊說常聯想到居所變動。租住或轉換住所之前，可把交接、搬運和支出逐項記下。",
+              "topicReadings": {
+                "wealth": {
+                  "rating": "caution",
+                  "weight": 3,
+                  "summary": "田宅宮提醒你現金流或大筆開銷容易出現波動，守財需要紀律。",
+                  "advice": "建立「先存後花」的固定儲蓄習慣，投資前先設好停損與預算。"
+                },
+                "family": {
+                  "rating": "caution",
+                  "weight": 3,
+                  "summary": "田宅宮顯示你較早學會獨立，或對家務瑣事容易放在心上。",
+                  "advice": "跟家人溝通時多報喜也適度表達需求，不必把所有事都獨自扛下。"
+                },
+                "late_life": {
+                  "rating": "caution",
+                  "weight": 2,
+                  "summary": "田宅宮提醒你後半生安穩來自提早鋪路，現在的理財與健康習慣很關鍵。",
+                  "advice": "提早規劃退休財務與生活興趣，穩步累積就能越走越踏實。"
+                }
+              }
             }
           ],
           "refs": [
@@ -899,7 +2856,37 @@
               "a": "左 A：田宅寬廣清亮、奸門飽滿平滑",
               "b": "右 B：眉低壓眼田宅窄、眼尾魚尾雜紋多"
             }
-          ]
+          ],
+          "quickTopics": [
+            "wealth",
+            "family"
+          ],
+          "autoMeasure": {
+            "status": "auto",
+            "skipWhenMeasured": true
+          },
+          "noviceQuestion": {
+            "prompt": "看上眼皮到眉毛之間的距離，比較像左邊寬闊飽滿，還是右邊狹窄偏暗？",
+            "mode": "ab",
+            "refIndex": 0,
+            "choices": [
+              {
+                "key": "left",
+                "label": "像左邊（寬闊飽滿）",
+                "optionId": "property-palace-1"
+              },
+              {
+                "key": "mid",
+                "label": "兩者中間（適中）",
+                "optionId": "property-palace-2"
+              },
+              {
+                "key": "right",
+                "label": "像右邊（狹窄或凹陷）",
+                "optionId": "property-palace-3"
+              }
+            ]
+          }
         },
         {
           "id": "children-palace",
@@ -915,7 +2902,33 @@
               "topics": [
                 "family"
               ],
-              "reading": "淚堂飽滿明潤，男女宮在舊說常取子女或晚輩有親近之象。相處時可留出固定時間聽他們分享感興趣的日常。"
+              "reading": "淚堂飽滿明潤，男女宮在舊說常取子女或晚輩有親近之象。相處時可留出固定時間聽他們分享感興趣的日常。",
+              "topicReadings": {
+                "children": {
+                  "rating": "favorable",
+                  "weight": 3,
+                  "summary": "從男女宮來看，你與晚輩或子女緣分溫暖，互動親近有默契。",
+                  "advice": null
+                },
+                "love": {
+                  "rating": "favorable",
+                  "weight": 2,
+                  "summary": "從男女宮來看，你在感情中真誠溫暖，容易建立互信長久的關係。",
+                  "advice": null
+                },
+                "health": {
+                  "rating": "favorable",
+                  "weight": 2,
+                  "summary": "從男女宮來看，你的先天體質與元氣底子不錯，恢復力相對穩健。",
+                  "advice": null
+                },
+                "family": {
+                  "rating": "favorable",
+                  "weight": 2,
+                  "summary": "從男女宮來看，你的家庭根基溫暖和諧，家人之間能互相扶持。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "children-palace-2",
@@ -924,7 +2937,33 @@
               "topics": [
                 "family"
               ],
-              "reading": "淚堂平和在傳統常解作與晚輩互動平實。若彼此忙碌，可以選大家可配合的方式維持問候，慢慢培養熟悉感。"
+              "reading": "淚堂平和在傳統常解作與晚輩互動平實。若彼此忙碌，可以選大家可配合的方式維持問候，慢慢培養熟悉感。",
+              "topicReadings": {
+                "children": {
+                  "rating": "steady",
+                  "weight": 3,
+                  "summary": "從男女宮來看，你對晚輩教養態度平和，重視陪伴與自然成長。",
+                  "advice": null
+                },
+                "love": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從男女宮來看，你的感情態度踏實自然，重細水長流的陪伴。",
+                  "advice": null
+                },
+                "health": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從男女宮來看，你的精力狀態平順，維持規律生活就能保持好氣色。",
+                  "advice": null
+                },
+                "family": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從男女宮來看，你與六親關係平和，保持適當距離反而更融洽。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "children-palace-3",
@@ -933,7 +2972,33 @@
               "topics": [
                 "family"
               ],
-              "reading": "淚堂凹陷傳統常聯想到照料晚輩要費心。若同時需要兼顧工作和照顧責任，可先商量由誰分擔哪些具體事項。"
+              "reading": "淚堂凹陷傳統常聯想到照料晚輩要費心。若同時需要兼顧工作和照顧責任，可先商量由誰分擔哪些具體事項。",
+              "topicReadings": {
+                "children": {
+                  "rating": "caution",
+                  "weight": 3,
+                  "summary": "男女宮提醒你在照顧晚輩或規畫家庭時容易操心過度，負荷偏重。",
+                  "advice": "適度放手與家人分擔責任，照顧好自己的精力才能長久陪伴。"
+                },
+                "love": {
+                  "rating": "caution",
+                  "weight": 2,
+                  "summary": "男女宮提醒你在親密關係中容易敏感或溝通卡關，需要多點耐心。",
+                  "advice": "有委屈或期待時溫和直說，別悶在心裡讓小誤會累積。"
+                },
+                "health": {
+                  "rating": "caution",
+                  "weight": 2,
+                  "summary": "男女宮提醒你近期體力與作息容易受壓力影響，別忽略身體疲勞訊號。",
+                  "advice": "把睡眠與規律運動排進日常行程，定期健檢就是最好的保養。"
+                },
+                "family": {
+                  "rating": "caution",
+                  "weight": 2,
+                  "summary": "男女宮顯示你較早學會獨立，或對家務瑣事容易放在心上。",
+                  "advice": "跟家人溝通時多報喜也適度表達需求，不必把所有事都獨自扛下。"
+                }
+              }
             },
             {
               "id": "children-palace-4",
@@ -942,7 +3007,33 @@
               "topics": [
                 "family"
               ],
-              "reading": "眼下紋多或有痣，在男女宮舊說多取牽掛晚輩。可先詢問晚輩希望得到哪種幫助，讓關心能配合對方的需要。"
+              "reading": "眼下紋多或有痣，在男女宮舊說多取牽掛晚輩。可先詢問晚輩希望得到哪種幫助，讓關心能配合對方的需要。",
+              "topicReadings": {
+                "children": {
+                  "rating": "caution",
+                  "weight": 3,
+                  "summary": "男女宮提醒你在照顧晚輩或規畫家庭時容易操心過度，負荷偏重。",
+                  "advice": "適度放手與家人分擔責任，照顧好自己的精力才能長久陪伴。"
+                },
+                "love": {
+                  "rating": "caution",
+                  "weight": 2,
+                  "summary": "男女宮提醒你在親密關係中容易敏感或溝通卡關，需要多點耐心。",
+                  "advice": "有委屈或期待時溫和直說，別悶在心裡讓小誤會累積。"
+                },
+                "health": {
+                  "rating": "caution",
+                  "weight": 2,
+                  "summary": "男女宮提醒你近期體力與作息容易受壓力影響，別忽略身體疲勞訊號。",
+                  "advice": "把睡眠與規律運動排進日常行程，定期健檢就是最好的保養。"
+                },
+                "family": {
+                  "rating": "caution",
+                  "weight": 2,
+                  "summary": "男女宮顯示你較早學會獨立，或對家務瑣事容易放在心上。",
+                  "advice": "跟家人溝通時多報喜也適度表達需求，不必把所有事都獨自扛下。"
+                }
+              }
             }
           ],
           "refs": [
@@ -952,7 +3043,36 @@
               "a": "左 A：下眼瞼臥蠶飽滿平滑、明潤無雜紋",
               "b": "右 B：淚堂枯陷、眼袋鬆垂與眼下細雜紋"
             }
-          ]
+          ],
+          "quickTopics": [
+            "children"
+          ],
+          "autoMeasure": {
+            "status": "manual",
+            "skipWhenMeasured": false
+          },
+          "noviceQuestion": {
+            "prompt": "看下眼瞼（臥蠶／淚堂），比較像左邊微豐明潤，還是右邊凹陷、黑眼圈或細紋多？",
+            "mode": "ab",
+            "refIndex": 0,
+            "choices": [
+              {
+                "key": "left",
+                "label": "像左邊（微豐明潤）",
+                "optionId": "children-palace-1"
+              },
+              {
+                "key": "mid",
+                "label": "兩者中間（適中）",
+                "optionId": "children-palace-2"
+              },
+              {
+                "key": "right",
+                "label": "像右邊（凹陷或暗沉）",
+                "optionId": "children-palace-3"
+              }
+            ]
+          }
         },
         {
           "id": "helpers-palace",
@@ -969,7 +3089,27 @@
                 "family",
                 "career"
               ],
-              "reading": "地閣兩旁豐潤，古人稱奴僕宮得勢，取同伴或屬員願支持之意。現代可看自己有沒有把資訊和功勞公平地分享給夥伴。"
+              "reading": "地閣兩旁豐潤，古人稱奴僕宮得勢，取同伴或屬員願支持之意。現代可看自己有沒有把資訊和功勞公平地分享給夥伴。",
+              "topicReadings": {
+                "social": {
+                  "rating": "favorable",
+                  "weight": 3,
+                  "summary": "從奴僕宮來看，你親和力佳、容易結交志同道合的朋友與貴人。",
+                  "advice": null
+                },
+                "late_life": {
+                  "rating": "favorable",
+                  "weight": 3,
+                  "summary": "從奴僕宮來看，你的中晚年根基厚實，越往後走越能享受累積的成果。",
+                  "advice": null
+                },
+                "career": {
+                  "rating": "favorable",
+                  "weight": 2,
+                  "summary": "從奴僕宮來看，你在職場上有清晰方向與推動力，容易獲得重用。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "helpers-palace-2",
@@ -979,7 +3119,27 @@
                 "family",
                 "career"
               ],
-              "reading": "地閣兩側平和，舊說多取協力關係循序建立。接手團隊時，可以先觀察每個人習慣的分工，再談需要調整的地方。"
+              "reading": "地閣兩側平和，舊說多取協力關係循序建立。接手團隊時，可以先觀察每個人習慣的分工，再談需要調整的地方。",
+              "topicReadings": {
+                "social": {
+                  "rating": "steady",
+                  "weight": 3,
+                  "summary": "從奴僕宮來看，你的人際互動自然不浮誇，重質不重量。",
+                  "advice": null
+                },
+                "late_life": {
+                  "rating": "steady",
+                  "weight": 3,
+                  "summary": "從奴僕宮來看，你的後半生節奏安穩，生活自在有餘裕。",
+                  "advice": null
+                },
+                "career": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從奴僕宮來看，你的事業節奏穩紮穩打，靠實力一步步累積口碑。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "helpers-palace-3",
@@ -989,7 +3149,27 @@
                 "family",
                 "career"
               ],
-              "reading": "地閣兩旁收窄，傳統常以助力需慢慢培養來理解。要求別人幫忙前，可把範圍和期限說清，讓對方能自在評估。"
+              "reading": "地閣兩旁收窄，傳統常以助力需慢慢培養來理解。要求別人幫忙前，可把範圍和期限說清，讓對方能自在評估。",
+              "topicReadings": {
+                "social": {
+                  "rating": "caution",
+                  "weight": 3,
+                  "summary": "奴僕宮顯示你在人際往來中容易吃悶虧，或因太直率產生小摩擦。",
+                  "advice": "合作前先把界線與分工講清楚，多一分傾聽就能減少誤會。"
+                },
+                "late_life": {
+                  "rating": "caution",
+                  "weight": 3,
+                  "summary": "奴僕宮提醒你後半生安穩來自提早鋪路，現在的理財與健康習慣很關鍵。",
+                  "advice": "提早規劃退休財務與生活興趣，穩步累積就能越走越踏實。"
+                },
+                "career": {
+                  "rating": "caution",
+                  "weight": 2,
+                  "summary": "奴僕宮顯示職場步調較易遇到變動或獨自扛責的情況。",
+                  "advice": "遇到任務高峰時先排出優先順序，主動尋求協作分攤壓力。"
+                }
+              }
             },
             {
               "id": "helpers-palace-4",
@@ -999,7 +3179,27 @@
                 "family",
                 "career"
               ],
-              "reading": "兩頦有紋或痣時，古法常聯想協力過程多調整。遇到交接落差，可以把每一項責任寫清楚，再約時間確認進度。"
+              "reading": "兩頦有紋或痣時，古法常聯想協力過程多調整。遇到交接落差，可以把每一項責任寫清楚，再約時間確認進度。",
+              "topicReadings": {
+                "social": {
+                  "rating": "caution",
+                  "weight": 3,
+                  "summary": "奴僕宮顯示你在人際往來中容易吃悶虧，或因太直率產生小摩擦。",
+                  "advice": "合作前先把界線與分工講清楚，多一分傾聽就能減少誤會。"
+                },
+                "late_life": {
+                  "rating": "caution",
+                  "weight": 3,
+                  "summary": "奴僕宮提醒你後半生安穩來自提早鋪路，現在的理財與健康習慣很關鍵。",
+                  "advice": "提早規劃退休財務與生活興趣，穩步累積就能越走越踏實。"
+                },
+                "career": {
+                  "rating": "caution",
+                  "weight": 2,
+                  "summary": "奴僕宮顯示職場步調較易遇到變動或獨自扛責的情況。",
+                  "advice": "遇到任務高峰時先排出優先順序，主動尋求協作分攤壓力。"
+                }
+              }
             }
           ],
           "refs": [
@@ -1009,7 +3209,37 @@
               "a": "左 A：顴骨有肉相護、腮骨與地閣方圓飽滿",
               "b": "右 B：顴骨高聳無肉削瘦、下巴尖削內收"
             }
-          ]
+          ],
+          "quickTopics": [
+            "social",
+            "late_life"
+          ],
+          "autoMeasure": {
+            "status": "manual",
+            "skipWhenMeasured": false
+          },
+          "noviceQuestion": {
+            "prompt": "看下巴兩側的腮幫輪廓，比較像左邊圓潤有肉，還是右邊削瘦內收？",
+            "mode": "ab",
+            "refIndex": 0,
+            "choices": [
+              {
+                "key": "left",
+                "label": "像左邊（圓潤飽滿）",
+                "optionId": "helpers-palace-1"
+              },
+              {
+                "key": "mid",
+                "label": "兩者中間（適中）",
+                "optionId": "helpers-palace-2"
+              },
+              {
+                "key": "right",
+                "label": "像右邊（削瘦內收）",
+                "optionId": "helpers-palace-3"
+              }
+            ]
+          }
         },
         {
           "id": "partners-palace",
@@ -1025,7 +3255,21 @@
               "topics": [
                 "love"
               ],
-              "reading": "魚尾舒展明潤，舊稱妻妾宮平順，取伴侶相處和洽。現代可把焦點放在能持續的共同安排，例如週末想一起做的活動。"
+              "reading": "魚尾舒展明潤，舊稱妻妾宮平順，取伴侶相處和洽。現代可把焦點放在能持續的共同安排，例如週末想一起做的活動。",
+              "topicReadings": {
+                "love": {
+                  "rating": "favorable",
+                  "weight": 3,
+                  "summary": "從妻妾宮來看，你在感情中真誠溫暖，容易建立互信長久的關係。",
+                  "advice": null
+                },
+                "social": {
+                  "rating": "favorable",
+                  "weight": 2,
+                  "summary": "從妻妾宮來看，你親和力佳、容易結交志同道合的朋友與貴人。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "partners-palace-2",
@@ -1034,7 +3278,21 @@
               "topics": [
                 "love"
               ],
-              "reading": "眼尾平常適中，傳統多讀作情分由相處慢慢累積。可定期聊聊彼此對日常生活的感受，讓小事有及時調整的機會。"
+              "reading": "眼尾平常適中，傳統多讀作情分由相處慢慢累積。可定期聊聊彼此對日常生活的感受，讓小事有及時調整的機會。",
+              "topicReadings": {
+                "love": {
+                  "rating": "steady",
+                  "weight": 3,
+                  "summary": "從妻妾宮來看，你的感情態度踏實自然，重細水長流的陪伴。",
+                  "advice": null
+                },
+                "social": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從妻妾宮來看，你的人際互動自然不浮誇，重質不重量。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "partners-palace-3",
@@ -1043,7 +3301,21 @@
               "topics": [
                 "love"
               ],
-              "reading": "眼尾凹窄在相書常取伴侶各自忙碌、相處要磨合。若兩人步調不同，可以各列一件最希望對方配合的事，再商量界線。"
+              "reading": "眼尾凹窄在相書常取伴侶各自忙碌、相處要磨合。若兩人步調不同，可以各列一件最希望對方配合的事，再商量界線。",
+              "topicReadings": {
+                "love": {
+                  "rating": "caution",
+                  "weight": 3,
+                  "summary": "妻妾宮提醒你在親密關係中容易敏感或溝通卡關，需要多點耐心。",
+                  "advice": "有委屈或期待時溫和直說，別悶在心裡讓小誤會累積。"
+                },
+                "social": {
+                  "rating": "caution",
+                  "weight": 2,
+                  "summary": "妻妾宮顯示你在人際往來中容易吃悶虧，或因太直率產生小摩擦。",
+                  "advice": "合作前先把界線與分工講清楚，多一分傾聽就能減少誤會。"
+                }
+              }
             },
             {
               "id": "partners-palace-4",
@@ -1052,7 +3324,21 @@
               "topics": [
                 "love"
               ],
-              "reading": "魚尾紋深或有痣，舊說常取情事有掛心。遇到重複的摩擦，可挑氣氛平和的時間談具體事件，給彼此說明的機會。"
+              "reading": "魚尾紋深或有痣，舊說常取情事有掛心。遇到重複的摩擦，可挑氣氛平和的時間談具體事件，給彼此說明的機會。",
+              "topicReadings": {
+                "love": {
+                  "rating": "caution",
+                  "weight": 3,
+                  "summary": "妻妾宮提醒你在親密關係中容易敏感或溝通卡關，需要多點耐心。",
+                  "advice": "有委屈或期待時溫和直說，別悶在心裡讓小誤會累積。"
+                },
+                "social": {
+                  "rating": "caution",
+                  "weight": 2,
+                  "summary": "妻妾宮顯示你在人際往來中容易吃悶虧，或因太直率產生小摩擦。",
+                  "advice": "合作前先把界線與分工講清楚，多一分傾聽就能減少誤會。"
+                }
+              }
             }
           ],
           "refs": [
@@ -1062,7 +3348,36 @@
               "a": "左 A：田宅寬廣清亮、奸門飽滿平滑",
               "b": "右 B：眉低壓眼田宅窄、眼尾魚尾雜紋多"
             }
-          ]
+          ],
+          "quickTopics": [
+            "love"
+          ],
+          "autoMeasure": {
+            "status": "manual",
+            "skipWhenMeasured": false
+          },
+          "noviceQuestion": {
+            "prompt": "看眼尾外側到太陽穴這塊區域，比較像左邊平滿乾淨，還是右邊凹陷或雜紋多？",
+            "mode": "ab",
+            "refIndex": 0,
+            "choices": [
+              {
+                "key": "left",
+                "label": "像左邊（平滿乾淨）",
+                "optionId": "partners-palace-1"
+              },
+              {
+                "key": "mid",
+                "label": "兩者中間（適中）",
+                "optionId": "partners-palace-2"
+              },
+              {
+                "key": "right",
+                "label": "像右邊（凹陷或雜紋）",
+                "optionId": "partners-palace-3"
+              }
+            ]
+          }
         },
         {
           "id": "wellness-palace",
@@ -1078,7 +3393,27 @@
               "topics": [
                 "health"
               ],
-              "reading": "山根為疾厄宮，豐隆明潤在古法取日常元氣充足之象。可藉此留意自己有哪些能維持體力的習慣，把它們安排進生活。"
+              "reading": "山根為疾厄宮，豐隆明潤在古法取日常元氣充足之象。可藉此留意自己有哪些能維持體力的習慣，把它們安排進生活。",
+              "topicReadings": {
+                "health": {
+                  "rating": "favorable",
+                  "weight": 3,
+                  "summary": "從疾厄宮來看，你的先天體質與元氣底子不錯，恢復力相對穩健。",
+                  "advice": null
+                },
+                "career": {
+                  "rating": "favorable",
+                  "weight": 2,
+                  "summary": "從疾厄宮來看，你在職場上有清晰方向與推動力，容易獲得重用。",
+                  "advice": null
+                },
+                "personality": {
+                  "rating": "favorable",
+                  "weight": 2,
+                  "summary": "從疾厄宮來看，你自帶沉穩自信的氣場，待人接物大方得體。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "wellness-palace-2",
@@ -1087,7 +3422,27 @@
               "topics": [
                 "health"
               ],
-              "reading": "山根高低適中，在傳統以精力平穩的取象來談。可以記錄勞累與恢復情形，找出適合自己的休息間隔。"
+              "reading": "山根高低適中，在傳統以精力平穩的取象來談。可以記錄勞累與恢復情形，找出適合自己的休息間隔。",
+              "topicReadings": {
+                "health": {
+                  "rating": "steady",
+                  "weight": 3,
+                  "summary": "從疾厄宮來看，你的精力狀態平順，維持規律生活就能保持好氣色。",
+                  "advice": null
+                },
+                "career": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從疾厄宮來看，你的事業節奏穩紮穩打，靠實力一步步累積口碑。",
+                  "advice": null
+                },
+                "personality": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從疾厄宮來看，你的性格平衡務實，懂得視情況調整步調。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "wellness-palace-3",
@@ -1096,7 +3451,27 @@
               "topics": [
                 "health"
               ],
-              "reading": "山根凹陷在舊法常配精力易有起落的象。日程緊密時，可把費力的活動錯開，保留充裕的休息與用餐時間。"
+              "reading": "山根凹陷在舊法常配精力易有起落的象。日程緊密時，可把費力的活動錯開，保留充裕的休息與用餐時間。",
+              "topicReadings": {
+                "health": {
+                  "rating": "caution",
+                  "weight": 3,
+                  "summary": "疾厄宮提醒你近期體力與作息容易受壓力影響，別忽略身體疲勞訊號。",
+                  "advice": "把睡眠與規律運動排進日常行程，定期健檢就是最好的保養。"
+                },
+                "career": {
+                  "rating": "caution",
+                  "weight": 2,
+                  "summary": "疾厄宮顯示職場步調較易遇到變動或獨自扛責的情況。",
+                  "advice": "遇到任務高峰時先排出優先順序，主動尋求協作分攤壓力。"
+                },
+                "personality": {
+                  "rating": "caution",
+                  "weight": 2,
+                  "summary": "疾厄宮顯示你內心承壓時容易急躁或想太多，情緒起伏較明顯。",
+                  "advice": "做重要決定前先深呼吸沉澱五分鐘，給自己一點緩衝空間。"
+                }
+              }
             },
             {
               "id": "wellness-palace-4",
@@ -1105,7 +3480,27 @@
               "topics": [
                 "health"
               ],
-              "reading": "山根見橫紋、暗色或痣，古法多取身心勞頓。可以回顧最近的生活變化，從自己能掌握的作息安排慢慢調整。"
+              "reading": "山根見橫紋、暗色或痣，古法多取身心勞頓。可以回顧最近的生活變化，從自己能掌握的作息安排慢慢調整。",
+              "topicReadings": {
+                "health": {
+                  "rating": "caution",
+                  "weight": 3,
+                  "summary": "疾厄宮提醒你近期體力與作息容易受壓力影響，別忽略身體疲勞訊號。",
+                  "advice": "把睡眠與規律運動排進日常行程，定期健檢就是最好的保養。"
+                },
+                "career": {
+                  "rating": "caution",
+                  "weight": 2,
+                  "summary": "疾厄宮顯示職場步調較易遇到變動或獨自扛責的情況。",
+                  "advice": "遇到任務高峰時先排出優先順序，主動尋求協作分攤壓力。"
+                },
+                "personality": {
+                  "rating": "caution",
+                  "weight": 2,
+                  "summary": "疾厄宮顯示你內心承壓時容易急躁或想太多，情緒起伏較明顯。",
+                  "advice": "做重要決定前先深呼吸沉澱五分鐘，給自己一點緩衝空間。"
+                }
+              }
             }
           ],
           "refs": [
@@ -1121,7 +3516,36 @@
               "a": "左 A：全臉與印堂紅潤明淨有光澤",
               "b": "右 B：氣色蠟黃暗沉、眼下疲憊、唇色偏淡"
             }
-          ]
+          ],
+          "quickTopics": [
+            "health"
+          ],
+          "autoMeasure": {
+            "status": "manual",
+            "skipWhenMeasured": false
+          },
+          "noviceQuestion": {
+            "prompt": "看兩眼之間的鼻梁起點（山根），像左邊平順挺起，還是右邊偏低凹或有橫紋？",
+            "mode": "ab",
+            "refIndex": 0,
+            "choices": [
+              {
+                "key": "left",
+                "label": "像左邊（平順挺起）",
+                "optionId": "wellness-palace-1"
+              },
+              {
+                "key": "mid",
+                "label": "兩者中間（適中）",
+                "optionId": "wellness-palace-2"
+              },
+              {
+                "key": "right",
+                "label": "像右邊（偏低或有紋）",
+                "optionId": "wellness-palace-3"
+              }
+            ]
+          }
         },
         {
           "id": "travel-palace",
@@ -1138,7 +3562,27 @@
                 "career",
                 "family"
               ],
-              "reading": "額角豐潤，驛馬在舊說取出外易得助力。若準備到外地工作，可以先整理聯絡方式和生活動線，讓抵達後較快安頓。"
+              "reading": "額角豐潤，驛馬在舊說取出外易得助力。若準備到外地工作，可以先整理聯絡方式和生活動線，讓抵達後較快安頓。",
+              "topicReadings": {
+                "career": {
+                  "rating": "favorable",
+                  "weight": 3,
+                  "summary": "從遷移宮來看，你在職場上有清晰方向與推動力，容易獲得重用。",
+                  "advice": null
+                },
+                "social": {
+                  "rating": "favorable",
+                  "weight": 3,
+                  "summary": "從遷移宮來看，你親和力佳、容易結交志同道合的朋友與貴人。",
+                  "advice": null
+                },
+                "talent": {
+                  "rating": "favorable",
+                  "weight": 2,
+                  "summary": "從遷移宮來看，你的領悟力與吸收力強，在專業或才藝上很有亮點。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "travel-palace-2",
@@ -1148,7 +3592,27 @@
                 "career",
                 "family"
               ],
-              "reading": "額角平和，遷移宮常解作移動與安居之間有餘裕。可先試走通勤路線，再比較時間和居住成本。"
+              "reading": "額角平和，遷移宮常解作移動與安居之間有餘裕。可先試走通勤路線，再比較時間和居住成本。",
+              "topicReadings": {
+                "career": {
+                  "rating": "steady",
+                  "weight": 3,
+                  "summary": "從遷移宮來看，你的事業節奏穩紮穩打，靠實力一步步累積口碑。",
+                  "advice": null
+                },
+                "social": {
+                  "rating": "steady",
+                  "weight": 3,
+                  "summary": "從遷移宮來看，你的人際互動自然不浮誇，重質不重量。",
+                  "advice": null
+                },
+                "talent": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從遷移宮來看，你的學習節奏踏實，肯花時間鑽研就能練出真功夫。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "travel-palace-3",
@@ -1158,7 +3622,27 @@
                 "career",
                 "family"
               ],
-              "reading": "額角凹窄在傳統多取出外要先探路。安排遠行時，可以提早確認交通轉乘與備用路徑，減少臨時奔波。"
+              "reading": "額角凹窄在傳統多取出外要先探路。安排遠行時，可以提早確認交通轉乘與備用路徑，減少臨時奔波。",
+              "topicReadings": {
+                "career": {
+                  "rating": "caution",
+                  "weight": 3,
+                  "summary": "遷移宮顯示職場步調較易遇到變動或獨自扛責的情況。",
+                  "advice": "遇到任務高峰時先排出優先順序，主動尋求協作分攤壓力。"
+                },
+                "social": {
+                  "rating": "caution",
+                  "weight": 3,
+                  "summary": "遷移宮顯示你在人際往來中容易吃悶虧，或因太直率產生小摩擦。",
+                  "advice": "合作前先把界線與分工講清楚，多一分傾聽就能減少誤會。"
+                },
+                "talent": {
+                  "rating": "caution",
+                  "weight": 2,
+                  "summary": "遷移宮顯示你學習時容易分心或急於求成，需要更有系統的方法。",
+                  "advice": "一次鎖定一項核心技能做小步練習，累積成就感會進步更快。"
+                }
+              }
             },
             {
               "id": "travel-palace-4",
@@ -1168,7 +3652,27 @@
                 "career",
                 "family"
               ],
-              "reading": "額角有黯色、紋或痣，舊說聯想到行程多轉折。若要經過未去過的地方，可先保留一段緩衝時間和通訊的安排。"
+              "reading": "額角有黯色、紋或痣，舊說聯想到行程多轉折。若要經過未去過的地方，可先保留一段緩衝時間和通訊的安排。",
+              "topicReadings": {
+                "career": {
+                  "rating": "caution",
+                  "weight": 3,
+                  "summary": "遷移宮顯示職場步調較易遇到變動或獨自扛責的情況。",
+                  "advice": "遇到任務高峰時先排出優先順序，主動尋求協作分攤壓力。"
+                },
+                "social": {
+                  "rating": "caution",
+                  "weight": 3,
+                  "summary": "遷移宮顯示你在人際往來中容易吃悶虧，或因太直率產生小摩擦。",
+                  "advice": "合作前先把界線與分工講清楚，多一分傾聽就能減少誤會。"
+                },
+                "talent": {
+                  "rating": "caution",
+                  "weight": 2,
+                  "summary": "遷移宮顯示你學習時容易分心或急於求成，需要更有系統的方法。",
+                  "advice": "一次鎖定一項核心技能做小步練習，累積成就感會進步更快。"
+                }
+              }
             }
           ],
           "refs": [
@@ -1178,7 +3682,37 @@
               "a": "左 A：上停高廣豐隆、額角開闊、額中明淨無雜紋",
               "b": "右 B：髮際偏低短窄、額角內縮、額中帶橫紋"
             }
-          ]
+          ],
+          "quickTopics": [
+            "career",
+            "social"
+          ],
+          "autoMeasure": {
+            "status": "manual",
+            "skipWhenMeasured": false
+          },
+          "noviceQuestion": {
+            "prompt": "看額頭兩側上方（眉尾斜上方的額角），像左邊開闊明淨，還是右邊內縮凹陷？",
+            "mode": "ab",
+            "refIndex": 0,
+            "choices": [
+              {
+                "key": "left",
+                "label": "像左邊（開闊明淨）",
+                "optionId": "travel-palace-1"
+              },
+              {
+                "key": "mid",
+                "label": "兩者中間（適中）",
+                "optionId": "travel-palace-2"
+              },
+              {
+                "key": "right",
+                "label": "像右邊（內縮或偏暗）",
+                "optionId": "travel-palace-3"
+              }
+            ]
+          }
         },
         {
           "id": "office-palace",
@@ -1194,7 +3728,27 @@
               "topics": [
                 "career"
               ],
-              "reading": "額中明潤飽滿，官祿宮古說取職務可擔當、容易被看見。可定期整理交付成果，讓合作的人了解實際進展。"
+              "reading": "額中明潤飽滿，官祿宮古說取職務可擔當、容易被看見。可定期整理交付成果，讓合作的人了解實際進展。",
+              "topicReadings": {
+                "career": {
+                  "rating": "favorable",
+                  "weight": 3,
+                  "summary": "從官祿宮來看，你在職場上有清晰方向與推動力，容易獲得重用。",
+                  "advice": null
+                },
+                "talent": {
+                  "rating": "favorable",
+                  "weight": 3,
+                  "summary": "從官祿宮來看，你的領悟力與吸收力強，在專業或才藝上很有亮點。",
+                  "advice": null
+                },
+                "personality": {
+                  "rating": "favorable",
+                  "weight": 2,
+                  "summary": "從官祿宮來看，你自帶沉穩自信的氣場，待人接物大方得體。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "office-palace-2",
@@ -1203,7 +3757,27 @@
               "topics": [
                 "career"
               ],
-              "reading": "額中形勢平穩，傳統常讀作職業循序精進。可以挑一項現在用得到的技能，安排每週一段時間練習。"
+              "reading": "額中形勢平穩，傳統常讀作職業循序精進。可以挑一項現在用得到的技能，安排每週一段時間練習。",
+              "topicReadings": {
+                "career": {
+                  "rating": "steady",
+                  "weight": 3,
+                  "summary": "從官祿宮來看，你的事業節奏穩紮穩打，靠實力一步步累積口碑。",
+                  "advice": null
+                },
+                "talent": {
+                  "rating": "steady",
+                  "weight": 3,
+                  "summary": "從官祿宮來看，你的學習節奏踏實，肯花時間鑽研就能練出真功夫。",
+                  "advice": null
+                },
+                "personality": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從官祿宮來看，你的性格平衡務實，懂得視情況調整步調。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "office-palace-3",
@@ -1212,7 +3786,27 @@
               "topics": [
                 "career"
               ],
-              "reading": "額中偏窄或凹，官祿宮舊說常取職務需靠實績慢慢開展。可先找一件能在短期做出變化的工作，累積可核對的成果。"
+              "reading": "額中偏窄或凹，官祿宮舊說常取職務需靠實績慢慢開展。可先找一件能在短期做出變化的工作，累積可核對的成果。",
+              "topicReadings": {
+                "career": {
+                  "rating": "caution",
+                  "weight": 3,
+                  "summary": "官祿宮顯示職場步調較易遇到變動或獨自扛責的情況。",
+                  "advice": "遇到任務高峰時先排出優先順序，主動尋求協作分攤壓力。"
+                },
+                "talent": {
+                  "rating": "caution",
+                  "weight": 3,
+                  "summary": "官祿宮顯示你學習時容易分心或急於求成，需要更有系統的方法。",
+                  "advice": "一次鎖定一項核心技能做小步練習，累積成就感會進步更快。"
+                },
+                "personality": {
+                  "rating": "caution",
+                  "weight": 2,
+                  "summary": "官祿宮顯示你內心承壓時容易急躁或想太多，情緒起伏較明顯。",
+                  "advice": "做重要決定前先深呼吸沉澱五分鐘，給自己一點緩衝空間。"
+                }
+              }
             },
             {
               "id": "office-palace-4",
@@ -1221,7 +3815,27 @@
               "topics": [
                 "career"
               ],
-              "reading": "額中出現深紋或痣，傳統常配工作牽掛與反覆調整。可定期和合作方確認優先順序，把已過時的要求從清單移開。"
+              "reading": "額中出現深紋或痣，傳統常配工作牽掛與反覆調整。可定期和合作方確認優先順序，把已過時的要求從清單移開。",
+              "topicReadings": {
+                "career": {
+                  "rating": "caution",
+                  "weight": 3,
+                  "summary": "官祿宮顯示職場步調較易遇到變動或獨自扛責的情況。",
+                  "advice": "遇到任務高峰時先排出優先順序，主動尋求協作分攤壓力。"
+                },
+                "talent": {
+                  "rating": "caution",
+                  "weight": 3,
+                  "summary": "官祿宮顯示你學習時容易分心或急於求成，需要更有系統的方法。",
+                  "advice": "一次鎖定一項核心技能做小步練習，累積成就感會進步更快。"
+                },
+                "personality": {
+                  "rating": "caution",
+                  "weight": 2,
+                  "summary": "官祿宮顯示你內心承壓時容易急躁或想太多，情緒起伏較明顯。",
+                  "advice": "做重要決定前先深呼吸沉澱五分鐘，給自己一點緩衝空間。"
+                }
+              }
             }
           ],
           "refs": [
@@ -1231,7 +3845,37 @@
               "a": "左 A：上停高廣豐隆、額角開闊、額中明淨無雜紋",
               "b": "右 B：髮際偏低短窄、額角內縮、額中帶橫紋"
             }
-          ]
+          ],
+          "quickTopics": [
+            "career",
+            "talent"
+          ],
+          "autoMeasure": {
+            "status": "manual",
+            "skipWhenMeasured": false
+          },
+          "noviceQuestion": {
+            "prompt": "看額頭正中央，比較像左邊飽滿平滑，還是右邊凹陷或有明顯疤紋？",
+            "mode": "ab",
+            "refIndex": 0,
+            "choices": [
+              {
+                "key": "left",
+                "label": "像左邊（飽滿平滑）",
+                "optionId": "office-palace-1"
+              },
+              {
+                "key": "mid",
+                "label": "兩者中間（適中）",
+                "optionId": "office-palace-2"
+              },
+              {
+                "key": "right",
+                "label": "像右邊（凹陷或有紋）",
+                "optionId": "office-palace-3"
+              }
+            ]
+          }
         },
         {
           "id": "fortune-palace",
@@ -1248,7 +3892,27 @@
                 "wealth",
                 "character"
               ],
-              "reading": "天倉豐潤在傳統取日常享用充足、知足有餘。可把資源留給自己和家人真正需要、也願意持續使用的事物。"
+              "reading": "天倉豐潤在傳統取日常享用充足、知足有餘。可把資源留給自己和家人真正需要、也願意持續使用的事物。",
+              "topicReadings": {
+                "late_life": {
+                  "rating": "favorable",
+                  "weight": 3,
+                  "summary": "從福德宮來看，你的中晚年根基厚實，越往後走越能享受累積的成果。",
+                  "advice": null
+                },
+                "wealth": {
+                  "rating": "favorable",
+                  "weight": 2,
+                  "summary": "從福德宮來看，你的理財直覺與蓄財底氣不錯，資源容易越聚越穩。",
+                  "advice": null
+                },
+                "personality": {
+                  "rating": "favorable",
+                  "weight": 2,
+                  "summary": "從福德宮來看，你自帶沉穩自信的氣場，待人接物大方得體。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "fortune-palace-2",
@@ -1258,7 +3922,27 @@
                 "wealth",
                 "character"
               ],
-              "reading": "天倉平和在舊法多取心境和用度有節。可以回顧每週的日常安排，看看哪些活動實際讓自己得到休息。"
+              "reading": "天倉平和在舊法多取心境和用度有節。可以回顧每週的日常安排，看看哪些活動實際讓自己得到休息。",
+              "topicReadings": {
+                "late_life": {
+                  "rating": "steady",
+                  "weight": 3,
+                  "summary": "從福德宮來看，你的後半生節奏安穩，生活自在有餘裕。",
+                  "advice": null
+                },
+                "wealth": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從福德宮來看，你的財務屬於細水長流型，穩健規劃就能安心累積。",
+                  "advice": null
+                },
+                "personality": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從福德宮來看，你的性格平衡務實，懂得視情況調整步調。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "fortune-palace-3",
@@ -1268,7 +3952,27 @@
                 "wealth",
                 "character"
               ],
-              "reading": "天倉凹窄常被舊說用來比喻安適感得慢慢建立。若休息總被其他事情擠走，可先為一項喜愛的活動保留短時段。"
+              "reading": "天倉凹窄常被舊說用來比喻安適感得慢慢建立。若休息總被其他事情擠走，可先為一項喜愛的活動保留短時段。",
+              "topicReadings": {
+                "late_life": {
+                  "rating": "caution",
+                  "weight": 3,
+                  "summary": "福德宮提醒你後半生安穩來自提早鋪路，現在的理財與健康習慣很關鍵。",
+                  "advice": "提早規劃退休財務與生活興趣，穩步累積就能越走越踏實。"
+                },
+                "wealth": {
+                  "rating": "caution",
+                  "weight": 2,
+                  "summary": "福德宮提醒你現金流或大筆開銷容易出現波動，守財需要紀律。",
+                  "advice": "建立「先存後花」的固定儲蓄習慣，投資前先設好停損與預算。"
+                },
+                "personality": {
+                  "rating": "caution",
+                  "weight": 2,
+                  "summary": "福德宮顯示你內心承壓時容易急躁或想太多，情緒起伏較明顯。",
+                  "advice": "做重要決定前先深呼吸沉澱五分鐘，給自己一點緩衝空間。"
+                }
+              }
             },
             {
               "id": "fortune-palace-4",
@@ -1278,7 +3982,27 @@
                 "wealth",
                 "character"
               ],
-              "reading": "眉尾上方見暗紋或痣，福德宮舊說多取心中掛念仍多。可以列出反覆想到的事項，依急緩安排具體處理時間。"
+              "reading": "眉尾上方見暗紋或痣，福德宮舊說多取心中掛念仍多。可以列出反覆想到的事項，依急緩安排具體處理時間。",
+              "topicReadings": {
+                "late_life": {
+                  "rating": "caution",
+                  "weight": 3,
+                  "summary": "福德宮提醒你後半生安穩來自提早鋪路，現在的理財與健康習慣很關鍵。",
+                  "advice": "提早規劃退休財務與生活興趣，穩步累積就能越走越踏實。"
+                },
+                "wealth": {
+                  "rating": "caution",
+                  "weight": 2,
+                  "summary": "福德宮提醒你現金流或大筆開銷容易出現波動，守財需要紀律。",
+                  "advice": "建立「先存後花」的固定儲蓄習慣，投資前先設好停損與預算。"
+                },
+                "personality": {
+                  "rating": "caution",
+                  "weight": 2,
+                  "summary": "福德宮顯示你內心承壓時容易急躁或想太多，情緒起伏較明顯。",
+                  "advice": "做重要決定前先深呼吸沉澱五分鐘，給自己一點緩衝空間。"
+                }
+              }
             }
           ],
           "refs": [
@@ -1288,7 +4012,36 @@
               "a": "左 A：老來清神飽滿、地閣圓厚、氣色明潤、耳垂厚大",
               "b": "右 B：眼神疲憊渙散、面頰與天倉削瘦露骨、下巴尖縮、氣色乾枯"
             }
-          ]
+          ],
+          "quickTopics": [
+            "late_life"
+          ],
+          "autoMeasure": {
+            "status": "manual",
+            "skipWhenMeasured": false
+          },
+          "noviceQuestion": {
+            "prompt": "看眉尾上方兩側（天倉），比較像左邊微豐飽滿，還是右邊凹陷偏暗？",
+            "mode": "ab",
+            "refIndex": 0,
+            "choices": [
+              {
+                "key": "left",
+                "label": "像左邊（微豐飽滿）",
+                "optionId": "fortune-palace-1"
+              },
+              {
+                "key": "mid",
+                "label": "兩者中間（適中）",
+                "optionId": "fortune-palace-2"
+              },
+              {
+                "key": "right",
+                "label": "像右邊（凹陷或偏暗）",
+                "optionId": "fortune-palace-3"
+              }
+            ]
+          }
         },
         {
           "id": "parents-palace",
@@ -1304,7 +4057,27 @@
               "topics": [
                 "family"
               ],
-              "reading": "日月角豐而明潤，父母宮傳統取有長輩照應之意。若感念親人曾給的支持，可用平常熟悉的方式表達感謝。"
+              "reading": "日月角豐而明潤，父母宮傳統取有長輩照應之意。若感念親人曾給的支持，可用平常熟悉的方式表達感謝。",
+              "topicReadings": {
+                "family": {
+                  "rating": "favorable",
+                  "weight": 3,
+                  "summary": "從父母宮來看，你的家庭根基溫暖和諧，家人之間能互相扶持。",
+                  "advice": null
+                },
+                "talent": {
+                  "rating": "favorable",
+                  "weight": 2,
+                  "summary": "從父母宮來看，你的領悟力與吸收力強，在專業或才藝上很有亮點。",
+                  "advice": null
+                },
+                "late_life": {
+                  "rating": "favorable",
+                  "weight": 2,
+                  "summary": "從父母宮來看，你的中晚年根基厚實，越往後走越能享受累積的成果。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "parents-palace-2",
@@ -1313,7 +4086,27 @@
               "topics": [
                 "family"
               ],
-              "reading": "日月角平和，常以與長輩來往朴實解讀。要安排探望或照應，可以先問對方最想要的時間和方式。"
+              "reading": "日月角平和，常以與長輩來往朴實解讀。要安排探望或照應，可以先問對方最想要的時間和方式。",
+              "topicReadings": {
+                "family": {
+                  "rating": "steady",
+                  "weight": 3,
+                  "summary": "從父母宮來看，你與六親關係平和，保持適當距離反而更融洽。",
+                  "advice": null
+                },
+                "talent": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從父母宮來看，你的學習節奏踏實，肯花時間鑽研就能練出真功夫。",
+                  "advice": null
+                },
+                "late_life": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從父母宮來看，你的後半生節奏安穩，生活自在有餘裕。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "parents-palace-3",
@@ -1322,7 +4115,27 @@
               "topics": [
                 "family"
               ],
-              "reading": "日月角凹窄，舊法多取長輩與自己各有生活、助力要另尋。若有照顧需求，可以把可支援的親友與資源先記下。"
+              "reading": "日月角凹窄，舊法多取長輩與自己各有生活、助力要另尋。若有照顧需求，可以把可支援的親友與資源先記下。",
+              "topicReadings": {
+                "family": {
+                  "rating": "caution",
+                  "weight": 3,
+                  "summary": "父母宮顯示你較早學會獨立，或對家務瑣事容易放在心上。",
+                  "advice": "跟家人溝通時多報喜也適度表達需求，不必把所有事都獨自扛下。"
+                },
+                "talent": {
+                  "rating": "caution",
+                  "weight": 2,
+                  "summary": "父母宮顯示你學習時容易分心或急於求成，需要更有系統的方法。",
+                  "advice": "一次鎖定一項核心技能做小步練習，累積成就感會進步更快。"
+                },
+                "late_life": {
+                  "rating": "caution",
+                  "weight": 2,
+                  "summary": "父母宮提醒你後半生安穩來自提早鋪路，現在的理財與健康習慣很關鍵。",
+                  "advice": "提早規劃退休財務與生活興趣，穩步累積就能越走越踏實。"
+                }
+              }
             },
             {
               "id": "parents-palace-4",
@@ -1331,7 +4144,27 @@
               "topics": [
                 "family"
               ],
-              "reading": "日月角見暗色或紋痣，父母宮舊說多取容易為長輩掛心。可透過日常聯絡了解實際需要，再商量家人怎麼分工。"
+              "reading": "日月角見暗色或紋痣，父母宮舊說多取容易為長輩掛心。可透過日常聯絡了解實際需要，再商量家人怎麼分工。",
+              "topicReadings": {
+                "family": {
+                  "rating": "caution",
+                  "weight": 3,
+                  "summary": "父母宮顯示你較早學會獨立，或對家務瑣事容易放在心上。",
+                  "advice": "跟家人溝通時多報喜也適度表達需求，不必把所有事都獨自扛下。"
+                },
+                "talent": {
+                  "rating": "caution",
+                  "weight": 2,
+                  "summary": "父母宮顯示你學習時容易分心或急於求成，需要更有系統的方法。",
+                  "advice": "一次鎖定一項核心技能做小步練習，累積成就感會進步更快。"
+                },
+                "late_life": {
+                  "rating": "caution",
+                  "weight": 2,
+                  "summary": "父母宮提醒你後半生安穩來自提早鋪路，現在的理財與健康習慣很關鍵。",
+                  "advice": "提早規劃退休財務與生活興趣，穩步累積就能越走越踏實。"
+                }
+              }
             }
           ],
           "refs": [
@@ -1341,7 +4174,36 @@
               "a": "左 A：上停高廣豐隆、額角開闊、額中明淨無雜紋",
               "b": "右 B：髮際偏低短窄、額角內縮、額中帶橫紋"
             }
-          ]
+          ],
+          "quickTopics": [
+            "family"
+          ],
+          "autoMeasure": {
+            "status": "manual",
+            "skipWhenMeasured": false
+          },
+          "noviceQuestion": {
+            "prompt": "看前額左右微隆的位置（日月角），像左邊平滿對稱，還是右邊扁平或有疤紋？",
+            "mode": "ab",
+            "refIndex": 0,
+            "choices": [
+              {
+                "key": "left",
+                "label": "像左邊（平滿對稱）",
+                "optionId": "parents-palace-1"
+              },
+              {
+                "key": "mid",
+                "label": "兩者中間（適中）",
+                "optionId": "parents-palace-2"
+              },
+              {
+                "key": "right",
+                "label": "像右邊（扁平或有紋）",
+                "optionId": "parents-palace-3"
+              }
+            ]
+          }
         }
       ]
     },
@@ -1365,7 +4227,27 @@
                 "career",
                 "family"
               ],
-              "reading": "印堂痣在舊說因處命宮而主心事容易聚在一處，也有善痣主聰敏的說法。遇煩瑣事務可先處理能立刻完成的一件。"
+              "reading": "印堂痣在舊說因處命宮而主心事容易聚在一處，也有善痣主聰敏的說法。遇煩瑣事務可先處理能立刻完成的一件。",
+              "topicReadings": {
+                "career": {
+                  "rating": "steady",
+                  "weight": 1,
+                  "summary": "從額眉痣來看，你的事業節奏穩紮穩打，靠實力一步步累積口碑。",
+                  "advice": null
+                },
+                "family": {
+                  "rating": "steady",
+                  "weight": 1,
+                  "summary": "從額眉痣來看，你與六親關係平和，保持適當距離反而更融洽。",
+                  "advice": null
+                },
+                "talent": {
+                  "rating": "steady",
+                  "weight": 1,
+                  "summary": "從額眉痣來看，你的學習節奏踏實，肯花時間鑽研就能練出真功夫。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "guanlu",
@@ -1375,7 +4257,27 @@
                 "career",
                 "family"
               ],
-              "reading": "額中在官祿宮，痣相多從職志和長輩期許來談。若兩者不同，可以說明工作選擇的理由與要投入的時間。"
+              "reading": "額中在官祿宮，痣相多從職志和長輩期許來談。若兩者不同，可以說明工作選擇的理由與要投入的時間。",
+              "topicReadings": {
+                "career": {
+                  "rating": "steady",
+                  "weight": 1,
+                  "summary": "從額眉痣來看，你的事業節奏穩紮穩打，靠實力一步步累積口碑。",
+                  "advice": null
+                },
+                "family": {
+                  "rating": "steady",
+                  "weight": 1,
+                  "summary": "從額眉痣來看，你與六親關係平和，保持適當距離反而更融洽。",
+                  "advice": null
+                },
+                "talent": {
+                  "rating": "steady",
+                  "weight": 1,
+                  "summary": "從額眉痣來看，你的學習節奏踏實，肯花時間鑽研就能練出真功夫。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "brow",
@@ -1385,7 +4287,27 @@
                 "career",
                 "family"
               ],
-              "reading": "眉中痣若隱於眉內，傳統稱「草裡藏珠」，取才智或可用資源藏在平常之意。可把擅長的事情做成實際成果來分享。"
+              "reading": "眉中痣若隱於眉內，傳統稱「草裡藏珠」，取才智或可用資源藏在平常之意。可把擅長的事情做成實際成果來分享。",
+              "topicReadings": {
+                "career": {
+                  "rating": "favorable",
+                  "weight": 1,
+                  "summary": "從額眉痣來看，你在職場上有清晰方向與推動力，容易獲得重用。",
+                  "advice": null
+                },
+                "family": {
+                  "rating": "favorable",
+                  "weight": 1,
+                  "summary": "從額眉痣來看，你的家庭根基溫暖和諧，家人之間能互相扶持。",
+                  "advice": null
+                },
+                "talent": {
+                  "rating": "favorable",
+                  "weight": 1,
+                  "summary": "從額眉痣來看，你的領悟力與吸收力強，在專業或才藝上很有亮點。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "browtail",
@@ -1395,7 +4317,27 @@
                 "career",
                 "family"
               ],
-              "reading": "眉尾配兄弟人際，痣相常取有情分也各有去處。想維護舊朋友的來往，可以先約一件雙方時間都能負擔的小事。"
+              "reading": "眉尾配兄弟人際，痣相常取有情分也各有去處。想維護舊朋友的來往，可以先約一件雙方時間都能負擔的小事。",
+              "topicReadings": {
+                "career": {
+                  "rating": "steady",
+                  "weight": 1,
+                  "summary": "從額眉痣來看，你的事業節奏穩紮穩打，靠實力一步步累積口碑。",
+                  "advice": null
+                },
+                "family": {
+                  "rating": "steady",
+                  "weight": 1,
+                  "summary": "從額眉痣來看，你與六親關係平和，保持適當距離反而更融洽。",
+                  "advice": null
+                },
+                "talent": {
+                  "rating": "steady",
+                  "weight": 1,
+                  "summary": "從額眉痣來看，你的學習節奏踏實，肯花時間鑽研就能練出真功夫。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "hairline",
@@ -1405,7 +4347,27 @@
                 "career",
                 "family"
               ],
-              "reading": "髮際牽涉早年與出入環境，善痣古說有藏福之象。可回頭看看成長過程中自在的環境，找出能延續到現在的習慣。"
+              "reading": "髮際牽涉早年與出入環境，善痣古說有藏福之象。可回頭看看成長過程中自在的環境，找出能延續到現在的習慣。",
+              "topicReadings": {
+                "career": {
+                  "rating": "steady",
+                  "weight": 1,
+                  "summary": "從額眉痣來看，你的事業節奏穩紮穩打，靠實力一步步累積口碑。",
+                  "advice": null
+                },
+                "family": {
+                  "rating": "steady",
+                  "weight": 1,
+                  "summary": "從額眉痣來看，你與六親關係平和，保持適當距離反而更融洽。",
+                  "advice": null
+                },
+                "talent": {
+                  "rating": "steady",
+                  "weight": 1,
+                  "summary": "從額眉痣來看，你的學習節奏踏實，肯花時間鑽研就能練出真功夫。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "temple",
@@ -1415,7 +4377,27 @@
                 "career",
                 "family"
               ],
-              "reading": "額角為驛馬，舊法常以痣取出入機會多、外地經驗豐富。出發前可先把必要證件與聯絡資料集中，讓行程更從容。"
+              "reading": "額角為驛馬，舊法常以痣取出入機會多、外地經驗豐富。出發前可先把必要證件與聯絡資料集中，讓行程更從容。",
+              "topicReadings": {
+                "career": {
+                  "rating": "steady",
+                  "weight": 1,
+                  "summary": "從額眉痣來看，你的事業節奏穩紮穩打，靠實力一步步累積口碑。",
+                  "advice": null
+                },
+                "family": {
+                  "rating": "steady",
+                  "weight": 1,
+                  "summary": "從額眉痣來看，你與六親關係平和，保持適當距離反而更融洽。",
+                  "advice": null
+                },
+                "talent": {
+                  "rating": "steady",
+                  "weight": 1,
+                  "summary": "從額眉痣來看，你的學習節奏踏實，肯花時間鑽研就能練出真功夫。",
+                  "advice": null
+                }
+              }
             }
           ],
           "refs": [
@@ -1425,7 +4407,49 @@
               "a": "左 A：善痣（黑亮如漆、圓潤清晰、微凸立體）",
               "b": "右 B：惡痣（灰褐暗淡、扁平無光、邊界模糊不規則）"
             }
-          ]
+          ],
+          "quickTopics": [],
+          "autoMeasure": {
+            "status": "manual",
+            "skipWhenMeasured": false
+          },
+          "noviceQuestion": {
+            "prompt": "額頭或眉毛附近有明顯的痣嗎？（可複選，沒有就直接跳過）",
+            "mode": "multi",
+            "refIndex": 0,
+            "choices": [
+              {
+                "key": "opt1",
+                "label": "印堂",
+                "optionId": "yintang"
+              },
+              {
+                "key": "opt2",
+                "label": "額中",
+                "optionId": "guanlu"
+              },
+              {
+                "key": "opt3",
+                "label": "眉中（草裡藏珠）",
+                "optionId": "brow"
+              },
+              {
+                "key": "opt4",
+                "label": "眉尾",
+                "optionId": "browtail"
+              },
+              {
+                "key": "opt5",
+                "label": "髮際",
+                "optionId": "hairline"
+              },
+              {
+                "key": "opt6",
+                "label": "額角",
+                "optionId": "temple"
+              }
+            ]
+          }
         },
         {
           "id": "eyes",
@@ -1442,7 +4466,27 @@
                 "love",
                 "family"
               ],
-              "reading": "魚尾痣在舊說常連伴侶互動與牽掛，位置靠近妻妾宮。相處時可以把真正困擾自己的事情說具體，方便一起協調。"
+              "reading": "魚尾痣在舊說常連伴侶互動與牽掛，位置靠近妻妾宮。相處時可以把真正困擾自己的事情說具體，方便一起協調。",
+              "topicReadings": {
+                "love": {
+                  "rating": "steady",
+                  "weight": 1,
+                  "summary": "從眼周與顴部痣來看，你的感情態度踏實自然，重細水長流的陪伴。",
+                  "advice": null
+                },
+                "children": {
+                  "rating": "steady",
+                  "weight": 1,
+                  "summary": "從眼周與顴部痣來看，你對晚輩教養態度平和，重視陪伴與自然成長。",
+                  "advice": null
+                },
+                "social": {
+                  "rating": "steady",
+                  "weight": 1,
+                  "summary": "從眼周與顴部痣來看，你的人際互動自然不浮誇，重質不重量。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "leitang",
@@ -1452,7 +4496,27 @@
                 "love",
                 "family"
               ],
-              "reading": "淚堂痣俗稱淚痣，舊說多配感情細膩、掛念親人或晚輩。想關心一個人時，可以先問候近況，依對方意願提供協助。"
+              "reading": "淚堂痣俗稱淚痣，舊說多配感情細膩、掛念親人或晚輩。想關心一個人時，可以先問候近況，依對方意願提供協助。",
+              "topicReadings": {
+                "love": {
+                  "rating": "steady",
+                  "weight": 1,
+                  "summary": "從眼周與顴部痣來看，你的感情態度踏實自然，重細水長流的陪伴。",
+                  "advice": null
+                },
+                "children": {
+                  "rating": "steady",
+                  "weight": 1,
+                  "summary": "從眼周與顴部痣來看，你對晚輩教養態度平和，重視陪伴與自然成長。",
+                  "advice": null
+                },
+                "social": {
+                  "rating": "steady",
+                  "weight": 1,
+                  "summary": "從眼周與顴部痣來看，你的人際互動自然不浮誇，重質不重量。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "cheekbone",
@@ -1462,7 +4526,27 @@
                 "love",
                 "family"
               ],
-              "reading": "顴為權柄之象，顴痣在古法多與在人群中的主導或牽制同看。協調工作時可以把權責分得清楚，讓別人也有參與的空間。"
+              "reading": "顴為權柄之象，顴痣在古法多與在人群中的主導或牽制同看。協調工作時可以把權責分得清楚，讓別人也有參與的空間。",
+              "topicReadings": {
+                "love": {
+                  "rating": "steady",
+                  "weight": 1,
+                  "summary": "從眼周與顴部痣來看，你的感情態度踏實自然，重細水長流的陪伴。",
+                  "advice": null
+                },
+                "children": {
+                  "rating": "steady",
+                  "weight": 1,
+                  "summary": "從眼周與顴部痣來看，你對晚輩教養態度平和，重視陪伴與自然成長。",
+                  "advice": null
+                },
+                "social": {
+                  "rating": "steady",
+                  "weight": 1,
+                  "summary": "從眼周與顴部痣來看，你的人際互動自然不浮誇，重質不重量。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "inner-eye",
@@ -1472,7 +4556,27 @@
                 "love",
                 "family"
               ],
-              "reading": "眼頭痣靠近山根，在部分相法用來談親近關係中的牽掛。彼此有疑問時，可以找個能安心對話的時段把原因說清楚。"
+              "reading": "眼頭痣靠近山根，在部分相法用來談親近關係中的牽掛。彼此有疑問時，可以找個能安心對話的時段把原因說清楚。",
+              "topicReadings": {
+                "love": {
+                  "rating": "steady",
+                  "weight": 1,
+                  "summary": "從眼周與顴部痣來看，你的感情態度踏實自然，重細水長流的陪伴。",
+                  "advice": null
+                },
+                "children": {
+                  "rating": "steady",
+                  "weight": 1,
+                  "summary": "從眼周與顴部痣來看，你對晚輩教養態度平和，重視陪伴與自然成長。",
+                  "advice": null
+                },
+                "social": {
+                  "rating": "steady",
+                  "weight": 1,
+                  "summary": "從眼周與顴部痣來看，你的人際互動自然不浮誇，重質不重量。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "eyelid",
@@ -1482,7 +4586,27 @@
                 "love",
                 "family"
               ],
-              "reading": "上眼瞼屬田宅宮，舊書常以這裡的痣連到居所或家務變動。要調整住居時，可先問同住者最希望兼顧的條件。"
+              "reading": "上眼瞼屬田宅宮，舊書常以這裡的痣連到居所或家務變動。要調整住居時，可先問同住者最希望兼顧的條件。",
+              "topicReadings": {
+                "love": {
+                  "rating": "steady",
+                  "weight": 1,
+                  "summary": "從眼周與顴部痣來看，你的感情態度踏實自然，重細水長流的陪伴。",
+                  "advice": null
+                },
+                "children": {
+                  "rating": "steady",
+                  "weight": 1,
+                  "summary": "從眼周與顴部痣來看，你對晚輩教養態度平和，重視陪伴與自然成長。",
+                  "advice": null
+                },
+                "social": {
+                  "rating": "steady",
+                  "weight": 1,
+                  "summary": "從眼周與顴部痣來看，你的人際互動自然不浮誇，重質不重量。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "cheek",
@@ -1492,7 +4616,27 @@
                 "love",
                 "family"
               ],
-              "reading": "面頰痣在舊相法常隨顴頰一起觀，取人情往來和生活忙碌之象。聚會安排可以照顧自己與他人都能維持的頻率。"
+              "reading": "面頰痣在舊相法常隨顴頰一起觀，取人情往來和生活忙碌之象。聚會安排可以照顧自己與他人都能維持的頻率。",
+              "topicReadings": {
+                "love": {
+                  "rating": "steady",
+                  "weight": 1,
+                  "summary": "從眼周與顴部痣來看，你的感情態度踏實自然，重細水長流的陪伴。",
+                  "advice": null
+                },
+                "children": {
+                  "rating": "steady",
+                  "weight": 1,
+                  "summary": "從眼周與顴部痣來看，你對晚輩教養態度平和，重視陪伴與自然成長。",
+                  "advice": null
+                },
+                "social": {
+                  "rating": "steady",
+                  "weight": 1,
+                  "summary": "從眼周與顴部痣來看，你的人際互動自然不浮誇，重質不重量。",
+                  "advice": null
+                }
+              }
             }
           ],
           "refs": [
@@ -1502,7 +4646,49 @@
               "a": "左 A：善痣（黑亮如漆、圓潤清晰、微凸立體）",
               "b": "右 B：惡痣（灰褐暗淡、扁平無光、邊界模糊不規則）"
             }
-          ]
+          ],
+          "quickTopics": [],
+          "autoMeasure": {
+            "status": "manual",
+            "skipWhenMeasured": false
+          },
+          "noviceQuestion": {
+            "prompt": "眼尾、眼下或顴骨上有明顯的痣嗎？（可複選，沒有就直接跳過）",
+            "mode": "multi",
+            "refIndex": 0,
+            "choices": [
+              {
+                "key": "opt1",
+                "label": "眼尾",
+                "optionId": "yuwei"
+              },
+              {
+                "key": "opt2",
+                "label": "淚堂",
+                "optionId": "leitang"
+              },
+              {
+                "key": "opt3",
+                "label": "顴骨",
+                "optionId": "cheekbone"
+              },
+              {
+                "key": "opt4",
+                "label": "眼頭",
+                "optionId": "inner-eye"
+              },
+              {
+                "key": "opt5",
+                "label": "上眼瞼",
+                "optionId": "eyelid"
+              },
+              {
+                "key": "opt6",
+                "label": "面頰",
+                "optionId": "cheek"
+              }
+            ]
+          }
         },
         {
           "id": "nose-mouth",
@@ -1519,7 +4705,33 @@
                 "wealth",
                 "family"
               ],
-              "reading": "山根痣因位在疾厄宮，舊說常以奔波、體力起伏取象。可照自己實際感受規畫通勤和活動，讓累積的疲勞有時間緩解。"
+              "reading": "山根痣因位在疾厄宮，舊說常以奔波、體力起伏取象。可照自己實際感受規畫通勤和活動，讓累積的疲勞有時間緩解。",
+              "topicReadings": {
+                "wealth": {
+                  "rating": "caution",
+                  "weight": 1,
+                  "summary": "鼻口痣提醒你現金流或大筆開銷容易出現波動，守財需要紀律。",
+                  "advice": "建立「先存後花」的固定儲蓄習慣，投資前先設好停損與預算。"
+                },
+                "love": {
+                  "rating": "caution",
+                  "weight": 1,
+                  "summary": "鼻口痣提醒你在親密關係中容易敏感或溝通卡關，需要多點耐心。",
+                  "advice": "有委屈或期待時溫和直說，別悶在心裡讓小誤會累積。"
+                },
+                "health": {
+                  "rating": "caution",
+                  "weight": 1,
+                  "summary": "鼻口痣提醒你近期體力與作息容易受壓力影響，別忽略身體疲勞訊號。",
+                  "advice": "把睡眠與規律運動排進日常行程，定期健檢就是最好的保養。"
+                },
+                "children": {
+                  "rating": "caution",
+                  "weight": 1,
+                  "summary": "鼻口痣提醒你在照顧晚輩或規畫家庭時容易操心過度，負荷偏重。",
+                  "advice": "適度放手與家人分擔責任，照顧好自己的精力才能長久陪伴。"
+                }
+              }
             },
             {
               "id": "nosetip",
@@ -1529,7 +4741,33 @@
                 "wealth",
                 "family"
               ],
-              "reading": "鼻頭痣在財帛宮舊說常取錢財出入顯眼。若支出項目很多，可把每月固定費用列清，再看還有多少能彈性運用。"
+              "reading": "鼻頭痣在財帛宮舊說常取錢財出入顯眼。若支出項目很多，可把每月固定費用列清，再看還有多少能彈性運用。",
+              "topicReadings": {
+                "wealth": {
+                  "rating": "steady",
+                  "weight": 1,
+                  "summary": "從鼻口痣來看，你的財務屬於細水長流型，穩健規劃就能安心累積。",
+                  "advice": null
+                },
+                "love": {
+                  "rating": "steady",
+                  "weight": 1,
+                  "summary": "從鼻口痣來看，你的感情態度踏實自然，重細水長流的陪伴。",
+                  "advice": null
+                },
+                "health": {
+                  "rating": "steady",
+                  "weight": 1,
+                  "summary": "從鼻口痣來看，你的精力狀態平順，維持規律生活就能保持好氣色。",
+                  "advice": null
+                },
+                "children": {
+                  "rating": "steady",
+                  "weight": 1,
+                  "summary": "從鼻口痣來看，你對晚輩教養態度平和，重視陪伴與自然成長。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "nostril",
@@ -1539,7 +4777,33 @@
                 "wealth",
                 "family"
               ],
-              "reading": "鼻翼稱蘭臺、廷尉，有財庫的取象，鼻翼痣古法常連到收存方式。可檢查帳目和票據是否放在容易找到的地方。"
+              "reading": "鼻翼稱蘭臺、廷尉，有財庫的取象，鼻翼痣古法常連到收存方式。可檢查帳目和票據是否放在容易找到的地方。",
+              "topicReadings": {
+                "wealth": {
+                  "rating": "steady",
+                  "weight": 1,
+                  "summary": "從鼻口痣來看，你的財務屬於細水長流型，穩健規劃就能安心累積。",
+                  "advice": null
+                },
+                "love": {
+                  "rating": "steady",
+                  "weight": 1,
+                  "summary": "從鼻口痣來看，你的感情態度踏實自然，重細水長流的陪伴。",
+                  "advice": null
+                },
+                "health": {
+                  "rating": "steady",
+                  "weight": 1,
+                  "summary": "從鼻口痣來看，你的精力狀態平順，維持規律生活就能保持好氣色。",
+                  "advice": null
+                },
+                "children": {
+                  "rating": "steady",
+                  "weight": 1,
+                  "summary": "從鼻口痣來看，你對晚輩教養態度平和，重視陪伴與自然成長。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "philtrum",
@@ -1549,7 +4813,33 @@
                 "wealth",
                 "family"
               ],
-              "reading": "人中痣在相書多從家務、親子情分來看。家裡事情增多時，可先問清目前各人最需要的支援，再安排能接手的部分。"
+              "reading": "人中痣在相書多從家務、親子情分來看。家裡事情增多時，可先問清目前各人最需要的支援，再安排能接手的部分。",
+              "topicReadings": {
+                "wealth": {
+                  "rating": "steady",
+                  "weight": 1,
+                  "summary": "從鼻口痣來看，你的財務屬於細水長流型，穩健規劃就能安心累積。",
+                  "advice": null
+                },
+                "love": {
+                  "rating": "steady",
+                  "weight": 1,
+                  "summary": "從鼻口痣來看，你的感情態度踏實自然，重細水長流的陪伴。",
+                  "advice": null
+                },
+                "health": {
+                  "rating": "steady",
+                  "weight": 1,
+                  "summary": "從鼻口痣來看，你的精力狀態平順，維持規律生活就能保持好氣色。",
+                  "advice": null
+                },
+                "children": {
+                  "rating": "steady",
+                  "weight": 1,
+                  "summary": "從鼻口痣來看，你對晚輩教養態度平和，重視陪伴與自然成長。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "lip",
@@ -1559,7 +4849,33 @@
                 "wealth",
                 "family"
               ],
-              "reading": "唇上痣民間常稱食祿痣，取重滋味、常有飲食往來之意。可與親友挑一頓大家都方便的餐敘，享受平常的相聚。"
+              "reading": "唇上痣民間常稱食祿痣，取重滋味、常有飲食往來之意。可與親友挑一頓大家都方便的餐敘，享受平常的相聚。",
+              "topicReadings": {
+                "wealth": {
+                  "rating": "steady",
+                  "weight": 1,
+                  "summary": "從鼻口痣來看，你的財務屬於細水長流型，穩健規劃就能安心累積。",
+                  "advice": null
+                },
+                "love": {
+                  "rating": "steady",
+                  "weight": 1,
+                  "summary": "從鼻口痣來看，你的感情態度踏實自然，重細水長流的陪伴。",
+                  "advice": null
+                },
+                "health": {
+                  "rating": "steady",
+                  "weight": 1,
+                  "summary": "從鼻口痣來看，你的精力狀態平順，維持規律生活就能保持好氣色。",
+                  "advice": null
+                },
+                "children": {
+                  "rating": "steady",
+                  "weight": 1,
+                  "summary": "從鼻口痣來看，你對晚輩教養態度平和，重視陪伴與自然成長。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "mouthcorner",
@@ -1569,7 +4885,33 @@
                 "wealth",
                 "family"
               ],
-              "reading": "嘴角痣有口福與善言的傳統說法，也常一併觀察出納官。溝通有關錢或家務的事時，可以把需求說成能照做的安排。"
+              "reading": "嘴角痣有口福與善言的傳統說法，也常一併觀察出納官。溝通有關錢或家務的事時，可以把需求說成能照做的安排。",
+              "topicReadings": {
+                "wealth": {
+                  "rating": "steady",
+                  "weight": 1,
+                  "summary": "從鼻口痣來看，你的財務屬於細水長流型，穩健規劃就能安心累積。",
+                  "advice": null
+                },
+                "love": {
+                  "rating": "steady",
+                  "weight": 1,
+                  "summary": "從鼻口痣來看，你的感情態度踏實自然，重細水長流的陪伴。",
+                  "advice": null
+                },
+                "health": {
+                  "rating": "steady",
+                  "weight": 1,
+                  "summary": "從鼻口痣來看，你的精力狀態平順，維持規律生活就能保持好氣色。",
+                  "advice": null
+                },
+                "children": {
+                  "rating": "steady",
+                  "weight": 1,
+                  "summary": "從鼻口痣來看，你對晚輩教養態度平和，重視陪伴與自然成長。",
+                  "advice": null
+                }
+              }
             }
           ],
           "refs": [
@@ -1579,7 +4921,49 @@
               "a": "左 A：善痣（黑亮如漆、圓潤清晰、微凸立體）",
               "b": "右 B：惡痣（灰褐暗淡、扁平無光、邊界模糊不規則）"
             }
-          ]
+          ],
+          "quickTopics": [],
+          "autoMeasure": {
+            "status": "manual",
+            "skipWhenMeasured": false
+          },
+          "noviceQuestion": {
+            "prompt": "鼻子、人中或嘴唇周圍有明顯的痣嗎？（可複選，沒有就直接跳過）",
+            "mode": "multi",
+            "refIndex": 0,
+            "choices": [
+              {
+                "key": "opt1",
+                "label": "山根",
+                "optionId": "shangen"
+              },
+              {
+                "key": "opt2",
+                "label": "鼻頭",
+                "optionId": "nosetip"
+              },
+              {
+                "key": "opt3",
+                "label": "鼻翼",
+                "optionId": "nostril"
+              },
+              {
+                "key": "opt4",
+                "label": "人中",
+                "optionId": "philtrum"
+              },
+              {
+                "key": "opt5",
+                "label": "唇上",
+                "optionId": "lip"
+              },
+              {
+                "key": "opt6",
+                "label": "嘴角",
+                "optionId": "mouthcorner"
+              }
+            ]
+          }
         },
         {
           "id": "ear-jaw",
@@ -1596,7 +4980,27 @@
                 "family",
                 "wealth"
               ],
-              "reading": "地閣主晚年居處，下巴有明潤痣在舊說配晚景有人照應。可有意維持日常往來，讓熟悉的社交和生活安排長久延續。"
+              "reading": "地閣主晚年居處，下巴有明潤痣在舊說配晚景有人照應。可有意維持日常往來，讓熟悉的社交和生活安排長久延續。",
+              "topicReadings": {
+                "family": {
+                  "rating": "favorable",
+                  "weight": 1,
+                  "summary": "從耳與下頜痣來看，你的家庭根基溫暖和諧，家人之間能互相扶持。",
+                  "advice": null
+                },
+                "wealth": {
+                  "rating": "favorable",
+                  "weight": 1,
+                  "summary": "從耳與下頜痣來看，你的理財直覺與蓄財底氣不錯，資源容易越聚越穩。",
+                  "advice": null
+                },
+                "late_life": {
+                  "rating": "favorable",
+                  "weight": 1,
+                  "summary": "從耳與下頜痣來看，你的中晚年根基厚實，越往後走越能享受累積的成果。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "earlobe",
@@ -1606,7 +5010,27 @@
                 "family",
                 "wealth"
               ],
-              "reading": "耳垂痣若色潤，民間常以「耳珠藏福」取親緣和資源充足之意。可留意自己受惠於哪些人，找合適機會以行動回應。"
+              "reading": "耳垂痣若色潤，民間常以「耳珠藏福」取親緣和資源充足之意。可留意自己受惠於哪些人，找合適機會以行動回應。",
+              "topicReadings": {
+                "family": {
+                  "rating": "favorable",
+                  "weight": 1,
+                  "summary": "從耳與下頜痣來看，你的家庭根基溫暖和諧，家人之間能互相扶持。",
+                  "advice": null
+                },
+                "wealth": {
+                  "rating": "favorable",
+                  "weight": 1,
+                  "summary": "從耳與下頜痣來看，你的理財直覺與蓄財底氣不錯，資源容易越聚越穩。",
+                  "advice": null
+                },
+                "late_life": {
+                  "rating": "favorable",
+                  "weight": 1,
+                  "summary": "從耳與下頜痣來看，你的中晚年根基厚實，越往後走越能享受累積的成果。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "helix",
@@ -1616,7 +5040,27 @@
                 "family",
                 "wealth"
               ],
-              "reading": "耳輪取外緣守護之象，耳輪痣在舊說常配早年活動多。可整理求學或工作初期走過的地方，想想哪些經驗可再利用。"
+              "reading": "耳輪取外緣守護之象，耳輪痣在舊說常配早年活動多。可整理求學或工作初期走過的地方，想想哪些經驗可再利用。",
+              "topicReadings": {
+                "family": {
+                  "rating": "steady",
+                  "weight": 1,
+                  "summary": "從耳與下頜痣來看，你與六親關係平和，保持適當距離反而更融洽。",
+                  "advice": null
+                },
+                "wealth": {
+                  "rating": "steady",
+                  "weight": 1,
+                  "summary": "從耳與下頜痣來看，你的財務屬於細水長流型，穩健規劃就能安心累積。",
+                  "advice": null
+                },
+                "late_life": {
+                  "rating": "steady",
+                  "weight": 1,
+                  "summary": "從耳與下頜痣來看，你的後半生節奏安穩，生活自在有餘裕。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "jaw",
@@ -1626,7 +5070,27 @@
                 "family",
                 "wealth"
               ],
-              "reading": "下頜側近奴僕宮，舊法常用來談同伴互助的反覆。若需要穩定協作，可以先明定聯絡管道與分工，一段時間後一起回顧。"
+              "reading": "下頜側近奴僕宮，舊法常用來談同伴互助的反覆。若需要穩定協作，可以先明定聯絡管道與分工，一段時間後一起回顧。",
+              "topicReadings": {
+                "family": {
+                  "rating": "steady",
+                  "weight": 1,
+                  "summary": "從耳與下頜痣來看，你與六親關係平和，保持適當距離反而更融洽。",
+                  "advice": null
+                },
+                "wealth": {
+                  "rating": "steady",
+                  "weight": 1,
+                  "summary": "從耳與下頜痣來看，你的財務屬於細水長流型，穩健規劃就能安心累積。",
+                  "advice": null
+                },
+                "late_life": {
+                  "rating": "steady",
+                  "weight": 1,
+                  "summary": "從耳與下頜痣來看，你的後半生節奏安穩，生活自在有餘裕。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "tragus",
@@ -1636,7 +5100,27 @@
                 "family",
                 "wealth"
               ],
-              "reading": "耳屏屬采聽官一帶，民間有以小痣取聽聞廣、留意消息之說。遇到新消息時，可以先問清楚對方親歷的部分。"
+              "reading": "耳屏屬采聽官一帶，民間有以小痣取聽聞廣、留意消息之說。遇到新消息時，可以先問清楚對方親歷的部分。",
+              "topicReadings": {
+                "family": {
+                  "rating": "steady",
+                  "weight": 1,
+                  "summary": "從耳與下頜痣來看，你與六親關係平和，保持適當距離反而更融洽。",
+                  "advice": null
+                },
+                "wealth": {
+                  "rating": "steady",
+                  "weight": 1,
+                  "summary": "從耳與下頜痣來看，你的財務屬於細水長流型，穩健規劃就能安心累積。",
+                  "advice": null
+                },
+                "late_life": {
+                  "rating": "steady",
+                  "weight": 1,
+                  "summary": "從耳與下頜痣來看，你的後半生節奏安穩，生活自在有餘裕。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "earback",
@@ -1646,7 +5130,27 @@
                 "family",
                 "wealth"
               ],
-              "reading": "藏在耳背的痣屬隱處，民間常按隱痣取資源不顯於外之象。可盤點平日較少提及、遇事卻能幫上忙的技能和人脈。"
+              "reading": "藏在耳背的痣屬隱處，民間常按隱痣取資源不顯於外之象。可盤點平日較少提及、遇事卻能幫上忙的技能和人脈。",
+              "topicReadings": {
+                "family": {
+                  "rating": "steady",
+                  "weight": 1,
+                  "summary": "從耳與下頜痣來看，你與六親關係平和，保持適當距離反而更融洽。",
+                  "advice": null
+                },
+                "wealth": {
+                  "rating": "steady",
+                  "weight": 1,
+                  "summary": "從耳與下頜痣來看，你的財務屬於細水長流型，穩健規劃就能安心累積。",
+                  "advice": null
+                },
+                "late_life": {
+                  "rating": "steady",
+                  "weight": 1,
+                  "summary": "從耳與下頜痣來看，你的後半生節奏安穩，生活自在有餘裕。",
+                  "advice": null
+                }
+              }
             }
           ],
           "refs": [
@@ -1656,7 +5160,49 @@
               "a": "左 A：善痣（黑亮如漆、圓潤清晰、微凸立體）",
               "b": "右 B：惡痣（灰褐暗淡、扁平無光、邊界模糊不規則）"
             }
-          ]
+          ],
+          "quickTopics": [],
+          "autoMeasure": {
+            "status": "manual",
+            "skipWhenMeasured": false
+          },
+          "noviceQuestion": {
+            "prompt": "耳朵或下巴、下頜側有明顯的痣嗎？（可複選，沒有就直接跳過）",
+            "mode": "multi",
+            "refIndex": 0,
+            "choices": [
+              {
+                "key": "opt1",
+                "label": "下巴",
+                "optionId": "chin"
+              },
+              {
+                "key": "opt2",
+                "label": "耳垂",
+                "optionId": "earlobe"
+              },
+              {
+                "key": "opt3",
+                "label": "耳輪",
+                "optionId": "helix"
+              },
+              {
+                "key": "opt4",
+                "label": "下頜側",
+                "optionId": "jaw"
+              },
+              {
+                "key": "opt5",
+                "label": "耳屏",
+                "optionId": "tragus"
+              },
+              {
+                "key": "opt6",
+                "label": "耳背（圖示於耳外側）",
+                "optionId": "earback"
+              }
+            ]
+          }
         }
       ]
     }

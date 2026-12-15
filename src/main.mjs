@@ -5,15 +5,18 @@ import {
 import { applyKeystone, ensurePhotoSize, openCamera, runAutoAlign, runMeasure } from "./capture.mjs";
 
 const state = xiangfaState;
+state.appView = "home";
 const app = document.querySelector("#app");
 const render = () => {
   mountXiangfa(app, state);
-  ensurePhotoSize(state, state.domain, render);
+  ensurePhotoSize(state, "palm", render);
+  ensurePhotoSize(state, "face", render);
 };
 app.addEventListener("click", (event) => {
   const camera = event.target.closest("[data-xf-camera]");
   if (camera) {
-    openCamera(state.domain, {
+    const targetDomain = camera.dataset.nvPhotoDomain || state.domain;
+    openCamera(targetDomain, {
       hand: getPalmHand(state),
       opener: camera,
       onPhoto: (domain, url, { hand } = {}) => {
@@ -26,7 +29,8 @@ app.addEventListener("click", (event) => {
   }
   const measure = event.target.closest("[data-xf-measure]");
   if (measure) {
-    if (measure.getAttribute("aria-disabled") !== "true") runMeasure(state, state.domain, render);
+    const targetDomain = measure.dataset.nvPhotoDomain || state.domain;
+    if (measure.getAttribute("aria-disabled") !== "true") runMeasure(state, targetDomain, render);
     return;
   }
   const align = event.target.closest("[data-xf-align]");

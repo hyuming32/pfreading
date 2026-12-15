@@ -28,7 +28,27 @@
                 "character",
                 "career"
               ],
-              "reading": "相法以掌指方正、骨肉相稱為金形，取有規矩、重信用之意。遇到新工作，可把標準說清楚，再保留調整做法的空間。"
+              "reading": "相法以掌指方正、骨肉相稱為金形，取有規矩、重信用之意。遇到新工作，可把標準說清楚，再保留調整做法的空間。",
+              "topicReadings": {
+                "personality": {
+                  "rating": "favorable",
+                  "weight": 3,
+                  "summary": "從五行手型來看，你自帶沉穩自信的氣場，待人接物大方得體。",
+                  "advice": null
+                },
+                "career": {
+                  "rating": "favorable",
+                  "weight": 2,
+                  "summary": "從五行手型來看，你在職場上有清晰方向與推動力，容易獲得重用。",
+                  "advice": null
+                },
+                "talent": {
+                  "rating": "favorable",
+                  "weight": 2,
+                  "summary": "從五行手型來看，你的領悟力與吸收力強，在專業或才藝上很有亮點。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "elements-2",
@@ -38,7 +58,27 @@
                 "character",
                 "career"
               ],
-              "reading": "木形取枝幹伸展之象，傳統多讀作肯鑽研、重條理，做事講究先立根基。若常反覆推敲，可先交出一個可討論的版本。"
+              "reading": "木形取枝幹伸展之象，傳統多讀作肯鑽研、重條理，做事講究先立根基。若常反覆推敲，可先交出一個可討論的版本。",
+              "topicReadings": {
+                "personality": {
+                  "rating": "steady",
+                  "weight": 3,
+                  "summary": "從五行手型來看，你的性格平衡務實，懂得視情況調整步調。",
+                  "advice": null
+                },
+                "career": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從五行手型來看，你的事業節奏穩紮穩打，靠實力一步步累積口碑。",
+                  "advice": null
+                },
+                "talent": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從五行手型來看，你的學習節奏踏實，肯花時間鑽研就能練出真功夫。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "elements-3",
@@ -48,7 +88,27 @@
                 "character",
                 "career"
               ],
-              "reading": "水形手在五行取象中象徵應變、人情周到，常被用來形容善於察言觀色的人。合作時說清自己的界線，會更容易維持互信。"
+              "reading": "水形手在五行取象中象徵應變、人情周到，常被用來形容善於察言觀色的人。合作時說清自己的界線，會更容易維持互信。",
+              "topicReadings": {
+                "personality": {
+                  "rating": "steady",
+                  "weight": 3,
+                  "summary": "從五行手型來看，你的性格平衡務實，懂得視情況調整步調。",
+                  "advice": null
+                },
+                "career": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從五行手型來看，你的事業節奏穩紮穩打，靠實力一步步累積口碑。",
+                  "advice": null
+                },
+                "talent": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從五行手型來看，你的學習節奏踏實，肯花時間鑽研就能練出真功夫。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "elements-4",
@@ -58,7 +118,27 @@
                 "character",
                 "career"
               ],
-              "reading": "古法以火形的尖銳與紅潤配行事爽快、反應敏捷。開新局時可用這股衝勁起步，也可約定複核時間，讓同伴跟得上進度。"
+              "reading": "古法以火形的尖銳與紅潤配行事爽快、反應敏捷。開新局時可用這股衝勁起步，也可約定複核時間，讓同伴跟得上進度。",
+              "topicReadings": {
+                "personality": {
+                  "rating": "steady",
+                  "weight": 3,
+                  "summary": "從五行手型來看，你的性格平衡務實，懂得視情況調整步調。",
+                  "advice": null
+                },
+                "career": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從五行手型來看，你的事業節奏穩紮穩打，靠實力一步步累積口碑。",
+                  "advice": null
+                },
+                "talent": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從五行手型來看，你的學習節奏踏實，肯花時間鑽研就能練出真功夫。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "elements-5",
@@ -68,7 +148,27 @@
                 "character",
                 "career"
               ],
-              "reading": "厚掌短指在土形說中取敦厚、耐勞之意，擅長把眼前事務落實。若日常變化多，可從一項低成本的小試驗練習轉換做法。"
+              "reading": "厚掌短指在土形說中取敦厚、耐勞之意，擅長把眼前事務落實。若日常變化多，可從一項低成本的小試驗練習轉換做法。",
+              "topicReadings": {
+                "personality": {
+                  "rating": "favorable",
+                  "weight": 3,
+                  "summary": "從五行手型來看，你自帶沉穩自信的氣場，待人接物大方得體。",
+                  "advice": null
+                },
+                "career": {
+                  "rating": "favorable",
+                  "weight": 2,
+                  "summary": "從五行手型來看，你在職場上有清晰方向與推動力，容易獲得重用。",
+                  "advice": null
+                },
+                "talent": {
+                  "rating": "favorable",
+                  "weight": 2,
+                  "summary": "從五行手型來看，你的領悟力與吸收力強，在專業或才藝上很有亮點。",
+                  "advice": null
+                }
+              }
             }
           ],
           "refs": [
@@ -83,7 +183,46 @@
                 "⑤ 土形：寬厚粗短、掌硬實、掌長於指"
               ]
             }
-          ]
+          ],
+          "quickTopics": [
+            "personality"
+          ],
+          "autoMeasure": {
+            "status": "expandable",
+            "skipWhenMeasured": false
+          },
+          "noviceQuestion": {
+            "prompt": "把手自然張開看整體輪廓，你的手型最接近這 5 種中的哪一種？",
+            "mode": "cards",
+            "refIndex": 0,
+            "choices": [
+              {
+                "key": "opt1",
+                "label": "金形手（方掌方指、骨肉相稱）",
+                "optionId": "elements-1"
+              },
+              {
+                "key": "opt2",
+                "label": "木形手（瘦長、指節明顯）",
+                "optionId": "elements-2"
+              },
+              {
+                "key": "opt3",
+                "label": "水形手（圓潤柔軟、肉厚）",
+                "optionId": "elements-3"
+              },
+              {
+                "key": "opt4",
+                "label": "火形手（掌尖指尖、色紅潤）",
+                "optionId": "elements-4"
+              },
+              {
+                "key": "opt5",
+                "label": "土形手（厚實粗短、掌硬）",
+                "optionId": "elements-5"
+              }
+            ]
+          }
         }
       ]
     },
@@ -106,7 +245,27 @@
               "topics": [
                 "character"
               ],
-              "reading": "傳統把長指配細心與多思，常用來形容留意過程和細節的作風。工作量多時先辨別真正影響品質的細節，就容易排定先後。"
+              "reading": "傳統把長指配細心與多思，常用來形容留意過程和細節的作風。工作量多時先辨別真正影響品質的細節，就容易排定先後。",
+              "topicReadings": {
+                "personality": {
+                  "rating": "steady",
+                  "weight": 3,
+                  "summary": "從掌指比例來看，你的性格平衡務實，懂得視情況調整步調。",
+                  "advice": null
+                },
+                "talent": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從掌指比例來看，你的學習節奏踏實，肯花時間鑽研就能練出真功夫。",
+                  "advice": null
+                },
+                "career": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從掌指比例來看，你的事業節奏穩紮穩打，靠實力一步步累積口碑。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "digit-ratio-2",
@@ -115,7 +274,27 @@
               "topics": [
                 "character"
               ],
-              "reading": "掌指等長在比例說中取骨肉相稱、詳略得宜之象，可聯想到既願推敲也肯落實。合作時可先對齊目標，再一起確認步驟。"
+              "reading": "掌指等長在比例說中取骨肉相稱、詳略得宜之象，可聯想到既願推敲也肯落實。合作時可先對齊目標，再一起確認步驟。",
+              "topicReadings": {
+                "personality": {
+                  "rating": "favorable",
+                  "weight": 3,
+                  "summary": "從掌指比例來看，你自帶沉穩自信的氣場，待人接物大方得體。",
+                  "advice": null
+                },
+                "talent": {
+                  "rating": "favorable",
+                  "weight": 2,
+                  "summary": "從掌指比例來看，你的領悟力與吸收力強，在專業或才藝上很有亮點。",
+                  "advice": null
+                },
+                "career": {
+                  "rating": "favorable",
+                  "weight": 2,
+                  "summary": "從掌指比例來看，你在職場上有清晰方向與推動力，容易獲得重用。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "digit-ratio-3",
@@ -124,7 +303,27 @@
               "topics": [
                 "character"
               ],
-              "reading": "掌長指短常被解作務實，遇事偏向先做再修。開始前花一點時間說明分工和交付條件，往往能讓這種行動力更容易發揮。"
+              "reading": "掌長指短常被解作務實，遇事偏向先做再修。開始前花一點時間說明分工和交付條件，往往能讓這種行動力更容易發揮。",
+              "topicReadings": {
+                "personality": {
+                  "rating": "steady",
+                  "weight": 3,
+                  "summary": "從掌指比例來看，你的性格平衡務實，懂得視情況調整步調。",
+                  "advice": null
+                },
+                "talent": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從掌指比例來看，你的學習節奏踏實，肯花時間鑽研就能練出真功夫。",
+                  "advice": null
+                },
+                "career": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從掌指比例來看，你的事業節奏穩紮穩打，靠實力一步步累積口碑。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "digit-ratio-4",
@@ -133,7 +332,27 @@
               "topics": [
                 "character"
               ],
-              "reading": "指略短而掌形舒展，可依掌重行動、指主分辨的傳統取象，讀作重實用又肯微調。可用小批次試作累積判斷的依據。"
+              "reading": "指略短而掌形舒展，可依掌重行動、指主分辨的傳統取象，讀作重實用又肯微調。可用小批次試作累積判斷的依據。",
+              "topicReadings": {
+                "personality": {
+                  "rating": "steady",
+                  "weight": 3,
+                  "summary": "從掌指比例來看，你的性格平衡務實，懂得視情況調整步調。",
+                  "advice": null
+                },
+                "talent": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從掌指比例來看，你的學習節奏踏實，肯花時間鑽研就能練出真功夫。",
+                  "advice": null
+                },
+                "career": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從掌指比例來看，你的事業節奏穩紮穩打，靠實力一步步累積口碑。",
+                  "advice": null
+                }
+              }
             }
           ],
           "refs": [
@@ -143,7 +362,36 @@
               "a": "左 A：掌長於指（方厚短指代表）",
               "b": "右 B：指長於掌（瘦長長指代表）"
             }
-          ]
+          ],
+          "quickTopics": [
+            "personality"
+          ],
+          "autoMeasure": {
+            "status": "auto",
+            "skipWhenMeasured": true
+          },
+          "noviceQuestion": {
+            "prompt": "比較中指長度與手掌長度，你的手比較像左邊掌長短指，還是右邊修長長指？",
+            "mode": "ab",
+            "refIndex": 0,
+            "choices": [
+              {
+                "key": "left",
+                "label": "像左邊（掌長於指）",
+                "optionId": "digit-ratio-3"
+              },
+              {
+                "key": "mid",
+                "label": "兩者中間（差不多長）",
+                "optionId": "digit-ratio-2"
+              },
+              {
+                "key": "right",
+                "label": "像右邊（指長於掌）",
+                "optionId": "digit-ratio-1"
+              }
+            ]
+          }
         },
         {
           "id": "thumb-form",
@@ -159,7 +407,27 @@
               "topics": [
                 "character"
               ],
-              "reading": "拇指在西式掌相中配意志與判斷，粗壯有力多讀作遇事肯承擔。需要集體決策時，可先讓成員提出疑慮，再由自己做取捨。"
+              "reading": "拇指在西式掌相中配意志與判斷，粗壯有力多讀作遇事肯承擔。需要集體決策時，可先讓成員提出疑慮，再由自己做取捨。",
+              "topicReadings": {
+                "personality": {
+                  "rating": "favorable",
+                  "weight": 3,
+                  "summary": "從拇指來看，你自帶沉穩自信的氣場，待人接物大方得體。",
+                  "advice": null
+                },
+                "career": {
+                  "rating": "favorable",
+                  "weight": 2,
+                  "summary": "從拇指來看，你在職場上有清晰方向與推動力，容易獲得重用。",
+                  "advice": null
+                },
+                "wealth": {
+                  "rating": "favorable",
+                  "weight": 2,
+                  "summary": "從拇指來看，你的理財直覺與蓄財底氣不錯，資源容易越聚越穩。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "thumb-form-2",
@@ -168,7 +436,27 @@
               "topics": [
                 "character"
               ],
-              "reading": "拇指細長有以理服人、善思量的傳統解讀。討論時可把心中的判斷依據拆成幾條，讓別人知道如何一起補足資訊。"
+              "reading": "拇指細長有以理服人、善思量的傳統解讀。討論時可把心中的判斷依據拆成幾條，讓別人知道如何一起補足資訊。",
+              "topicReadings": {
+                "personality": {
+                  "rating": "steady",
+                  "weight": 3,
+                  "summary": "從拇指來看，你的性格平衡務實，懂得視情況調整步調。",
+                  "advice": null
+                },
+                "career": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從拇指來看，你的事業節奏穩紮穩打，靠實力一步步累積口碑。",
+                  "advice": null
+                },
+                "wealth": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從拇指來看，你的財務屬於細水長流型，穩健規劃就能安心累積。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "thumb-form-3",
@@ -177,7 +465,27 @@
               "topics": [
                 "character"
               ],
-              "reading": "伸展時拇指可自然後彎，常被掌相說成好商量、適應性強。工作或約會先說出自己的偏好，兩方都比較容易安排。"
+              "reading": "伸展時拇指可自然後彎，常被掌相說成好商量、適應性強。工作或約會先說出自己的偏好，兩方都比較容易安排。",
+              "topicReadings": {
+                "personality": {
+                  "rating": "steady",
+                  "weight": 3,
+                  "summary": "從拇指來看，你的性格平衡務實，懂得視情況調整步調。",
+                  "advice": null
+                },
+                "career": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從拇指來看，你的事業節奏穩紮穩打，靠實力一步步累積口碑。",
+                  "advice": null
+                },
+                "wealth": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從拇指來看，你的財務屬於細水長流型，穩健規劃就能安心累積。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "thumb-form-4",
@@ -186,7 +494,27 @@
               "topics": [
                 "character"
               ],
-              "reading": "拇指挺直在掌相裡多配堅持原則，過度用力時容易僵持。遇到不同意見，可先區分必守的底線與能調整的做法。"
+              "reading": "拇指挺直在掌相裡多配堅持原則，過度用力時容易僵持。遇到不同意見，可先區分必守的底線與能調整的做法。",
+              "topicReadings": {
+                "personality": {
+                  "rating": "caution",
+                  "weight": 3,
+                  "summary": "拇指顯示你內心承壓時容易急躁或想太多，情緒起伏較明顯。",
+                  "advice": "做重要決定前先深呼吸沉澱五分鐘，給自己一點緩衝空間。"
+                },
+                "career": {
+                  "rating": "caution",
+                  "weight": 2,
+                  "summary": "拇指顯示職場步調較易遇到變動或獨自扛責的情況。",
+                  "advice": "遇到任務高峰時先排出優先順序，主動尋求協作分攤壓力。"
+                },
+                "wealth": {
+                  "rating": "caution",
+                  "weight": 2,
+                  "summary": "拇指提醒你現金流或大筆開銷容易出現波動，守財需要紀律。",
+                  "advice": "建立「先存後花」的固定儲蓄習慣，投資前先設好停損與預算。"
+                }
+              }
             }
           ],
           "refs": [
@@ -196,7 +524,36 @@
               "a": "左 A：拇指粗壯有力、關節直挺不後彎",
               "b": "右 B：拇指細長、關節柔軟明顯後彎"
             }
-          ]
+          ],
+          "quickTopics": [
+            "personality"
+          ],
+          "autoMeasure": {
+            "status": "expandable",
+            "skipWhenMeasured": false
+          },
+          "noviceQuestion": {
+            "prompt": "看你的大拇指，比較像左邊粗壯有力偏直，還是右邊細長、能往後彎？",
+            "mode": "ab",
+            "refIndex": 0,
+            "choices": [
+              {
+                "key": "left",
+                "label": "像左邊（粗壯有力）",
+                "optionId": "thumb-form-1"
+              },
+              {
+                "key": "mid",
+                "label": "兩者中間（細長適中）",
+                "optionId": "thumb-form-2"
+              },
+              {
+                "key": "right",
+                "label": "像右邊（柔軟後彎）",
+                "optionId": "thumb-form-3"
+              }
+            ]
+          }
         },
         {
           "id": "index-ring",
@@ -213,7 +570,27 @@
                 "career",
                 "character"
               ],
-              "reading": "食指配木星，長於無名指常被讀作重擔當、有帶頭意願。想主導一項事務時，先問清成員所需資源，比直接催進度有效。"
+              "reading": "食指配木星，長於無名指常被讀作重擔當、有帶頭意願。想主導一項事務時，先問清成員所需資源，比直接催進度有效。",
+              "topicReadings": {
+                "career": {
+                  "rating": "favorable",
+                  "weight": 3,
+                  "summary": "領導企圖心強、有主見，適合帶團隊或獨立負責專案。",
+                  "advice": null
+                },
+                "personality": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "自信果斷、責任感強，凡事喜歡掌握主導權。",
+                  "advice": null
+                },
+                "talent": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從食指與無名指比較來看，你的學習節奏踏實，肯花時間鑽研就能練出真功夫。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "index-ring-2",
@@ -223,7 +600,27 @@
                 "career",
                 "character"
               ],
-              "reading": "木星指與太陽指齊長，傳統取主事意願與表現欲平衡之象。在團隊裡可試著在提出方向之後，也為其他人留出發揮機會。"
+              "reading": "木星指與太陽指齊長，傳統取主事意願與表現欲平衡之象。在團隊裡可試著在提出方向之後，也為其他人留出發揮機會。",
+              "topicReadings": {
+                "career": {
+                  "rating": "favorable",
+                  "weight": 3,
+                  "summary": "從食指與無名指比較來看，你在職場上有清晰方向與推動力，容易獲得重用。",
+                  "advice": null
+                },
+                "personality": {
+                  "rating": "favorable",
+                  "weight": 2,
+                  "summary": "從食指與無名指比較來看，你自帶沉穩自信的氣場，待人接物大方得體。",
+                  "advice": null
+                },
+                "talent": {
+                  "rating": "favorable",
+                  "weight": 2,
+                  "summary": "從食指與無名指比較來看，你的領悟力與吸收力強，在專業或才藝上很有亮點。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "index-ring-3",
@@ -233,7 +630,27 @@
                 "career",
                 "character"
               ],
-              "reading": "太陽指較長在掌相說中偏向表現、審美與好嘗試。遇到令人興奮的機會，可先界定可承擔的成本，再決定投入多少。"
+              "reading": "太陽指較長在掌相說中偏向表現、審美與好嘗試。遇到令人興奮的機會，可先界定可承擔的成本，再決定投入多少。",
+              "topicReadings": {
+                "career": {
+                  "rating": "steady",
+                  "weight": 3,
+                  "summary": "敢於冒險嘗試新機會，適合彈性高、能發揮專長的舞台。",
+                  "advice": null
+                },
+                "personality": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從食指與無名指比較來看，你的性格平衡務實，懂得視情況調整步調。",
+                  "advice": null
+                },
+                "talent": {
+                  "rating": "favorable",
+                  "weight": 2,
+                  "summary": "美感直覺與舞台表現力佳，擅長在創意或專業中展現魅力。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "index-ring-4",
@@ -243,7 +660,27 @@
                 "career",
                 "character"
               ],
-              "reading": "相法看指長也兼看指根與指勢。兩指只差少許，可將木星主擔當、太陽主展現一起參照，從實際做事方式比較兩者。"
+              "reading": "相法看指長也兼看指根與指勢。兩指只差少許，可將木星主擔當、太陽主展現一起參照，從實際做事方式比較兩者。",
+              "topicReadings": {
+                "career": {
+                  "rating": "steady",
+                  "weight": 3,
+                  "summary": "從食指與無名指比較來看，你的事業節奏穩紮穩打，靠實力一步步累積口碑。",
+                  "advice": null
+                },
+                "personality": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從食指與無名指比較來看，你的性格平衡務實，懂得視情況調整步調。",
+                  "advice": null
+                },
+                "talent": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從食指與無名指比較來看，你的學習節奏踏實，肯花時間鑽研就能練出真功夫。",
+                  "advice": null
+                }
+              }
             }
           ],
           "refs": [
@@ -253,7 +690,36 @@
               "a": "左 A：食指明顯長於無名指",
               "b": "右 B：無名指明顯長於食指"
             }
-          ]
+          ],
+          "quickTopics": [
+            "career"
+          ],
+          "autoMeasure": {
+            "status": "auto",
+            "skipWhenMeasured": true
+          },
+          "noviceQuestion": {
+            "prompt": "手指自然併攏伸直，你的食指和無名指誰比較長？",
+            "mode": "ab",
+            "refIndex": 0,
+            "choices": [
+              {
+                "key": "left",
+                "label": "像左邊（食指較長）",
+                "optionId": "index-ring-1"
+              },
+              {
+                "key": "mid",
+                "label": "兩者中間（差不多長）",
+                "optionId": "index-ring-2"
+              },
+              {
+                "key": "right",
+                "label": "像右邊（無名指較長）",
+                "optionId": "index-ring-3"
+              }
+            ]
+          }
         },
         {
           "id": "digit-gaps",
@@ -270,7 +736,21 @@
                 "wealth",
                 "character"
               ],
-              "reading": "相書常以指密取守財之象，現代可讀作重收支規畫和留餘裕。用簡單的記帳方式回顧支出，可以看見實際的累積情形。"
+              "reading": "相書常以指密取守財之象，現代可讀作重收支規畫和留餘裕。用簡單的記帳方式回顧支出，可以看見實際的累積情形。",
+              "topicReadings": {
+                "wealth": {
+                  "rating": "favorable",
+                  "weight": 3,
+                  "summary": "從指縫來看，你的理財直覺與蓄財底氣不錯，資源容易越聚越穩。",
+                  "advice": null
+                },
+                "personality": {
+                  "rating": "favorable",
+                  "weight": 2,
+                  "summary": "從指縫來看，你自帶沉穩自信的氣場，待人接物大方得體。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "digit-gaps-2",
@@ -280,7 +760,21 @@
                 "wealth",
                 "character"
               ],
-              "reading": "掌相有所謂指縫漏財，常用來形容花用爽快。可先留固定緊急預備金，再安排日常交際與興趣的預算，花用時會更從容。"
+              "reading": "掌相有所謂指縫漏財，常用來形容花用爽快。可先留固定緊急預備金，再安排日常交際與興趣的預算，花用時會更從容。",
+              "topicReadings": {
+                "wealth": {
+                  "rating": "caution",
+                  "weight": 3,
+                  "summary": "金錢觀偏瀟灑，容易有臨時開銷或人情支出。",
+                  "advice": "採「先存後花」分帳法，大筆消費前先放購物車冷靜一天。"
+                },
+                "personality": {
+                  "rating": "favorable",
+                  "weight": 2,
+                  "summary": "心胸開闊、不拘小節，喜歡自由彈性的生活方式。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "digit-gaps-3",
@@ -290,7 +784,21 @@
                 "wealth",
                 "character"
               ],
-              "reading": "食指配木星，食指旁獨有縫隙可按指勢取象，偏向自主安排資源。和別人共用經費之前，宜先說好各自可決定的範圍。"
+              "reading": "食指配木星，食指旁獨有縫隙可按指勢取象，偏向自主安排資源。和別人共用經費之前，宜先說好各自可決定的範圍。",
+              "topicReadings": {
+                "wealth": {
+                  "rating": "steady",
+                  "weight": 3,
+                  "summary": "從指縫來看，你的財務屬於細水長流型，穩健規劃就能安心累積。",
+                  "advice": null
+                },
+                "personality": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從指縫來看，你的性格平衡務實，懂得視情況調整步調。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "digit-gaps-4",
@@ -300,7 +808,21 @@
                 "wealth",
                 "character"
               ],
-              "reading": "小指配水星，掌相常把小指外張和交際、商談的自由度並看。若談費用或期限，可把口頭約定整理成簡單的文字。"
+              "reading": "小指配水星，掌相常把小指外張和交際、商談的自由度並看。若談費用或期限，可把口頭約定整理成簡單的文字。",
+              "topicReadings": {
+                "wealth": {
+                  "rating": "steady",
+                  "weight": 3,
+                  "summary": "從指縫來看，你的財務屬於細水長流型，穩健規劃就能安心累積。",
+                  "advice": null
+                },
+                "personality": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從指縫來看，你的性格平衡務實，懂得視情況調整步調。",
+                  "advice": null
+                }
+              }
             }
           ],
           "refs": [
@@ -310,7 +832,36 @@
               "a": "左 A：四指併攏緊密、指根無明顯透光縫隙",
               "b": "右 B：併攏時指根間明顯出現多處三角形漏光縫"
             }
-          ]
+          ],
+          "quickTopics": [
+            "wealth"
+          ],
+          "autoMeasure": {
+            "status": "expandable",
+            "skipWhenMeasured": false
+          },
+          "noviceQuestion": {
+            "prompt": "四指自然併攏對著光看，像左邊密合無縫，還是右邊指縫明顯透光？",
+            "mode": "ab",
+            "refIndex": 0,
+            "choices": [
+              {
+                "key": "left",
+                "label": "像左邊（併攏無縫）",
+                "optionId": "digit-gaps-1"
+              },
+              {
+                "key": "mid",
+                "label": "兩者中間（微透一處）",
+                "optionId": "digit-gaps-3"
+              },
+              {
+                "key": "right",
+                "label": "像右邊（多處漏光）",
+                "optionId": "digit-gaps-2"
+              }
+            ]
+          }
         }
       ]
     },
@@ -334,7 +885,33 @@
                 "health",
                 "character"
               ],
-              "reading": "相書以地紋深長、環拱明朗取精力與韌性充足之象。可拿來反思自己何時最有活力，並維持合適的運動與休息節奏。"
+              "reading": "相書以地紋深長、環拱明朗取精力與韌性充足之象。可拿來反思自己何時最有活力，並維持合適的運動與休息節奏。",
+              "topicReadings": {
+                "health": {
+                  "rating": "favorable",
+                  "weight": 3,
+                  "summary": "從生命線來看，你的先天體質與元氣底子不錯，恢復力相對穩健。",
+                  "advice": null
+                },
+                "family": {
+                  "rating": "favorable",
+                  "weight": 3,
+                  "summary": "從生命線來看，你的家庭根基溫暖和諧，家人之間能互相扶持。",
+                  "advice": null
+                },
+                "late_life": {
+                  "rating": "favorable",
+                  "weight": 3,
+                  "summary": "從生命線來看，你的中晚年根基厚實，越往後走越能享受累積的成果。",
+                  "advice": null
+                },
+                "personality": {
+                  "rating": "favorable",
+                  "weight": 2,
+                  "summary": "從生命線來看，你自帶沉穩自信的氣場，待人接物大方得體。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "life-course-2",
@@ -344,7 +921,33 @@
                 "health",
                 "character"
               ],
-              "reading": "地紋小弧包住的金星丘較窄，掌相多解作珍惜精力、活動範圍較有節制。想添新興趣時，可由短時且容易持續的活動開始。"
+              "reading": "地紋小弧包住的金星丘較窄，掌相多解作珍惜精力、活動範圍較有節制。想添新興趣時，可由短時且容易持續的活動開始。",
+              "topicReadings": {
+                "health": {
+                  "rating": "steady",
+                  "weight": 3,
+                  "summary": "從生命線來看，你的精力狀態平順，維持規律生活就能保持好氣色。",
+                  "advice": null
+                },
+                "family": {
+                  "rating": "steady",
+                  "weight": 3,
+                  "summary": "從生命線來看，你與六親關係平和，保持適當距離反而更融洽。",
+                  "advice": null
+                },
+                "late_life": {
+                  "rating": "steady",
+                  "weight": 3,
+                  "summary": "從生命線來看，你的後半生節奏安穩，生活自在有餘裕。",
+                  "advice": null
+                },
+                "personality": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從生命線來看，你的性格平衡務實，懂得視情況調整步調。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "life-course-3",
@@ -354,7 +957,33 @@
                 "health",
                 "character"
               ],
-              "reading": "相法觀地紋也重清晰和連貫，短而清常用來比喻重效率、偏好集中做事。可觀察連續投入多久最舒服，安排適當停頓。"
+              "reading": "相法觀地紋也重清晰和連貫，短而清常用來比喻重效率、偏好集中做事。可觀察連續投入多久最舒服，安排適當停頓。",
+              "topicReadings": {
+                "health": {
+                  "rating": "steady",
+                  "weight": 3,
+                  "summary": "從生命線來看，你的精力狀態平順，維持規律生活就能保持好氣色。",
+                  "advice": null
+                },
+                "family": {
+                  "rating": "steady",
+                  "weight": 3,
+                  "summary": "從生命線來看，你與六親關係平和，保持適當距離反而更融洽。",
+                  "advice": null
+                },
+                "late_life": {
+                  "rating": "steady",
+                  "weight": 3,
+                  "summary": "從生命線來看，你的後半生節奏安穩，生活自在有餘裕。",
+                  "advice": null
+                },
+                "personality": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從生命線來看，你的性格平衡務實，懂得視情況調整步調。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "life-course-4",
@@ -364,7 +993,33 @@
                 "health",
                 "character"
               ],
-              "reading": "地紋淺細在傳統常取精力易受環境牽動之象。忙碌時可以安排固定休息時段，把過度密集的行程分散到幾天完成。"
+              "reading": "地紋淺細在傳統常取精力易受環境牽動之象。忙碌時可以安排固定休息時段，把過度密集的行程分散到幾天完成。",
+              "topicReadings": {
+                "health": {
+                  "rating": "caution",
+                  "weight": 3,
+                  "summary": "生命線提醒你近期體力與作息容易受壓力影響，別忽略身體疲勞訊號。",
+                  "advice": "把睡眠與規律運動排進日常行程，定期健檢就是最好的保養。"
+                },
+                "family": {
+                  "rating": "caution",
+                  "weight": 3,
+                  "summary": "生命線顯示你較早學會獨立，或對家務瑣事容易放在心上。",
+                  "advice": "跟家人溝通時多報喜也適度表達需求，不必把所有事都獨自扛下。"
+                },
+                "late_life": {
+                  "rating": "caution",
+                  "weight": 3,
+                  "summary": "生命線提醒你後半生安穩來自提早鋪路，現在的理財與健康習慣很關鍵。",
+                  "advice": "提早規劃退休財務與生活興趣，穩步累積就能越走越踏實。"
+                },
+                "personality": {
+                  "rating": "caution",
+                  "weight": 2,
+                  "summary": "生命線顯示你內心承壓時容易急躁或想太多，情緒起伏較明顯。",
+                  "advice": "做重要決定前先深呼吸沉澱五分鐘，給自己一點緩衝空間。"
+                }
+              }
             }
           ],
           "refs": [
@@ -374,7 +1029,38 @@
               "a": "左 A：三大線與玉柱事業線深長清晰、弧度飽滿無斷裂",
               "b": "右 B：主線淺弱綿細、生命線斷裂、智慧線見島紋且雜紋多"
             }
-          ]
+          ],
+          "quickTopics": [
+            "health",
+            "family",
+            "late_life"
+          ],
+          "autoMeasure": {
+            "status": "manual",
+            "skipWhenMeasured": false
+          },
+          "noviceQuestion": {
+            "prompt": "看環繞大拇指根部的生命線，像左邊深長飽滿，還是右邊偏淺、偏短或緊貼拇指？",
+            "mode": "ab",
+            "refIndex": 0,
+            "choices": [
+              {
+                "key": "left",
+                "label": "像左邊（深長飽滿）",
+                "optionId": "life-course-1"
+              },
+              {
+                "key": "mid",
+                "label": "兩者中間（清晰適中）",
+                "optionId": "life-course-3"
+              },
+              {
+                "key": "right",
+                "label": "像右邊（淺細或偏貼）",
+                "optionId": "life-course-4"
+              }
+            ]
+          }
         },
         {
           "id": "life-marks",
@@ -391,7 +1077,27 @@
                 "health",
                 "character"
               ],
-              "reading": "地紋分支常被解作生活路徑分流，向上的支線尤其有拓展的象徵。面對同時出現的方向，可以先試行一項再比較感受。"
+              "reading": "地紋分支常被解作生活路徑分流，向上的支線尤其有拓展的象徵。面對同時出現的方向，可以先試行一項再比較感受。",
+              "topicReadings": {
+                "health": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從生命線來看，你的精力狀態平順，維持規律生活就能保持好氣色。",
+                  "advice": null
+                },
+                "late_life": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從生命線來看，你的後半生節奏安穩，生活自在有餘裕。",
+                  "advice": null
+                },
+                "family": {
+                  "rating": "steady",
+                  "weight": 1,
+                  "summary": "從生命線來看，你與六親關係平和，保持適當距離反而更融洽。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "life-marks-2",
@@ -401,7 +1107,27 @@
                 "health",
                 "character"
               ],
-              "reading": "地紋圈成小島，在手相中常象徵某段節奏受到牽制。若近期行程難以調度，可檢查哪些承諾能延期，替休息留出固定時間。"
+              "reading": "地紋圈成小島，在手相中常象徵某段節奏受到牽制。若近期行程難以調度，可檢查哪些承諾能延期，替休息留出固定時間。",
+              "topicReadings": {
+                "health": {
+                  "rating": "caution",
+                  "weight": 2,
+                  "summary": "生命線提醒你近期體力與作息容易受壓力影響，別忽略身體疲勞訊號。",
+                  "advice": "把睡眠與規律運動排進日常行程，定期健檢就是最好的保養。"
+                },
+                "late_life": {
+                  "rating": "caution",
+                  "weight": 2,
+                  "summary": "生命線提醒你後半生安穩來自提早鋪路，現在的理財與健康習慣很關鍵。",
+                  "advice": "提早規劃退休財務與生活興趣，穩步累積就能越走越踏實。"
+                },
+                "family": {
+                  "rating": "caution",
+                  "weight": 1,
+                  "summary": "生命線顯示你較早學會獨立，或對家務瑣事容易放在心上。",
+                  "advice": "跟家人溝通時多報喜也適度表達需求，不必把所有事都獨自扛下。"
+                }
+              }
             },
             {
               "id": "life-marks-3",
@@ -411,7 +1137,27 @@
                 "health",
                 "character"
               ],
-              "reading": "地紋中途斷開在古法多讀作生活變動，有接續線時常另取轉機之意。碰到環境轉換，可分段規畫，提早盤點身邊的支持。"
+              "reading": "地紋中途斷開在古法多讀作生活變動，有接續線時常另取轉機之意。碰到環境轉換，可分段規畫，提早盤點身邊的支持。",
+              "topicReadings": {
+                "health": {
+                  "rating": "caution",
+                  "weight": 2,
+                  "summary": "生命線提醒你近期體力與作息容易受壓力影響，別忽略身體疲勞訊號。",
+                  "advice": "把睡眠與規律運動排進日常行程，定期健檢就是最好的保養。"
+                },
+                "late_life": {
+                  "rating": "caution",
+                  "weight": 2,
+                  "summary": "生命線提醒你後半生安穩來自提早鋪路，現在的理財與健康習慣很關鍵。",
+                  "advice": "提早規劃退休財務與生活興趣，穩步累積就能越走越踏實。"
+                },
+                "family": {
+                  "rating": "caution",
+                  "weight": 1,
+                  "summary": "生命線顯示你較早學會獨立，或對家務瑣事容易放在心上。",
+                  "advice": "跟家人溝通時多報喜也適度表達需求，不必把所有事都獨自扛下。"
+                }
+              }
             },
             {
               "id": "life-marks-4",
@@ -421,7 +1167,27 @@
                 "health",
                 "character"
               ],
-              "reading": "串珠狀地紋被視為精力時有起伏的象徵。與其把事情集中在同一天，可以把費力任務分散，記下哪種節奏較好維持。"
+              "reading": "串珠狀地紋被視為精力時有起伏的象徵。與其把事情集中在同一天，可以把費力任務分散，記下哪種節奏較好維持。",
+              "topicReadings": {
+                "health": {
+                  "rating": "caution",
+                  "weight": 2,
+                  "summary": "生命線提醒你近期體力與作息容易受壓力影響，別忽略身體疲勞訊號。",
+                  "advice": "把睡眠與規律運動排進日常行程，定期健檢就是最好的保養。"
+                },
+                "late_life": {
+                  "rating": "caution",
+                  "weight": 2,
+                  "summary": "生命線提醒你後半生安穩來自提早鋪路，現在的理財與健康習慣很關鍵。",
+                  "advice": "提早規劃退休財務與生活興趣，穩步累積就能越走越踏實。"
+                },
+                "family": {
+                  "rating": "caution",
+                  "weight": 1,
+                  "summary": "生命線顯示你較早學會獨立，或對家務瑣事容易放在心上。",
+                  "advice": "跟家人溝通時多報喜也適度表達需求，不必把所有事都獨自扛下。"
+                }
+              }
             },
             {
               "id": "life-marks-5",
@@ -431,7 +1197,27 @@
                 "health",
                 "character"
               ],
-              "reading": "地紋內側若有平行線，常被稱作副生命線或火星線，掌相取有助力、肯撐持之意。可留意自己有哪些穩定的支持和習慣。"
+              "reading": "地紋內側若有平行線，常被稱作副生命線或火星線，掌相取有助力、肯撐持之意。可留意自己有哪些穩定的支持和習慣。",
+              "topicReadings": {
+                "health": {
+                  "rating": "favorable",
+                  "weight": 2,
+                  "summary": "從生命線來看，你的先天體質與元氣底子不錯，恢復力相對穩健。",
+                  "advice": null
+                },
+                "late_life": {
+                  "rating": "favorable",
+                  "weight": 2,
+                  "summary": "從生命線來看，你的中晚年根基厚實，越往後走越能享受累積的成果。",
+                  "advice": null
+                },
+                "family": {
+                  "rating": "favorable",
+                  "weight": 1,
+                  "summary": "從生命線來看，你的家庭根基溫暖和諧，家人之間能互相扶持。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "life-marks-6",
@@ -441,7 +1227,27 @@
                 "health",
                 "character"
               ],
-              "reading": "地紋尾支斜向掌外側月丘，在掌相裡常聯想到遷動、遠遊或想換生活環境。可先用短期停留感受新地方的日常。"
+              "reading": "地紋尾支斜向掌外側月丘，在掌相裡常聯想到遷動、遠遊或想換生活環境。可先用短期停留感受新地方的日常。",
+              "topicReadings": {
+                "health": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從生命線來看，你的精力狀態平順，維持規律生活就能保持好氣色。",
+                  "advice": null
+                },
+                "late_life": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從生命線來看，你的後半生節奏安穩，生活自在有餘裕。",
+                  "advice": null
+                },
+                "family": {
+                  "rating": "steady",
+                  "weight": 1,
+                  "summary": "從生命線來看，你與六親關係平和，保持適當距離反而更融洽。",
+                  "advice": null
+                }
+              }
             }
           ],
           "refs": [
@@ -455,7 +1261,49 @@
                 "④ 鎖鏈狀：中上段呈連續小橢圓串珠狀"
               ]
             }
-          ]
+          ],
+          "quickTopics": [],
+          "autoMeasure": {
+            "status": "manual",
+            "skipWhenMeasured": false
+          },
+          "noviceQuestion": {
+            "prompt": "生命線上看得出這些特殊記號嗎？（可複選，沒有就直接跳過）",
+            "mode": "multi",
+            "refIndex": 0,
+            "choices": [
+              {
+                "key": "opt1",
+                "label": "分岔",
+                "optionId": "life-marks-1"
+              },
+              {
+                "key": "opt2",
+                "label": "島紋",
+                "optionId": "life-marks-2"
+              },
+              {
+                "key": "opt3",
+                "label": "斷裂",
+                "optionId": "life-marks-3"
+              },
+              {
+                "key": "opt4",
+                "label": "鎖鏈狀",
+                "optionId": "life-marks-4"
+              },
+              {
+                "key": "opt5",
+                "label": "雙重生命線",
+                "optionId": "life-marks-5"
+              },
+              {
+                "key": "opt6",
+                "label": "末端分支流向月丘",
+                "optionId": "life-marks-6"
+              }
+            ]
+          }
         },
         {
           "id": "head-course",
@@ -472,7 +1320,27 @@
                 "character",
                 "career"
               ],
-              "reading": "人紋平直常取務實、循序推理之象，遇事偏好可核對的依據。做複雜決策時，可把條件寫出來，確認哪些資料還缺。"
+              "reading": "人紋平直常取務實、循序推理之象，遇事偏好可核對的依據。做複雜決策時，可把條件寫出來，確認哪些資料還缺。",
+              "topicReadings": {
+                "personality": {
+                  "rating": "favorable",
+                  "weight": 3,
+                  "summary": "從智慧線來看，你自帶沉穩自信的氣場，待人接物大方得體。",
+                  "advice": null
+                },
+                "talent": {
+                  "rating": "favorable",
+                  "weight": 3,
+                  "summary": "從智慧線來看，你的領悟力與吸收力強，在專業或才藝上很有亮點。",
+                  "advice": null
+                },
+                "career": {
+                  "rating": "favorable",
+                  "weight": 2,
+                  "summary": "從智慧線來看，你在職場上有清晰方向與推動力，容易獲得重用。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "head-course-2",
@@ -482,7 +1350,27 @@
                 "character",
                 "career"
               ],
-              "reading": "月丘配想像，人紋垂入月丘常用來說明聯想豐富、善感受情境。創作時可以先自由發想，再用提綱收束想法。"
+              "reading": "月丘配想像，人紋垂入月丘常用來說明聯想豐富、善感受情境。創作時可以先自由發想，再用提綱收束想法。",
+              "topicReadings": {
+                "personality": {
+                  "rating": "favorable",
+                  "weight": 3,
+                  "summary": "感受力細膩、思維跳躍，常能看見別人沒注意到的角度。",
+                  "advice": null
+                },
+                "talent": {
+                  "rating": "favorable",
+                  "weight": 3,
+                  "summary": "想像力豐富、直覺敏銳，在創意、企劃與美感領域很有天分。",
+                  "advice": null
+                },
+                "career": {
+                  "rating": "caution",
+                  "weight": 2,
+                  "summary": "點子很多但有時容易分心，落地執行需要外在節奏配合。",
+                  "advice": "每次只鎖定一個想法做成最小成品，再展開下一個點子。"
+                }
+              }
             },
             {
               "id": "head-course-3",
@@ -492,7 +1380,27 @@
                 "character",
                 "career"
               ],
-              "reading": "傳統把短而清楚的人紋配果決、重眼前要點，常用來形容處理問題迅速。重要議題可另留時間複核長期影響。"
+              "reading": "傳統把短而清楚的人紋配果決、重眼前要點，常用來形容處理問題迅速。重要議題可另留時間複核長期影響。",
+              "topicReadings": {
+                "personality": {
+                  "rating": "steady",
+                  "weight": 3,
+                  "summary": "從智慧線來看，你的性格平衡務實，懂得視情況調整步調。",
+                  "advice": null
+                },
+                "talent": {
+                  "rating": "steady",
+                  "weight": 3,
+                  "summary": "從智慧線來看，你的學習節奏踏實，肯花時間鑽研就能練出真功夫。",
+                  "advice": null
+                },
+                "career": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從智慧線來看，你的事業節奏穩紮穩打，靠實力一步步累積口碑。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "head-course-4",
@@ -502,7 +1410,27 @@
                 "character",
                 "career"
               ],
-              "reading": "人紋與地紋同起在相法裡常象徵起步審慎、先觀環境。碰到陌生事務，可把事前查證限定在明確時間內，再選一小步開始。"
+              "reading": "人紋與地紋同起在相法裡常象徵起步審慎、先觀環境。碰到陌生事務，可把事前查證限定在明確時間內，再選一小步開始。",
+              "topicReadings": {
+                "personality": {
+                  "rating": "steady",
+                  "weight": 3,
+                  "summary": "從智慧線來看，你的性格平衡務實，懂得視情況調整步調。",
+                  "advice": null
+                },
+                "talent": {
+                  "rating": "steady",
+                  "weight": 3,
+                  "summary": "從智慧線來看，你的學習節奏踏實，肯花時間鑽研就能練出真功夫。",
+                  "advice": null
+                },
+                "career": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從智慧線來看，你的事業節奏穩紮穩打，靠實力一步步累積口碑。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "head-course-5",
@@ -512,7 +1440,27 @@
                 "character",
                 "career"
               ],
-              "reading": "人紋與地紋分開常讀作自主、敢試新做法。想快速起步時，可以先試可回頭的一步，並設好適合停下檢查的時點。"
+              "reading": "人紋與地紋分開常讀作自主、敢試新做法。想快速起步時，可以先試可回頭的一步，並設好適合停下檢查的時點。",
+              "topicReadings": {
+                "personality": {
+                  "rating": "steady",
+                  "weight": 3,
+                  "summary": "從智慧線來看，你的性格平衡務實，懂得視情況調整步調。",
+                  "advice": null
+                },
+                "talent": {
+                  "rating": "steady",
+                  "weight": 3,
+                  "summary": "從智慧線來看，你的學習節奏踏實，肯花時間鑽研就能練出真功夫。",
+                  "advice": null
+                },
+                "career": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從智慧線來看，你的事業節奏穩紮穩打，靠實力一步步累積口碑。",
+                  "advice": null
+                }
+              }
             }
           ],
           "refs": [
@@ -522,7 +1470,37 @@
               "a": "左 A：三大線與玉柱事業線深長清晰、弧度飽滿無斷裂",
               "b": "右 B：主線淺弱綿細、生命線斷裂、智慧線見島紋且雜紋多"
             }
-          ]
+          ],
+          "quickTopics": [
+            "personality",
+            "talent"
+          ],
+          "autoMeasure": {
+            "status": "manual",
+            "skipWhenMeasured": false
+          },
+          "noviceQuestion": {
+            "prompt": "看掌心中間的智慧線，像左邊平直清晰延伸，還是末端明顯向下彎向掌底？",
+            "mode": "ab",
+            "refIndex": 0,
+            "choices": [
+              {
+                "key": "left",
+                "label": "像左邊（平直橫過）",
+                "optionId": "head-course-1"
+              },
+              {
+                "key": "mid",
+                "label": "兩者中間（末端微彎）",
+                "optionId": "head-course-4"
+              },
+              {
+                "key": "right",
+                "label": "像右邊（下垂入月丘）",
+                "optionId": "head-course-2"
+              }
+            ]
+          }
         },
         {
           "id": "head-marks",
@@ -539,7 +1517,27 @@
                 "character",
                 "career"
               ],
-              "reading": "人紋分成一平一直落的兩枝，常稱作作家叉，取實際與想像能並行。寫作或企畫時可先盤點事實，再換角度表達。"
+              "reading": "人紋分成一平一直落的兩枝，常稱作作家叉，取實際與想像能並行。寫作或企畫時可先盤點事實，再換角度表達。",
+              "topicReadings": {
+                "talent": {
+                  "rating": "favorable",
+                  "weight": 2,
+                  "summary": "從智慧線來看，你的領悟力與吸收力強，在專業或才藝上很有亮點。",
+                  "advice": null
+                },
+                "career": {
+                  "rating": "favorable",
+                  "weight": 2,
+                  "summary": "從智慧線來看，你在職場上有清晰方向與推動力，容易獲得重用。",
+                  "advice": null
+                },
+                "health": {
+                  "rating": "favorable",
+                  "weight": 2,
+                  "summary": "從智慧線來看，你的先天體質與元氣底子不錯，恢復力相對穩健。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "head-marks-2",
@@ -549,7 +1547,27 @@
                 "character",
                 "career"
               ],
-              "reading": "人紋的小圈在掌相裡常取一段事務盤結、注意容易分散之象。若事情同時湧入，可先把要點寫下，分批處理。"
+              "reading": "人紋的小圈在掌相裡常取一段事務盤結、注意容易分散之象。若事情同時湧入，可先把要點寫下，分批處理。",
+              "topicReadings": {
+                "talent": {
+                  "rating": "caution",
+                  "weight": 2,
+                  "summary": "智慧線顯示你學習時容易分心或急於求成，需要更有系統的方法。",
+                  "advice": "一次鎖定一項核心技能做小步練習，累積成就感會進步更快。"
+                },
+                "career": {
+                  "rating": "caution",
+                  "weight": 2,
+                  "summary": "智慧線顯示職場步調較易遇到變動或獨自扛責的情況。",
+                  "advice": "遇到任務高峰時先排出優先順序，主動尋求協作分攤壓力。"
+                },
+                "health": {
+                  "rating": "caution",
+                  "weight": 2,
+                  "summary": "智慧線提醒你近期體力與作息容易受壓力影響，別忽略身體疲勞訊號。",
+                  "advice": "把睡眠與規律運動排進日常行程，定期健檢就是最好的保養。"
+                }
+              }
             },
             {
               "id": "head-marks-3",
@@ -559,7 +1577,27 @@
                 "character",
                 "career"
               ],
-              "reading": "人紋斷而續行在傳統解讀裡有思路換軌、做法改變之意。交接新職務時，可以把舊做法與新條件一起記錄，便於回顧。"
+              "reading": "人紋斷而續行在傳統解讀裡有思路換軌、做法改變之意。交接新職務時，可以把舊做法與新條件一起記錄，便於回顧。",
+              "topicReadings": {
+                "talent": {
+                  "rating": "caution",
+                  "weight": 2,
+                  "summary": "智慧線顯示你學習時容易分心或急於求成，需要更有系統的方法。",
+                  "advice": "一次鎖定一項核心技能做小步練習，累積成就感會進步更快。"
+                },
+                "career": {
+                  "rating": "caution",
+                  "weight": 2,
+                  "summary": "智慧線顯示職場步調較易遇到變動或獨自扛責的情況。",
+                  "advice": "遇到任務高峰時先排出優先順序，主動尋求協作分攤壓力。"
+                },
+                "health": {
+                  "rating": "caution",
+                  "weight": 2,
+                  "summary": "智慧線提醒你近期體力與作息容易受壓力影響，別忽略身體疲勞訊號。",
+                  "advice": "把睡眠與規律運動排進日常行程，定期健檢就是最好的保養。"
+                }
+              }
             },
             {
               "id": "head-marks-4",
@@ -569,7 +1607,27 @@
                 "character",
                 "career"
               ],
-              "reading": "細紋橫過人紋常用來形容受多項外務牽動。若想讓工作集中，可把零碎訊息安排到固定時間回覆，再回到主要任務。"
+              "reading": "細紋橫過人紋常用來形容受多項外務牽動。若想讓工作集中，可把零碎訊息安排到固定時間回覆，再回到主要任務。",
+              "topicReadings": {
+                "talent": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從智慧線來看，你的學習節奏踏實，肯花時間鑽研就能練出真功夫。",
+                  "advice": null
+                },
+                "career": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從智慧線來看，你的事業節奏穩紮穩打，靠實力一步步累積口碑。",
+                  "advice": null
+                },
+                "health": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從智慧線來看，你的精力狀態平順，維持規律生活就能保持好氣色。",
+                  "advice": null
+                }
+              }
             }
           ],
           "refs": [
@@ -583,7 +1641,39 @@
                 "④ 交叉細紋：多條細短斜紋橫切過智慧線"
               ]
             }
-          ]
+          ],
+          "quickTopics": [],
+          "autoMeasure": {
+            "status": "manual",
+            "skipWhenMeasured": false
+          },
+          "noviceQuestion": {
+            "prompt": "智慧線上有末端分岔、島紋、斷裂或交叉細紋嗎？（可複選，沒有就跳過）",
+            "mode": "multi",
+            "refIndex": 0,
+            "choices": [
+              {
+                "key": "opt1",
+                "label": "末端二岔",
+                "optionId": "head-marks-1"
+              },
+              {
+                "key": "opt2",
+                "label": "島紋",
+                "optionId": "head-marks-2"
+              },
+              {
+                "key": "opt3",
+                "label": "斷裂",
+                "optionId": "head-marks-3"
+              },
+              {
+                "key": "opt4",
+                "label": "交叉細紋",
+                "optionId": "head-marks-4"
+              }
+            ]
+          }
         },
         {
           "id": "heart-course",
@@ -600,7 +1690,33 @@
                 "love",
                 "character"
               ],
-              "reading": "天紋走向木星丘，在掌相常讀作重承諾、對感情有理想。兩人建立關係時，可以多談理想如何落在陪伴與分工上。"
+              "reading": "天紋走向木星丘，在掌相常讀作重承諾、對感情有理想。兩人建立關係時，可以多談理想如何落在陪伴與分工上。",
+              "topicReadings": {
+                "love": {
+                  "rating": "favorable",
+                  "weight": 3,
+                  "summary": "從感情線來看，你在感情中真誠溫暖，容易建立互信長久的關係。",
+                  "advice": null
+                },
+                "family": {
+                  "rating": "favorable",
+                  "weight": 3,
+                  "summary": "從感情線來看，你的家庭根基溫暖和諧，家人之間能互相扶持。",
+                  "advice": null
+                },
+                "personality": {
+                  "rating": "favorable",
+                  "weight": 2,
+                  "summary": "從感情線來看，你自帶沉穩自信的氣場，待人接物大方得體。",
+                  "advice": null
+                },
+                "social": {
+                  "rating": "favorable",
+                  "weight": 2,
+                  "summary": "從感情線來看，你親和力佳、容易結交志同道合的朋友與貴人。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "heart-course-2",
@@ -610,7 +1726,33 @@
                 "love",
                 "character"
               ],
-              "reading": "天紋止在土星丘附近，多被解作感情表達含蓄、重實際相處。若心意常藏在做事裡，也可試著說出一件自己感激的事。"
+              "reading": "天紋止在土星丘附近，多被解作感情表達含蓄、重實際相處。若心意常藏在做事裡，也可試著說出一件自己感激的事。",
+              "topicReadings": {
+                "love": {
+                  "rating": "steady",
+                  "weight": 3,
+                  "summary": "從感情線來看，你的感情態度踏實自然，重細水長流的陪伴。",
+                  "advice": null
+                },
+                "family": {
+                  "rating": "steady",
+                  "weight": 3,
+                  "summary": "從感情線來看，你與六親關係平和，保持適當距離反而更融洽。",
+                  "advice": null
+                },
+                "personality": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從感情線來看，你的性格平衡務實，懂得視情況調整步調。",
+                  "advice": null
+                },
+                "social": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從感情線來看，你的人際互動自然不浮誇，重質不重量。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "heart-course-3",
@@ -620,7 +1762,33 @@
                 "love",
                 "character"
               ],
-              "reading": "天紋抬升有感情願意外露、樂於回應的取象。想照顧彼此時，可先問對方當下需要陪伴、傾聽或具體協助。"
+              "reading": "天紋抬升有感情願意外露、樂於回應的取象。想照顧彼此時，可先問對方當下需要陪伴、傾聽或具體協助。",
+              "topicReadings": {
+                "love": {
+                  "rating": "favorable",
+                  "weight": 3,
+                  "summary": "從感情線來看，你在感情中真誠溫暖，容易建立互信長久的關係。",
+                  "advice": null
+                },
+                "family": {
+                  "rating": "favorable",
+                  "weight": 3,
+                  "summary": "從感情線來看，你的家庭根基溫暖和諧，家人之間能互相扶持。",
+                  "advice": null
+                },
+                "personality": {
+                  "rating": "favorable",
+                  "weight": 2,
+                  "summary": "從感情線來看，你自帶沉穩自信的氣場，待人接物大方得體。",
+                  "advice": null
+                },
+                "social": {
+                  "rating": "favorable",
+                  "weight": 2,
+                  "summary": "從感情線來看，你親和力佳、容易結交志同道合的朋友與貴人。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "heart-course-4",
@@ -630,7 +1798,33 @@
                 "love",
                 "character"
               ],
-              "reading": "短直天紋常解作重界線、情緒表達簡明。相處上遇到誤會，可以直說哪件事讓自己不舒服，再一起討論具體改法。"
+              "reading": "短直天紋常解作重界線、情緒表達簡明。相處上遇到誤會，可以直說哪件事讓自己不舒服，再一起討論具體改法。",
+              "topicReadings": {
+                "love": {
+                  "rating": "steady",
+                  "weight": 3,
+                  "summary": "從感情線來看，你的感情態度踏實自然，重細水長流的陪伴。",
+                  "advice": null
+                },
+                "family": {
+                  "rating": "steady",
+                  "weight": 3,
+                  "summary": "從感情線來看，你與六親關係平和，保持適當距離反而更融洽。",
+                  "advice": null
+                },
+                "personality": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從感情線來看，你的性格平衡務實，懂得視情況調整步調。",
+                  "advice": null
+                },
+                "social": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從感情線來看，你的人際互動自然不浮誇，重質不重量。",
+                  "advice": null
+                }
+              }
             }
           ],
           "refs": [
@@ -640,7 +1834,37 @@
               "a": "左 A：三大線與玉柱事業線深長清晰、弧度飽滿無斷裂",
               "b": "右 B：主線淺弱綿細、生命線斷裂、智慧線見島紋且雜紋多"
             }
-          ]
+          ],
+          "quickTopics": [
+            "love",
+            "family"
+          ],
+          "autoMeasure": {
+            "status": "manual",
+            "skipWhenMeasured": false
+          },
+          "noviceQuestion": {
+            "prompt": "看小指下方橫向的感情線，像左邊深長延伸到食指下，還是右邊偏短或平直？",
+            "mode": "ab",
+            "refIndex": 0,
+            "choices": [
+              {
+                "key": "left",
+                "label": "像左邊（延伸到食指下）",
+                "optionId": "heart-course-1"
+              },
+              {
+                "key": "mid",
+                "label": "兩者中間（止於中指下）",
+                "optionId": "heart-course-2"
+              },
+              {
+                "key": "right",
+                "label": "像右邊（平直偏短）",
+                "optionId": "heart-course-4"
+              }
+            ]
+          }
         },
         {
           "id": "heart-marks",
@@ -657,7 +1881,21 @@
                 "love",
                 "family"
               ],
-              "reading": "天紋上方分出數支，在傳統常取能顧到理想和日常之象。有不同需求時，可各提一項最在意的安排，再一起擬定做法。"
+              "reading": "天紋上方分出數支，在傳統常取能顧到理想和日常之象。有不同需求時，可各提一項最在意的安排，再一起擬定做法。",
+              "topicReadings": {
+                "love": {
+                  "rating": "favorable",
+                  "weight": 2,
+                  "summary": "從感情線來看，你在感情中真誠溫暖，容易建立互信長久的關係。",
+                  "advice": null
+                },
+                "social": {
+                  "rating": "favorable",
+                  "weight": 2,
+                  "summary": "從感情線來看，你親和力佳、容易結交志同道合的朋友與貴人。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "heart-marks-2",
@@ -667,7 +1905,21 @@
                 "love",
                 "family"
               ],
-              "reading": "天紋小島多被讀作情感有反覆牽掛。若有同一個議題常談不清，可約定相對安靜的時間，把各自在意的事情一次說完。"
+              "reading": "天紋小島多被讀作情感有反覆牽掛。若有同一個議題常談不清，可約定相對安靜的時間，把各自在意的事情一次說完。",
+              "topicReadings": {
+                "love": {
+                  "rating": "caution",
+                  "weight": 2,
+                  "summary": "感情線提醒你在親密關係中容易敏感或溝通卡關，需要多點耐心。",
+                  "advice": "有委屈或期待時溫和直說，別悶在心裡讓小誤會累積。"
+                },
+                "social": {
+                  "rating": "caution",
+                  "weight": 2,
+                  "summary": "感情線顯示你在人際往來中容易吃悶虧，或因太直率產生小摩擦。",
+                  "advice": "合作前先把界線與分工講清楚，多一分傾聽就能減少誤會。"
+                }
+              }
             },
             {
               "id": "heart-marks-3",
@@ -677,7 +1929,21 @@
                 "love",
                 "family"
               ],
-              "reading": "串珠狀天紋常配情緒細膩、對互動敏感。若一句話反覆掛心，可直接確認對方的意思，讓想像和已知情況分開。"
+              "reading": "串珠狀天紋常配情緒細膩、對互動敏感。若一句話反覆掛心，可直接確認對方的意思，讓想像和已知情況分開。",
+              "topicReadings": {
+                "love": {
+                  "rating": "caution",
+                  "weight": 2,
+                  "summary": "感情線提醒你在親密關係中容易敏感或溝通卡關，需要多點耐心。",
+                  "advice": "有委屈或期待時溫和直說，別悶在心裡讓小誤會累積。"
+                },
+                "social": {
+                  "rating": "caution",
+                  "weight": 2,
+                  "summary": "感情線顯示你在人際往來中容易吃悶虧，或因太直率產生小摩擦。",
+                  "advice": "合作前先把界線與分工講清楚，多一分傾聽就能減少誤會。"
+                }
+              }
             },
             {
               "id": "heart-marks-4",
@@ -687,7 +1953,21 @@
                 "love",
                 "family"
               ],
-              "reading": "天紋旁小支線較多在手相裡常象徵情分廣、在意周遭反應。可以先確認哪些關係需要優先維護，也讓自己有獨處的時間。"
+              "reading": "天紋旁小支線較多在手相裡常象徵情分廣、在意周遭反應。可以先確認哪些關係需要優先維護，也讓自己有獨處的時間。",
+              "topicReadings": {
+                "love": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從感情線來看，你的感情態度踏實自然，重細水長流的陪伴。",
+                  "advice": null
+                },
+                "social": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從感情線來看，你的人際互動自然不浮誇，重質不重量。",
+                  "advice": null
+                }
+              }
             }
           ],
           "refs": [
@@ -701,7 +1981,39 @@
                 "④ 細紋多：主線上下附屬細小羽狀支線多"
               ]
             }
-          ]
+          ],
+          "quickTopics": [],
+          "autoMeasure": {
+            "status": "manual",
+            "skipWhenMeasured": false
+          },
+          "noviceQuestion": {
+            "prompt": "感情線上看得出分岔、島紋、鎖鏈或細毛紋嗎？（可複選，沒有就跳過）",
+            "mode": "multi",
+            "refIndex": 0,
+            "choices": [
+              {
+                "key": "opt1",
+                "label": "分岔",
+                "optionId": "heart-marks-1"
+              },
+              {
+                "key": "opt2",
+                "label": "島紋",
+                "optionId": "heart-marks-2"
+              },
+              {
+                "key": "opt3",
+                "label": "鎖鏈",
+                "optionId": "heart-marks-3"
+              },
+              {
+                "key": "opt4",
+                "label": "細紋多",
+                "optionId": "heart-marks-4"
+              }
+            ]
+          }
         },
         {
           "id": "simian",
@@ -718,7 +2030,33 @@
                 "character",
                 "love"
               ],
-              "reading": "天紋與人紋分明是常見掌相，相法分別以兩道主線談情感與思路。可比較自己在工作和親近關係中是否採取不同的表達方式。"
+              "reading": "天紋與人紋分明是常見掌相，相法分別以兩道主線談情感與思路。可比較自己在工作和親近關係中是否採取不同的表達方式。",
+              "topicReadings": {
+                "love": {
+                  "rating": "steady",
+                  "weight": 3,
+                  "summary": "從斷掌來看，你的感情態度踏實自然，重細水長流的陪伴。",
+                  "advice": null
+                },
+                "career": {
+                  "rating": "steady",
+                  "weight": 3,
+                  "summary": "從斷掌來看，你的事業節奏穩紮穩打，靠實力一步步累積口碑。",
+                  "advice": null
+                },
+                "personality": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從斷掌來看，你的性格平衡務實，懂得視情況調整步調。",
+                  "advice": null
+                },
+                "wealth": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從斷掌來看，你的財務屬於細水長流型，穩健規劃就能安心累積。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "simian-2",
@@ -728,7 +2066,33 @@
                 "character",
                 "love"
               ],
-              "reading": "兩大橫紋合一，俗稱斷掌，傳統多取想法與感情投入集中之意。若對議題很有立場，可在回應前先確認別人怎麼理解。"
+              "reading": "兩大橫紋合一，俗稱斷掌，傳統多取想法與感情投入集中之意。若對議題很有立場，可在回應前先確認別人怎麼理解。",
+              "topicReadings": {
+                "love": {
+                  "rating": "caution",
+                  "weight": 3,
+                  "summary": "對感情投入極深、標準明確，容易因太直接而產生摩擦。",
+                  "advice": "遇事試著先聽完對方感受再給結論，留一點緩衝空間。"
+                },
+                "career": {
+                  "rating": "favorable",
+                  "weight": 3,
+                  "summary": "專注度與執行力極強，認定的目標容易貫徹到底。",
+                  "advice": null
+                },
+                "personality": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "理智與情感常同步反應，愛恨分明、說到做到。",
+                  "advice": null
+                },
+                "wealth": {
+                  "rating": "favorable",
+                  "weight": 2,
+                  "summary": "敢拚敢衝、決斷俐落，在事業開拓上很有爆發力。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "simian-3",
@@ -738,7 +2102,33 @@
                 "character",
                 "love"
               ],
-              "reading": "主紋似相接而仍有支線分出，常稱半斷掌，讀作有主見且會視情境調整。遇到異議時，可以先聽對方最在意哪一點。"
+              "reading": "主紋似相接而仍有支線分出，常稱半斷掌，讀作有主見且會視情境調整。遇到異議時，可以先聽對方最在意哪一點。",
+              "topicReadings": {
+                "love": {
+                  "rating": "caution",
+                  "weight": 3,
+                  "summary": "工作忙碌時容易把專注力全放事業上，讓伴侶覺得被忽略。",
+                  "advice": "再忙也留一段固定相處時間，主動分享日常感受。"
+                },
+                "career": {
+                  "rating": "favorable",
+                  "weight": 3,
+                  "summary": "既有衝勁又保留彈性，遇到專案能快速推動落地。",
+                  "advice": null
+                },
+                "personality": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從斷掌來看，你的性格平衡務實，懂得視情況調整步調。",
+                  "advice": null
+                },
+                "wealth": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從斷掌來看，你的財務屬於細水長流型，穩健規劃就能安心累積。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "simian-4",
@@ -748,7 +2138,33 @@
                 "character",
                 "love"
               ],
-              "reading": "悉尼線指延長到小指側掌緣的智慧線，感情線仍可分辨。掌相常以長人紋象徵思慮周密，重大決定可訂一個收束時間。"
+              "reading": "悉尼線指延長到小指側掌緣的智慧線，感情線仍可分辨。掌相常以長人紋象徵思慮周密，重大決定可訂一個收束時間。",
+              "topicReadings": {
+                "love": {
+                  "rating": "steady",
+                  "weight": 3,
+                  "summary": "從斷掌來看，你的感情態度踏實自然，重細水長流的陪伴。",
+                  "advice": null
+                },
+                "career": {
+                  "rating": "steady",
+                  "weight": 3,
+                  "summary": "從斷掌來看，你的事業節奏穩紮穩打，靠實力一步步累積口碑。",
+                  "advice": null
+                },
+                "personality": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從斷掌來看，你的性格平衡務實，懂得視情況調整步調。",
+                  "advice": null
+                },
+                "wealth": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從斷掌來看，你的財務屬於細水長流型，穩健規劃就能安心累積。",
+                  "advice": null
+                }
+              }
             }
           ],
           "refs": [
@@ -758,7 +2174,37 @@
               "a": "左 A：生命線、智慧線、感情線三線各自獨立清晰",
               "b": "右 B：完全斷掌（智慧線與感情線合而為一橫貫全掌）"
             }
-          ]
+          ],
+          "quickTopics": [
+            "love",
+            "career"
+          ],
+          "autoMeasure": {
+            "status": "manual",
+            "skipWhenMeasured": false
+          },
+          "noviceQuestion": {
+            "prompt": "掌心中間的感情線與智慧線，像左邊分開兩條，還是右邊連成一整條橫紋（斷掌）？",
+            "mode": "ab",
+            "refIndex": 0,
+            "choices": [
+              {
+                "key": "left",
+                "label": "像左邊（分開兩條）",
+                "optionId": "simian-1"
+              },
+              {
+                "key": "mid",
+                "label": "兩者中間（半斷掌）",
+                "optionId": "simian-3"
+              },
+              {
+                "key": "right",
+                "label": "像右邊（完全連成一條）",
+                "optionId": "simian-2"
+              }
+            ]
+          }
         }
       ]
     },
@@ -781,7 +2227,27 @@
               "topics": [
                 "career"
               ],
-              "reading": "玉柱紋從掌中清楚向上，在相法取職志明確、能長期積累之意。可按階段留下工作成果，往後更容易看清自己的軌跡。"
+              "reading": "玉柱紋從掌中清楚向上，在相法取職志明確、能長期積累之意。可按階段留下工作成果，往後更容易看清自己的軌跡。",
+              "topicReadings": {
+                "career": {
+                  "rating": "favorable",
+                  "weight": 3,
+                  "summary": "從事業線來看，你在職場上有清晰方向與推動力，容易獲得重用。",
+                  "advice": null
+                },
+                "wealth": {
+                  "rating": "favorable",
+                  "weight": 2,
+                  "summary": "從事業線來看，你的理財直覺與蓄財底氣不錯，資源容易越聚越穩。",
+                  "advice": null
+                },
+                "late_life": {
+                  "rating": "favorable",
+                  "weight": 2,
+                  "summary": "從事業線來看，你的中晚年根基厚實，越往後走越能享受累積的成果。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "fate-course-2",
@@ -790,7 +2256,27 @@
               "topics": [
                 "career"
               ],
-              "reading": "玉柱紋斷續常被解作方向有數次調整。遇到職務變動，可以先記下每段累積的技能，找出哪些能力能帶到新角色。"
+              "reading": "玉柱紋斷續常被解作方向有數次調整。遇到職務變動，可以先記下每段累積的技能，找出哪些能力能帶到新角色。",
+              "topicReadings": {
+                "career": {
+                  "rating": "caution",
+                  "weight": 3,
+                  "summary": "事業線顯示職場步調較易遇到變動或獨自扛責的情況。",
+                  "advice": "遇到任務高峰時先排出優先順序，主動尋求協作分攤壓力。"
+                },
+                "wealth": {
+                  "rating": "caution",
+                  "weight": 2,
+                  "summary": "事業線提醒你現金流或大筆開銷容易出現波動，守財需要紀律。",
+                  "advice": "建立「先存後花」的固定儲蓄習慣，投資前先設好停損與預算。"
+                },
+                "late_life": {
+                  "rating": "caution",
+                  "weight": 2,
+                  "summary": "事業線提醒你後半生安穩來自提早鋪路，現在的理財與健康習慣很關鍵。",
+                  "advice": "提早規劃退休財務與生活興趣，穩步累積就能越走越踏實。"
+                }
+              }
             },
             {
               "id": "fate-course-3",
@@ -799,7 +2285,27 @@
               "topics": [
                 "career"
               ],
-              "reading": "玉柱紋少見時，傳統通常兼看掌形和人紋，將職務路徑視為較有彈性。可以從曾做成的事情找出反覆出現的興趣。"
+              "reading": "玉柱紋少見時，傳統通常兼看掌形和人紋，將職務路徑視為較有彈性。可以從曾做成的事情找出反覆出現的興趣。",
+              "topicReadings": {
+                "career": {
+                  "rating": "steady",
+                  "weight": 3,
+                  "summary": "從事業線來看，你的事業節奏穩紮穩打，靠實力一步步累積口碑。",
+                  "advice": null
+                },
+                "wealth": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從事業線來看，你的財務屬於細水長流型，穩健規劃就能安心累積。",
+                  "advice": null
+                },
+                "late_life": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從事業線來看，你的後半生節奏安穩，生活自在有餘裕。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "fate-course-4",
@@ -808,7 +2314,27 @@
               "topics": [
                 "career"
               ],
-              "reading": "事業線由月丘起，在西式掌相常配外界資源與人脈。做需要跨組合作的工作時，可約定聯繫節奏，讓支援更容易接續。"
+              "reading": "事業線由月丘起，在西式掌相常配外界資源與人脈。做需要跨組合作的工作時，可約定聯繫節奏，讓支援更容易接續。",
+              "topicReadings": {
+                "career": {
+                  "rating": "steady",
+                  "weight": 3,
+                  "summary": "從事業線來看，你的事業節奏穩紮穩打，靠實力一步步累積口碑。",
+                  "advice": null
+                },
+                "wealth": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從事業線來看，你的財務屬於細水長流型，穩健規劃就能安心累積。",
+                  "advice": null
+                },
+                "late_life": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從事業線來看，你的後半生節奏安穩，生活自在有餘裕。",
+                  "advice": null
+                }
+              }
             }
           ],
           "refs": [
@@ -818,7 +2344,36 @@
               "a": "左 A：三大線與玉柱事業線深長清晰、弧度飽滿無斷裂",
               "b": "右 B：主線淺弱綿細、生命線斷裂、智慧線見島紋且雜紋多"
             }
-          ]
+          ],
+          "quickTopics": [
+            "career"
+          ],
+          "autoMeasure": {
+            "status": "manual",
+            "skipWhenMeasured": false
+          },
+          "noviceQuestion": {
+            "prompt": "掌心中央往上延伸的事業線，像左邊明顯清晰，還是右邊淡弱、斷續或看不出來？",
+            "mode": "ab",
+            "refIndex": 0,
+            "choices": [
+              {
+                "key": "left",
+                "label": "像左邊（明顯清晰）",
+                "optionId": "fate-course-1"
+              },
+              {
+                "key": "mid",
+                "label": "兩者中間（淡淡可見）",
+                "optionId": "fate-course-2"
+              },
+              {
+                "key": "right",
+                "label": "像右邊（不明顯或沒有）",
+                "optionId": "fate-course-3"
+              }
+            ]
+          }
         },
         {
           "id": "sun-course",
@@ -835,7 +2390,39 @@
                 "career",
                 "wealth"
               ],
-              "reading": "太陽線清楚常取作品獲賞識、才藝逐步被看見之意。可有規律地整理作品和回饋，讓長期投入留下具體記錄。"
+              "reading": "太陽線清楚常取作品獲賞識、才藝逐步被看見之意。可有規律地整理作品和回饋，讓長期投入留下具體記錄。",
+              "topicReadings": {
+                "wealth": {
+                  "rating": "favorable",
+                  "weight": 3,
+                  "summary": "從太陽線來看，你的理財直覺與蓄財底氣不錯，資源容易越聚越穩。",
+                  "advice": null
+                },
+                "social": {
+                  "rating": "favorable",
+                  "weight": 3,
+                  "summary": "從太陽線來看，你親和力佳、容易結交志同道合的朋友與貴人。",
+                  "advice": null
+                },
+                "late_life": {
+                  "rating": "favorable",
+                  "weight": 3,
+                  "summary": "從太陽線來看，你的中晚年根基厚實，越往後走越能享受累積的成果。",
+                  "advice": null
+                },
+                "career": {
+                  "rating": "favorable",
+                  "weight": 2,
+                  "summary": "從太陽線來看，你在職場上有清晰方向與推動力，容易獲得重用。",
+                  "advice": null
+                },
+                "talent": {
+                  "rating": "favorable",
+                  "weight": 2,
+                  "summary": "從太陽線來看，你的領悟力與吸收力強，在專業或才藝上很有亮點。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "sun-course-2",
@@ -845,7 +2432,39 @@
                 "career",
                 "wealth"
               ],
-              "reading": "太陽線斷續在掌相裡常象徵肯定時多時少。若作品需要時間養成，可替自己訂能掌握的進度，並向熟悉領域的人請教。"
+              "reading": "太陽線斷續在掌相裡常象徵肯定時多時少。若作品需要時間養成，可替自己訂能掌握的進度，並向熟悉領域的人請教。",
+              "topicReadings": {
+                "wealth": {
+                  "rating": "steady",
+                  "weight": 3,
+                  "summary": "從太陽線來看，你的財務屬於細水長流型，穩健規劃就能安心累積。",
+                  "advice": null
+                },
+                "social": {
+                  "rating": "steady",
+                  "weight": 3,
+                  "summary": "從太陽線來看，你的人際互動自然不浮誇，重質不重量。",
+                  "advice": null
+                },
+                "late_life": {
+                  "rating": "steady",
+                  "weight": 3,
+                  "summary": "從太陽線來看，你的後半生節奏安穩，生活自在有餘裕。",
+                  "advice": null
+                },
+                "career": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從太陽線來看，你的事業節奏穩紮穩打，靠實力一步步累積口碑。",
+                  "advice": null
+                },
+                "talent": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從太陽線來看，你的學習節奏踏實，肯花時間鑽研就能練出真功夫。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "sun-course-3",
@@ -855,7 +2474,39 @@
                 "career",
                 "wealth"
               ],
-              "reading": "未見太陽線時，相法仍會參照太陽丘和主線來談表現方式。可試著把完成的事寫成簡短紀錄，看看自己偏好的呈現方式。"
+              "reading": "未見太陽線時，相法仍會參照太陽丘和主線來談表現方式。可試著把完成的事寫成簡短紀錄，看看自己偏好的呈現方式。",
+              "topicReadings": {
+                "wealth": {
+                  "rating": "steady",
+                  "weight": 3,
+                  "summary": "從太陽線來看，你的財務屬於細水長流型，穩健規劃就能安心累積。",
+                  "advice": null
+                },
+                "social": {
+                  "rating": "steady",
+                  "weight": 3,
+                  "summary": "從太陽線來看，你的人際互動自然不浮誇，重質不重量。",
+                  "advice": null
+                },
+                "late_life": {
+                  "rating": "steady",
+                  "weight": 3,
+                  "summary": "從太陽線來看，你的後半生節奏安穩，生活自在有餘裕。",
+                  "advice": null
+                },
+                "career": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從太陽線來看，你的事業節奏穩紮穩打，靠實力一步步累積口碑。",
+                  "advice": null
+                },
+                "talent": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從太陽線來看，你的學習節奏踏實，肯花時間鑽研就能練出真功夫。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "sun-course-4",
@@ -865,7 +2516,39 @@
                 "career",
                 "wealth"
               ],
-              "reading": "太陽丘上有數道細線，傳統常取才趣多樣，有多個可發揮方向。忙碌時可先集中一項作品做完，讓其他點子各有留存。"
+              "reading": "太陽丘上有數道細線，傳統常取才趣多樣，有多個可發揮方向。忙碌時可先集中一項作品做完，讓其他點子各有留存。",
+              "topicReadings": {
+                "wealth": {
+                  "rating": "steady",
+                  "weight": 3,
+                  "summary": "從太陽線來看，你的財務屬於細水長流型，穩健規劃就能安心累積。",
+                  "advice": null
+                },
+                "social": {
+                  "rating": "steady",
+                  "weight": 3,
+                  "summary": "從太陽線來看，你的人際互動自然不浮誇，重質不重量。",
+                  "advice": null
+                },
+                "late_life": {
+                  "rating": "steady",
+                  "weight": 3,
+                  "summary": "從太陽線來看，你的後半生節奏安穩，生活自在有餘裕。",
+                  "advice": null
+                },
+                "career": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從太陽線來看，你的事業節奏穩紮穩打，靠實力一步步累積口碑。",
+                  "advice": null
+                },
+                "talent": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從太陽線來看，你的學習節奏踏實，肯花時間鑽研就能練出真功夫。",
+                  "advice": null
+                }
+              }
             }
           ],
           "refs": [
@@ -875,7 +2558,38 @@
               "a": "左 A：無名指下清晰太陽線＋感情線上方弧形金星帶",
               "b": "右 B：掌下部斜向小指根部之健康線（水星線）與彎曲細線"
             }
-          ]
+          ],
+          "quickTopics": [
+            "wealth",
+            "social",
+            "late_life"
+          ],
+          "autoMeasure": {
+            "status": "manual",
+            "skipWhenMeasured": false
+          },
+          "noviceQuestion": {
+            "prompt": "無名指下方往掌心延伸的太陽線，像左邊清晰單條，還是右邊淡弱或雜亂？",
+            "mode": "ab",
+            "refIndex": 0,
+            "choices": [
+              {
+                "key": "left",
+                "label": "像左邊（明顯清晰）",
+                "optionId": "sun-course-1"
+              },
+              {
+                "key": "mid",
+                "label": "兩者中間（淡淡可見）",
+                "optionId": "sun-course-2"
+              },
+              {
+                "key": "right",
+                "label": "像右邊（不明顯或多短線）",
+                "optionId": "sun-course-3"
+              }
+            ]
+          }
         },
         {
           "id": "health-course",
@@ -891,7 +2605,21 @@
               "topics": [
                 "health"
               ],
-              "reading": "水星線在西式掌相也稱健康線，清楚者常被取作能留心日常節奏。可透過實際睡眠與活動記錄，了解自己何時需要休息。"
+              "reading": "水星線在西式掌相也稱健康線，清楚者常被取作能留心日常節奏。可透過實際睡眠與活動記錄，了解自己何時需要休息。",
+              "topicReadings": {
+                "health": {
+                  "rating": "steady",
+                  "weight": 3,
+                  "summary": "身體訊號敏銳，能及早察覺疲勞並調整節奏。",
+                  "advice": null
+                },
+                "late_life": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "懂得定期檢視體能，適合提早建立規律運動與健檢習慣。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "health-course-2",
@@ -900,7 +2628,21 @@
               "topics": [
                 "health"
               ],
-              "reading": "水星線時隱時現，傳統有作息易被外務打亂的讀法。可以把固定用餐和休息排入行程，逐步調整容易過度忙碌的時段。"
+              "reading": "水星線時隱時現，傳統有作息易被外務打亂的讀法。可以把固定用餐和休息排入行程，逐步調整容易過度忙碌的時段。",
+              "topicReadings": {
+                "health": {
+                  "rating": "caution",
+                  "weight": 3,
+                  "summary": "近期精力容易起伏，熬夜或壓力大時體力恢復較慢。",
+                  "advice": "把睡眠時間固定下來，每週排兩次輕量伸展或快走。"
+                },
+                "late_life": {
+                  "rating": "caution",
+                  "weight": 2,
+                  "summary": "長期透支會影響續航力，提早存「健康本」特別重要。",
+                  "advice": "從現在起少熬夜、定期健檢，累積穩定的體能基礎。"
+                }
+              }
             },
             {
               "id": "health-course-3",
@@ -909,7 +2651,21 @@
               "topics": [
                 "health"
               ],
-              "reading": "古今相法對水星線看法不一，常把無線解為掌底紋理單純。觀察日常體力時，以自己實際的感受和生活記錄為準。"
+              "reading": "古今相法對水星線看法不一，常把無線解為掌底紋理單純。觀察日常體力時，以自己實際的感受和生活記錄為準。",
+              "topicReadings": {
+                "health": {
+                  "rating": "favorable",
+                  "weight": 3,
+                  "summary": "掌中未見明顯健康線，在傳統手相中反而是體質平穩的吉象。",
+                  "advice": null
+                },
+                "late_life": {
+                  "rating": "favorable",
+                  "weight": 2,
+                  "summary": "底子扎實、消耗少，長期維持好作息就能穩健走遠。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "health-course-4",
@@ -918,7 +2674,21 @@
               "topics": [
                 "health"
               ],
-              "reading": "沿水星丘上行的線若彎折較多，在掌相裡常拿來比喻生活步調多變。可試著找出一天中適合固定下來的休息時段。"
+              "reading": "沿水星丘上行的線若彎折較多，在掌相裡常拿來比喻生活步調多變。可試著找出一天中適合固定下來的休息時段。",
+              "topicReadings": {
+                "health": {
+                  "rating": "caution",
+                  "weight": 3,
+                  "summary": "作息或腸胃負荷偏敏感，壓力容易直接反映在精神上。",
+                  "advice": "飲食清淡定時、少喝過冰飲品，累了就先休息別硬撐。"
+                },
+                "late_life": {
+                  "rating": "caution",
+                  "weight": 2,
+                  "summary": "體質需要細心保養，避免年輕時過度消耗體力。",
+                  "advice": "建立長期可持續的放鬆習慣，把休息當成正事安排。"
+                }
+              }
             }
           ],
           "refs": [
@@ -928,7 +2698,36 @@
               "a": "左 A：無名指下清晰太陽線＋感情線上方弧形金星帶",
               "b": "右 B：掌下部斜向小指根部之健康線（水星線）與彎曲細線"
             }
-          ]
+          ],
+          "quickTopics": [
+            "health"
+          ],
+          "autoMeasure": {
+            "status": "manual",
+            "skipWhenMeasured": false
+          },
+          "noviceQuestion": {
+            "prompt": "小指下方往掌根方向有沒有明顯斜紋（健康線）？（傳統上沒有或極淡反而較佳）",
+            "mode": "ab",
+            "refIndex": 0,
+            "choices": [
+              {
+                "key": "left",
+                "label": "沒有或極淡",
+                "optionId": "health-course-3"
+              },
+              {
+                "key": "mid",
+                "label": "有一條淡淡的線",
+                "optionId": "health-course-2"
+              },
+              {
+                "key": "right",
+                "label": "明顯或彎曲斷續",
+                "optionId": "health-course-4"
+              }
+            ]
+          }
         },
         {
           "id": "marriage-course",
@@ -944,7 +2743,27 @@
               "topics": [
                 "love"
               ],
-              "reading": "掌側有一條清楚短紋，舊說常以此取重視長久情分之象。若有伴侶，可以一起確認對承諾與生活安排的期待。"
+              "reading": "掌側有一條清楚短紋，舊說常以此取重視長久情分之象。若有伴侶，可以一起確認對承諾與生活安排的期待。",
+              "topicReadings": {
+                "love": {
+                  "rating": "favorable",
+                  "weight": 3,
+                  "summary": "從婚姻線來看，你在感情中真誠溫暖，容易建立互信長久的關係。",
+                  "advice": null
+                },
+                "children": {
+                  "rating": "favorable",
+                  "weight": 3,
+                  "summary": "從婚姻線來看，你與晚輩或子女緣分溫暖，互動親近有默契。",
+                  "advice": null
+                },
+                "family": {
+                  "rating": "favorable",
+                  "weight": 2,
+                  "summary": "從婚姻線來看，你的家庭根基溫暖和諧，家人之間能互相扶持。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "marriage-course-2",
@@ -953,7 +2772,27 @@
               "topics": [
                 "love"
               ],
-              "reading": "掌側短紋淡弱，在部分掌相說法中常取感情表態較含蓄。相談時可以用具體例子說明自己的感受，減少彼此猜測。"
+              "reading": "掌側短紋淡弱，在部分掌相說法中常取感情表態較含蓄。相談時可以用具體例子說明自己的感受，減少彼此猜測。",
+              "topicReadings": {
+                "love": {
+                  "rating": "steady",
+                  "weight": 3,
+                  "summary": "從婚姻線來看，你的感情態度踏實自然，重細水長流的陪伴。",
+                  "advice": null
+                },
+                "children": {
+                  "rating": "steady",
+                  "weight": 3,
+                  "summary": "從婚姻線來看，你對晚輩教養態度平和，重視陪伴與自然成長。",
+                  "advice": null
+                },
+                "family": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從婚姻線來看，你與六親關係平和，保持適當距離反而更融洽。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "marriage-course-3",
@@ -962,7 +2801,27 @@
               "topics": [
                 "love"
               ],
-              "reading": "婚姻線很淡時，掌相也會合看天紋和掌側紋勢。談關係可先回到相處經驗，看看什麼樣的分工和節奏適合彼此。"
+              "reading": "婚姻線很淡時，掌相也會合看天紋和掌側紋勢。談關係可先回到相處經驗，看看什麼樣的分工和節奏適合彼此。",
+              "topicReadings": {
+                "love": {
+                  "rating": "steady",
+                  "weight": 3,
+                  "summary": "從婚姻線來看，你的感情態度踏實自然，重細水長流的陪伴。",
+                  "advice": null
+                },
+                "children": {
+                  "rating": "steady",
+                  "weight": 3,
+                  "summary": "從婚姻線來看，你對晚輩教養態度平和，重視陪伴與自然成長。",
+                  "advice": null
+                },
+                "family": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從婚姻線來看，你與六親關係平和，保持適當距離反而更融洽。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "marriage-course-4",
@@ -971,7 +2830,27 @@
               "topics": [
                 "love"
               ],
-              "reading": "婚姻線尾部岔開，古法多取伴侶步調分歧的象。若日常安排常有拉扯，可把各自難以更動的時段先說清，再協調重疊時間。"
+              "reading": "婚姻線尾部岔開，古法多取伴侶步調分歧的象。若日常安排常有拉扯，可把各自難以更動的時段先說清，再協調重疊時間。",
+              "topicReadings": {
+                "love": {
+                  "rating": "caution",
+                  "weight": 3,
+                  "summary": "婚姻線提醒你在親密關係中容易敏感或溝通卡關，需要多點耐心。",
+                  "advice": "有委屈或期待時溫和直說，別悶在心裡讓小誤會累積。"
+                },
+                "children": {
+                  "rating": "caution",
+                  "weight": 3,
+                  "summary": "婚姻線提醒你在照顧晚輩或規畫家庭時容易操心過度，負荷偏重。",
+                  "advice": "適度放手與家人分擔責任，照顧好自己的精力才能長久陪伴。"
+                },
+                "family": {
+                  "rating": "caution",
+                  "weight": 2,
+                  "summary": "婚姻線顯示你較早學會獨立，或對家務瑣事容易放在心上。",
+                  "advice": "跟家人溝通時多報喜也適度表達需求，不必把所有事都獨自扛下。"
+                }
+              }
             }
           ],
           "refs": [
@@ -981,7 +2860,37 @@
               "a": "左 A：小指下方外側清晰單直婚姻線",
               "b": "右 B：多條淡弱短線且末端明顯分岔"
             }
-          ]
+          ],
+          "quickTopics": [
+            "love",
+            "children"
+          ],
+          "autoMeasure": {
+            "status": "manual",
+            "skipWhenMeasured": false
+          },
+          "noviceQuestion": {
+            "prompt": "看小指側面感情線上方的婚姻線，像左邊清晰單條，還是右邊淡弱或末端分岔？",
+            "mode": "ab",
+            "refIndex": 0,
+            "choices": [
+              {
+                "key": "left",
+                "label": "像左邊（清晰平順）",
+                "optionId": "marriage-course-1"
+              },
+              {
+                "key": "mid",
+                "label": "兩者中間（淡弱或不明顯）",
+                "optionId": "marriage-course-2"
+              },
+              {
+                "key": "right",
+                "label": "像右邊（末端分岔）",
+                "optionId": "marriage-course-4"
+              }
+            ]
+          }
         },
         {
           "id": "girdle-course",
@@ -998,7 +2907,27 @@
                 "love",
                 "character"
               ],
-              "reading": "金星帶弧形清楚，在西式掌相常配審美敏銳與情感細緻。欣賞音樂或創作時可以留意哪些質感能讓自己放鬆。"
+              "reading": "金星帶弧形清楚，在西式掌相常配審美敏銳與情感細緻。欣賞音樂或創作時可以留意哪些質感能讓自己放鬆。",
+              "topicReadings": {
+                "social": {
+                  "rating": "favorable",
+                  "weight": 3,
+                  "summary": "審美敏銳、氣質迷人，很能體察他人情緒並建立好感。",
+                  "advice": null
+                },
+                "love": {
+                  "rating": "caution",
+                  "weight": 2,
+                  "summary": "對感情期待較浪漫、情緒起伏敏感，容易想太多。",
+                  "advice": "把內心期待直接說出來，別讓對方猜，感情會更輕鬆。"
+                },
+                "talent": {
+                  "rating": "favorable",
+                  "weight": 2,
+                  "summary": "對藝術、文字或美學有天然直覺，表達力特別有感染力。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "girdle-course-2",
@@ -1008,7 +2937,27 @@
                 "love",
                 "character"
               ],
-              "reading": "金星帶斷續常用來形容感受隨氣氛起伏。需要回應別人的情緒時，可以先確認自己有多少餘裕，再決定介入的程度。"
+              "reading": "金星帶斷續常用來形容感受隨氣氛起伏。需要回應別人的情緒時，可以先確認自己有多少餘裕，再決定介入的程度。",
+              "topicReadings": {
+                "social": {
+                  "rating": "steady",
+                  "weight": 3,
+                  "summary": "從金星帶來看，你的人際互動自然不浮誇，重質不重量。",
+                  "advice": null
+                },
+                "love": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從金星帶來看，你的感情態度踏實自然，重細水長流的陪伴。",
+                  "advice": null
+                },
+                "talent": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從金星帶來看，你的學習節奏踏實，肯花時間鑽研就能練出真功夫。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "girdle-course-3",
@@ -1018,7 +2967,27 @@
                 "love",
                 "character"
               ],
-              "reading": "沒有明顯金星帶是常見形態，部分相法取情緒表達較直接之意。和親友談感受時，可以用一件日常小事作為開頭。"
+              "reading": "沒有明顯金星帶是常見形態，部分相法取情緒表達較直接之意。和親友談感受時，可以用一件日常小事作為開頭。",
+              "topicReadings": {
+                "social": {
+                  "rating": "steady",
+                  "weight": 3,
+                  "summary": "從金星帶來看，你的人際互動自然不浮誇，重質不重量。",
+                  "advice": null
+                },
+                "love": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從金星帶來看，你的感情態度踏實自然，重細水長流的陪伴。",
+                  "advice": null
+                },
+                "talent": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從金星帶來看，你的學習節奏踏實，肯花時間鑽研就能練出真功夫。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "girdle-course-4",
@@ -1028,7 +2997,27 @@
                 "love",
                 "character"
               ],
-              "reading": "金星帶疊成兩弧，舊說往往取感受強、容易掛念細節。社交密集時可替自己留下短暫安靜時間，整理哪些事情值得回應。"
+              "reading": "金星帶疊成兩弧，舊說往往取感受強、容易掛念細節。社交密集時可替自己留下短暫安靜時間，整理哪些事情值得回應。",
+              "topicReadings": {
+                "social": {
+                  "rating": "caution",
+                  "weight": 3,
+                  "summary": "金星帶顯示你在人際往來中容易吃悶虧，或因太直率產生小摩擦。",
+                  "advice": "合作前先把界線與分工講清楚，多一分傾聽就能減少誤會。"
+                },
+                "love": {
+                  "rating": "caution",
+                  "weight": 2,
+                  "summary": "金星帶提醒你在親密關係中容易敏感或溝通卡關，需要多點耐心。",
+                  "advice": "有委屈或期待時溫和直說，別悶在心裡讓小誤會累積。"
+                },
+                "talent": {
+                  "rating": "caution",
+                  "weight": 2,
+                  "summary": "金星帶顯示你學習時容易分心或急於求成，需要更有系統的方法。",
+                  "advice": "一次鎖定一項核心技能做小步練習，累積成就感會進步更快。"
+                }
+              }
             }
           ],
           "refs": [
@@ -1038,7 +3027,36 @@
               "a": "左 A：無名指下清晰太陽線＋感情線上方弧形金星帶",
               "b": "右 B：掌下部斜向小指根部之健康線（水星線）與彎曲細線"
             }
-          ]
+          ],
+          "quickTopics": [
+            "social"
+          ],
+          "autoMeasure": {
+            "status": "manual",
+            "skipWhenMeasured": false
+          },
+          "noviceQuestion": {
+            "prompt": "食指到無名指根部下方，有弧形細紋（金星帶）嗎？",
+            "mode": "ab",
+            "refIndex": 0,
+            "choices": [
+              {
+                "key": "left",
+                "label": "像左邊（清晰弧線）",
+                "optionId": "girdle-course-1"
+              },
+              {
+                "key": "mid",
+                "label": "兩者中間（淡弱或沒有）",
+                "optionId": "girdle-course-3"
+              },
+              {
+                "key": "right",
+                "label": "像右邊（雙弧交疊）",
+                "optionId": "girdle-course-4"
+              }
+            ]
+          }
         },
         {
           "id": "wrist-course",
@@ -1055,7 +3073,39 @@
                 "health",
                 "wealth"
               ],
-              "reading": "手頸線又叫腕紋，傳統喜見連貫清晰，取生活根基穩妥之象。可把規律作息與基本生活安排當作長期積累來看。"
+              "reading": "手頸線又叫腕紋，傳統喜見連貫清晰，取生活根基穩妥之象。可把規律作息與基本生活安排當作長期積累來看。",
+              "topicReadings": {
+                "health": {
+                  "rating": "favorable",
+                  "weight": 3,
+                  "summary": "從手頸線來看，你的先天體質與元氣底子不錯，恢復力相對穩健。",
+                  "advice": null
+                },
+                "children": {
+                  "rating": "favorable",
+                  "weight": 3,
+                  "summary": "從手頸線來看，你與晚輩或子女緣分溫暖，互動親近有默契。",
+                  "advice": null
+                },
+                "late_life": {
+                  "rating": "favorable",
+                  "weight": 3,
+                  "summary": "從手頸線來看，你的中晚年根基厚實，越往後走越能享受累積的成果。",
+                  "advice": null
+                },
+                "wealth": {
+                  "rating": "favorable",
+                  "weight": 2,
+                  "summary": "從手頸線來看，你的理財直覺與蓄財底氣不錯，資源容易越聚越穩。",
+                  "advice": null
+                },
+                "family": {
+                  "rating": "favorable",
+                  "weight": 2,
+                  "summary": "從手頸線來看，你的家庭根基溫暖和諧，家人之間能互相扶持。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "wrist-course-2",
@@ -1065,7 +3115,39 @@
                 "health",
                 "wealth"
               ],
-              "reading": "腕部橫紋斷續，古法有根基要靠後天整理的說法。若近期行程紛雜，可先把固定收支和每週休整時間寫成清單。"
+              "reading": "腕部橫紋斷續，古法有根基要靠後天整理的說法。若近期行程紛雜，可先把固定收支和每週休整時間寫成清單。",
+              "topicReadings": {
+                "health": {
+                  "rating": "steady",
+                  "weight": 3,
+                  "summary": "從手頸線來看，你的精力狀態平順，維持規律生活就能保持好氣色。",
+                  "advice": null
+                },
+                "children": {
+                  "rating": "steady",
+                  "weight": 3,
+                  "summary": "從手頸線來看，你對晚輩教養態度平和，重視陪伴與自然成長。",
+                  "advice": null
+                },
+                "late_life": {
+                  "rating": "steady",
+                  "weight": 3,
+                  "summary": "從手頸線來看，你的後半生節奏安穩，生活自在有餘裕。",
+                  "advice": null
+                },
+                "wealth": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從手頸線來看，你的財務屬於細水長流型，穩健規劃就能安心累積。",
+                  "advice": null
+                },
+                "family": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從手頸線來看，你與六親關係平和，保持適當距離反而更融洽。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "wrist-course-3",
@@ -1075,7 +3157,39 @@
                 "health",
                 "wealth"
               ],
-              "reading": "腕紋很淡時，觀手可以稍微放鬆手腕，在自然光下再看。相法也會參照掌根厚薄，將這類紋形理解為日常習慣有調整空間。"
+              "reading": "腕紋很淡時，觀手可以稍微放鬆手腕，在自然光下再看。相法也會參照掌根厚薄，將這類紋形理解為日常習慣有調整空間。",
+              "topicReadings": {
+                "health": {
+                  "rating": "steady",
+                  "weight": 3,
+                  "summary": "從手頸線來看，你的精力狀態平順，維持規律生活就能保持好氣色。",
+                  "advice": null
+                },
+                "children": {
+                  "rating": "steady",
+                  "weight": 3,
+                  "summary": "從手頸線來看，你對晚輩教養態度平和，重視陪伴與自然成長。",
+                  "advice": null
+                },
+                "late_life": {
+                  "rating": "steady",
+                  "weight": 3,
+                  "summary": "從手頸線來看，你的後半生節奏安穩，生活自在有餘裕。",
+                  "advice": null
+                },
+                "wealth": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從手頸線來看，你的財務屬於細水長流型，穩健規劃就能安心累積。",
+                  "advice": null
+                },
+                "family": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從手頸線來看，你與六親關係平和，保持適當距離反而更融洽。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "wrist-course-4",
@@ -1085,7 +3199,39 @@
                 "health",
                 "wealth"
               ],
-              "reading": "首道腕紋向掌心拱起，舊相法有根基起伏的取象。可把它當作整理生活節奏的契機，挑一項最容易維持的習慣開始。"
+              "reading": "首道腕紋向掌心拱起，舊相法有根基起伏的取象。可把它當作整理生活節奏的契機，挑一項最容易維持的習慣開始。",
+              "topicReadings": {
+                "health": {
+                  "rating": "caution",
+                  "weight": 3,
+                  "summary": "久坐或過度勞累時腰腹容易疲憊，需要適度舒緩。",
+                  "advice": "每工作一小時起身伸展五分鐘，維持良好循環。"
+                },
+                "children": {
+                  "rating": "caution",
+                  "weight": 3,
+                  "summary": "骨盆與下腹體質較敏感，備孕或體力調養需多一分細心。",
+                  "advice": "平日留意保暖與核心肌群鍛鍊，有規劃時提早做健康檢查。"
+                },
+                "late_life": {
+                  "rating": "steady",
+                  "weight": 3,
+                  "summary": "從手頸線來看，你的後半生節奏安穩，生活自在有餘裕。",
+                  "advice": null
+                },
+                "wealth": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從手頸線來看，你的財務屬於細水長流型，穩健規劃就能安心累積。",
+                  "advice": null
+                },
+                "family": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從手頸線來看，你與六親關係平和，保持適當距離反而更融洽。",
+                  "advice": null
+                }
+              }
             }
           ],
           "refs": [
@@ -1095,7 +3241,38 @@
               "a": "左 A：三條清晰平直、連續不斷之手頸線",
               "b": "右 B：紋路淡弱斷續且首線明顯向掌心拱起"
             }
-          ]
+          ],
+          "quickTopics": [
+            "health",
+            "children",
+            "late_life"
+          ],
+          "autoMeasure": {
+            "status": "manual",
+            "skipWhenMeasured": false
+          },
+          "noviceQuestion": {
+            "prompt": "看手腕內側的手頸線，像左邊清晰平直 2～3 條，還是右邊模糊、斷續或向上拱起？",
+            "mode": "ab",
+            "refIndex": 0,
+            "choices": [
+              {
+                "key": "left",
+                "label": "像左邊（清晰平直）",
+                "optionId": "wrist-course-1"
+              },
+              {
+                "key": "mid",
+                "label": "兩者中間（淡弱斷續）",
+                "optionId": "wrist-course-2"
+              },
+              {
+                "key": "right",
+                "label": "像右邊（向掌心拱起）",
+                "optionId": "wrist-course-4"
+              }
+            ]
+          }
         }
       ]
     },
@@ -1119,7 +3296,39 @@
                 "love",
                 "health"
               ],
-              "reading": "金星丘豐厚多取親和、愛照顧與樂於活動之意。安排聚會時，也可為自己留一段休息，讓熱心能維持得久一些。"
+              "reading": "金星丘豐厚多取親和、愛照顧與樂於活動之意。安排聚會時，也可為自己留一段休息，讓熱心能維持得久一些。",
+              "topicReadings": {
+                "love": {
+                  "rating": "favorable",
+                  "weight": 3,
+                  "summary": "從金星丘來看，你在感情中真誠溫暖，容易建立互信長久的關係。",
+                  "advice": null
+                },
+                "health": {
+                  "rating": "favorable",
+                  "weight": 3,
+                  "summary": "從金星丘來看，你的先天體質與元氣底子不錯，恢復力相對穩健。",
+                  "advice": null
+                },
+                "children": {
+                  "rating": "favorable",
+                  "weight": 3,
+                  "summary": "從金星丘來看，你與晚輩或子女緣分溫暖，互動親近有默契。",
+                  "advice": null
+                },
+                "family": {
+                  "rating": "favorable",
+                  "weight": 3,
+                  "summary": "從金星丘來看，你的家庭根基溫暖和諧，家人之間能互相扶持。",
+                  "advice": null
+                },
+                "late_life": {
+                  "rating": "favorable",
+                  "weight": 2,
+                  "summary": "從金星丘來看，你的中晚年根基厚實，越往後走越能享受累積的成果。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "venus-mount-2",
@@ -1129,7 +3338,39 @@
                 "love",
                 "health"
               ],
-              "reading": "金星丘平和在相法配情感和活動量有節制。陪伴親友時，可以挑一個自己能穩定投入的方式，建立舒適的互動節奏。"
+              "reading": "金星丘平和在相法配情感和活動量有節制。陪伴親友時，可以挑一個自己能穩定投入的方式，建立舒適的互動節奏。",
+              "topicReadings": {
+                "love": {
+                  "rating": "steady",
+                  "weight": 3,
+                  "summary": "從金星丘來看，你的感情態度踏實自然，重細水長流的陪伴。",
+                  "advice": null
+                },
+                "health": {
+                  "rating": "steady",
+                  "weight": 3,
+                  "summary": "從金星丘來看，你的精力狀態平順，維持規律生活就能保持好氣色。",
+                  "advice": null
+                },
+                "children": {
+                  "rating": "steady",
+                  "weight": 3,
+                  "summary": "從金星丘來看，你對晚輩教養態度平和，重視陪伴與自然成長。",
+                  "advice": null
+                },
+                "family": {
+                  "rating": "steady",
+                  "weight": 3,
+                  "summary": "從金星丘來看，你與六親關係平和，保持適當距離反而更融洽。",
+                  "advice": null
+                },
+                "late_life": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從金星丘來看，你的後半生節奏安穩，生活自在有餘裕。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "venus-mount-3",
@@ -1139,7 +3380,39 @@
                 "love",
                 "health"
               ],
-              "reading": "金星丘薄常被讀作情感收斂或偏好安靜。要向親友表達關心，可以用短訊或一起做一件小事，按自己的步調來。"
+              "reading": "金星丘薄常被讀作情感收斂或偏好安靜。要向親友表達關心，可以用短訊或一起做一件小事，按自己的步調來。",
+              "topicReadings": {
+                "love": {
+                  "rating": "caution",
+                  "weight": 3,
+                  "summary": "金星丘提醒你在親密關係中容易敏感或溝通卡關，需要多點耐心。",
+                  "advice": "有委屈或期待時溫和直說，別悶在心裡讓小誤會累積。"
+                },
+                "health": {
+                  "rating": "caution",
+                  "weight": 3,
+                  "summary": "金星丘提醒你近期體力與作息容易受壓力影響，別忽略身體疲勞訊號。",
+                  "advice": "把睡眠與規律運動排進日常行程，定期健檢就是最好的保養。"
+                },
+                "children": {
+                  "rating": "caution",
+                  "weight": 3,
+                  "summary": "金星丘提醒你在照顧晚輩或規畫家庭時容易操心過度，負荷偏重。",
+                  "advice": "適度放手與家人分擔責任，照顧好自己的精力才能長久陪伴。"
+                },
+                "family": {
+                  "rating": "caution",
+                  "weight": 3,
+                  "summary": "金星丘顯示你較早學會獨立，或對家務瑣事容易放在心上。",
+                  "advice": "跟家人溝通時多報喜也適度表達需求，不必把所有事都獨自扛下。"
+                },
+                "late_life": {
+                  "rating": "caution",
+                  "weight": 2,
+                  "summary": "金星丘提醒你後半生安穩來自提早鋪路，現在的理財與健康習慣很關鍵。",
+                  "advice": "提早規劃退休財務與生活興趣，穩步累積就能越走越踏實。"
+                }
+              }
             },
             {
               "id": "venus-mount-4",
@@ -1149,7 +3422,39 @@
                 "love",
                 "health"
               ],
-              "reading": "艮宮肉墊若有雜紋，舊說常聯想到人情牽絆多。答應替人分擔之前，可以先看看自己的時間，再約一個能做到的範圍。"
+              "reading": "艮宮肉墊若有雜紋，舊說常聯想到人情牽絆多。答應替人分擔之前，可以先看看自己的時間，再約一個能做到的範圍。",
+              "topicReadings": {
+                "love": {
+                  "rating": "caution",
+                  "weight": 3,
+                  "summary": "金星丘提醒你在親密關係中容易敏感或溝通卡關，需要多點耐心。",
+                  "advice": "有委屈或期待時溫和直說，別悶在心裡讓小誤會累積。"
+                },
+                "health": {
+                  "rating": "caution",
+                  "weight": 3,
+                  "summary": "金星丘提醒你近期體力與作息容易受壓力影響，別忽略身體疲勞訊號。",
+                  "advice": "把睡眠與規律運動排進日常行程，定期健檢就是最好的保養。"
+                },
+                "children": {
+                  "rating": "caution",
+                  "weight": 3,
+                  "summary": "金星丘提醒你在照顧晚輩或規畫家庭時容易操心過度，負荷偏重。",
+                  "advice": "適度放手與家人分擔責任，照顧好自己的精力才能長久陪伴。"
+                },
+                "family": {
+                  "rating": "caution",
+                  "weight": 3,
+                  "summary": "金星丘顯示你較早學會獨立，或對家務瑣事容易放在心上。",
+                  "advice": "跟家人溝通時多報喜也適度表達需求，不必把所有事都獨自扛下。"
+                },
+                "late_life": {
+                  "rating": "caution",
+                  "weight": 2,
+                  "summary": "金星丘提醒你後半生安穩來自提早鋪路，現在的理財與健康習慣很關鍵。",
+                  "advice": "提早規劃退休財務與生活興趣，穩步累積就能越走越踏實。"
+                }
+              }
             }
           ],
           "refs": [
@@ -1159,7 +3464,39 @@
               "a": "左 A：金星丘、月丘與指下掌丘飽滿隆起、氣色紅潤",
               "b": "右 B：各掌丘平坦薄弱、掌心偏乾癟凹陷"
             }
-          ]
+          ],
+          "quickTopics": [
+            "love",
+            "health",
+            "children",
+            "family"
+          ],
+          "autoMeasure": {
+            "status": "manual",
+            "skipWhenMeasured": false
+          },
+          "noviceQuestion": {
+            "prompt": "大拇指根部這塊掌肉（金星丘），像左邊厚實有彈性，還是右邊扁平或雜紋多？",
+            "mode": "ab",
+            "refIndex": 0,
+            "choices": [
+              {
+                "key": "left",
+                "label": "像左邊（飽滿有彈性）",
+                "optionId": "venus-mount-1"
+              },
+              {
+                "key": "mid",
+                "label": "兩者中間（平坦適中）",
+                "optionId": "venus-mount-2"
+              },
+              {
+                "key": "right",
+                "label": "像右邊（偏薄或雜紋多）",
+                "optionId": "venus-mount-3"
+              }
+            ]
+          }
         },
         {
           "id": "jupiter-mount",
@@ -1176,7 +3513,27 @@
                 "career",
                 "character"
               ],
-              "reading": "木星丘隆起常被取作志向明白、願意主事，在分工場合也有帶頭之意。可試著聽完每人的想法，再整合成共同計畫。"
+              "reading": "木星丘隆起常被取作志向明白、願意主事，在分工場合也有帶頭之意。可試著聽完每人的想法，再整合成共同計畫。",
+              "topicReadings": {
+                "career": {
+                  "rating": "favorable",
+                  "weight": 3,
+                  "summary": "從木星丘來看，你在職場上有清晰方向與推動力，容易獲得重用。",
+                  "advice": null
+                },
+                "personality": {
+                  "rating": "favorable",
+                  "weight": 2,
+                  "summary": "從木星丘來看，你自帶沉穩自信的氣場，待人接物大方得體。",
+                  "advice": null
+                },
+                "social": {
+                  "rating": "favorable",
+                  "weight": 2,
+                  "summary": "從木星丘來看，你親和力佳、容易結交志同道合的朋友與貴人。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "jupiter-mount-2",
@@ -1186,7 +3543,27 @@
                 "career",
                 "character"
               ],
-              "reading": "巽宮適中常解作有進取心又能與人配合。接下任務時可列出最想達成的兩件事，談清各自可決定的範圍。"
+              "reading": "巽宮適中常解作有進取心又能與人配合。接下任務時可列出最想達成的兩件事，談清各自可決定的範圍。",
+              "topicReadings": {
+                "career": {
+                  "rating": "steady",
+                  "weight": 3,
+                  "summary": "從木星丘來看，你的事業節奏穩紮穩打，靠實力一步步累積口碑。",
+                  "advice": null
+                },
+                "personality": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從木星丘來看，你的性格平衡務實，懂得視情況調整步調。",
+                  "advice": null
+                },
+                "social": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從木星丘來看，你的人際互動自然不浮誇，重質不重量。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "jupiter-mount-3",
@@ -1196,7 +3573,27 @@
                 "career",
                 "character"
               ],
-              "reading": "木星丘低平在西式掌相常配較少爭先、喜歡安靜做事。若想增加主動性，可以由自己熟悉的一項小任務練習主持。"
+              "reading": "木星丘低平在西式掌相常配較少爭先、喜歡安靜做事。若想增加主動性，可以由自己熟悉的一項小任務練習主持。",
+              "topicReadings": {
+                "career": {
+                  "rating": "caution",
+                  "weight": 3,
+                  "summary": "木星丘顯示職場步調較易遇到變動或獨自扛責的情況。",
+                  "advice": "遇到任務高峰時先排出優先順序，主動尋求協作分攤壓力。"
+                },
+                "personality": {
+                  "rating": "caution",
+                  "weight": 2,
+                  "summary": "木星丘顯示你內心承壓時容易急躁或想太多，情緒起伏較明顯。",
+                  "advice": "做重要決定前先深呼吸沉澱五分鐘，給自己一點緩衝空間。"
+                },
+                "social": {
+                  "rating": "caution",
+                  "weight": 2,
+                  "summary": "木星丘顯示你在人際往來中容易吃悶虧，或因太直率產生小摩擦。",
+                  "advice": "合作前先把界線與分工講清楚，多一分傾聽就能減少誤會。"
+                }
+              }
             },
             {
               "id": "jupiter-mount-4",
@@ -1206,7 +3603,27 @@
                 "career",
                 "character"
               ],
-              "reading": "木星丘有十字在部分相法取人情機緣，多雜紋則常讀成主事牽制多。與人共事前可先釐清責任和決策程序，再開始推進。"
+              "reading": "木星丘有十字在部分相法取人情機緣，多雜紋則常讀成主事牽制多。與人共事前可先釐清責任和決策程序，再開始推進。",
+              "topicReadings": {
+                "career": {
+                  "rating": "caution",
+                  "weight": 3,
+                  "summary": "木星丘顯示職場步調較易遇到變動或獨自扛責的情況。",
+                  "advice": "遇到任務高峰時先排出優先順序，主動尋求協作分攤壓力。"
+                },
+                "personality": {
+                  "rating": "caution",
+                  "weight": 2,
+                  "summary": "木星丘顯示你內心承壓時容易急躁或想太多，情緒起伏較明顯。",
+                  "advice": "做重要決定前先深呼吸沉澱五分鐘，給自己一點緩衝空間。"
+                },
+                "social": {
+                  "rating": "caution",
+                  "weight": 2,
+                  "summary": "木星丘顯示你在人際往來中容易吃悶虧，或因太直率產生小摩擦。",
+                  "advice": "合作前先把界線與分工講清楚，多一分傾聽就能減少誤會。"
+                }
+              }
             }
           ],
           "refs": [
@@ -1216,7 +3633,36 @@
               "a": "左 A：金星丘、月丘與指下掌丘飽滿隆起、氣色紅潤",
               "b": "右 B：各掌丘平坦薄弱、掌心偏乾癟凹陷"
             }
-          ]
+          ],
+          "quickTopics": [
+            "career"
+          ],
+          "autoMeasure": {
+            "status": "manual",
+            "skipWhenMeasured": false
+          },
+          "noviceQuestion": {
+            "prompt": "食指正下方這塊掌肉（木星丘），像左邊微隆飽滿，還是右邊平坦偏陷？",
+            "mode": "ab",
+            "refIndex": 0,
+            "choices": [
+              {
+                "key": "left",
+                "label": "像左邊（飽滿隆起）",
+                "optionId": "jupiter-mount-1"
+              },
+              {
+                "key": "mid",
+                "label": "兩者中間（平坦適中）",
+                "optionId": "jupiter-mount-2"
+              },
+              {
+                "key": "right",
+                "label": "像右邊（凹陷或雜紋多）",
+                "optionId": "jupiter-mount-3"
+              }
+            ]
+          }
         },
         {
           "id": "saturn-mount",
@@ -1233,7 +3679,27 @@
                 "character",
                 "career"
               ],
-              "reading": "土星丘高在西式掌相配沉靜、耐得住長期工作。若一項任務需要細查，可安排無干擾的時段，並保留交叉核對的機會。"
+              "reading": "土星丘高在西式掌相配沉靜、耐得住長期工作。若一項任務需要細查，可安排無干擾的時段，並保留交叉核對的機會。",
+              "topicReadings": {
+                "personality": {
+                  "rating": "favorable",
+                  "weight": 2,
+                  "summary": "從土星丘來看，你自帶沉穩自信的氣場，待人接物大方得體。",
+                  "advice": null
+                },
+                "late_life": {
+                  "rating": "favorable",
+                  "weight": 2,
+                  "summary": "從土星丘來看，你的中晚年根基厚實，越往後走越能享受累積的成果。",
+                  "advice": null
+                },
+                "talent": {
+                  "rating": "favorable",
+                  "weight": 2,
+                  "summary": "從土星丘來看，你的領悟力與吸收力強，在專業或才藝上很有亮點。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "saturn-mount-2",
@@ -1243,7 +3709,27 @@
                 "character",
                 "career"
               ],
-              "reading": "土星丘平坦適中常象徵審慎與行動步調穩定。遇到難題時，可以先排出可完成的小步驟，逐項核對進度。"
+              "reading": "土星丘平坦適中常象徵審慎與行動步調穩定。遇到難題時，可以先排出可完成的小步驟，逐項核對進度。",
+              "topicReadings": {
+                "personality": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從土星丘來看，你的性格平衡務實，懂得視情況調整步調。",
+                  "advice": null
+                },
+                "late_life": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從土星丘來看，你的後半生節奏安穩，生活自在有餘裕。",
+                  "advice": null
+                },
+                "talent": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從土星丘來看，你的學習節奏踏實，肯花時間鑽研就能練出真功夫。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "saturn-mount-3",
@@ -1253,7 +3739,27 @@
                 "character",
                 "career"
               ],
-              "reading": "丘低常被讀作喜歡變化，對耗時而單調的工作較難久坐。可以設短時段集中完成一部分，完成後再起身活動。"
+              "reading": "丘低常被讀作喜歡變化，對耗時而單調的工作較難久坐。可以設短時段集中完成一部分，完成後再起身活動。",
+              "topicReadings": {
+                "personality": {
+                  "rating": "caution",
+                  "weight": 2,
+                  "summary": "土星丘顯示你內心承壓時容易急躁或想太多，情緒起伏較明顯。",
+                  "advice": "做重要決定前先深呼吸沉澱五分鐘，給自己一點緩衝空間。"
+                },
+                "late_life": {
+                  "rating": "caution",
+                  "weight": 2,
+                  "summary": "土星丘提醒你後半生安穩來自提早鋪路，現在的理財與健康習慣很關鍵。",
+                  "advice": "提早規劃退休財務與生活興趣，穩步累積就能越走越踏實。"
+                },
+                "talent": {
+                  "rating": "caution",
+                  "weight": 2,
+                  "summary": "土星丘顯示你學習時容易分心或急於求成，需要更有系統的方法。",
+                  "advice": "一次鎖定一項核心技能做小步練習，累積成就感會進步更快。"
+                }
+              }
             },
             {
               "id": "saturn-mount-4",
@@ -1263,7 +3769,27 @@
                 "character",
                 "career"
               ],
-              "reading": "離宮左方有雜紋，舊說有操心、思慮打結的取象。若同一件事反覆推敲，可寫下眼下能決定的部分和仍待確認的事項。"
+              "reading": "離宮左方有雜紋，舊說有操心、思慮打結的取象。若同一件事反覆推敲，可寫下眼下能決定的部分和仍待確認的事項。",
+              "topicReadings": {
+                "personality": {
+                  "rating": "caution",
+                  "weight": 2,
+                  "summary": "土星丘顯示你內心承壓時容易急躁或想太多，情緒起伏較明顯。",
+                  "advice": "做重要決定前先深呼吸沉澱五分鐘，給自己一點緩衝空間。"
+                },
+                "late_life": {
+                  "rating": "caution",
+                  "weight": 2,
+                  "summary": "土星丘提醒你後半生安穩來自提早鋪路，現在的理財與健康習慣很關鍵。",
+                  "advice": "提早規劃退休財務與生活興趣，穩步累積就能越走越踏實。"
+                },
+                "talent": {
+                  "rating": "caution",
+                  "weight": 2,
+                  "summary": "土星丘顯示你學習時容易分心或急於求成，需要更有系統的方法。",
+                  "advice": "一次鎖定一項核心技能做小步練習，累積成就感會進步更快。"
+                }
+              }
             }
           ],
           "refs": [
@@ -1273,7 +3799,34 @@
               "a": "左 A：金星丘、月丘與指下掌丘飽滿隆起、氣色紅潤",
               "b": "右 B：各掌丘平坦薄弱、掌心偏乾癟凹陷"
             }
-          ]
+          ],
+          "quickTopics": [],
+          "autoMeasure": {
+            "status": "manual",
+            "skipWhenMeasured": false
+          },
+          "noviceQuestion": {
+            "prompt": "中指下方這塊掌肉（土星丘），像左邊平順適中，還是右邊明顯凹陷或雜紋多？",
+            "mode": "ab",
+            "refIndex": 0,
+            "choices": [
+              {
+                "key": "left",
+                "label": "像左邊（飽滿或平順）",
+                "optionId": "saturn-mount-2"
+              },
+              {
+                "key": "mid",
+                "label": "略微隆起",
+                "optionId": "saturn-mount-1"
+              },
+              {
+                "key": "right",
+                "label": "像右邊（凹陷或雜紋多）",
+                "optionId": "saturn-mount-3"
+              }
+            ]
+          }
         },
         {
           "id": "apollo-mount",
@@ -1290,7 +3843,33 @@
                 "career",
                 "character"
               ],
-              "reading": "太陽丘豐滿常與審美、表現和作品受重視相連。可選一項喜歡的作品定期展示，透過實際回饋細修風格與技巧。"
+              "reading": "太陽丘豐滿常與審美、表現和作品受重視相連。可選一項喜歡的作品定期展示，透過實際回饋細修風格與技巧。",
+              "topicReadings": {
+                "social": {
+                  "rating": "favorable",
+                  "weight": 3,
+                  "summary": "從太陽丘來看，你親和力佳、容易結交志同道合的朋友與貴人。",
+                  "advice": null
+                },
+                "talent": {
+                  "rating": "favorable",
+                  "weight": 3,
+                  "summary": "從太陽丘來看，你的領悟力與吸收力強，在專業或才藝上很有亮點。",
+                  "advice": null
+                },
+                "career": {
+                  "rating": "favorable",
+                  "weight": 2,
+                  "summary": "從太陽丘來看，你在職場上有清晰方向與推動力，容易獲得重用。",
+                  "advice": null
+                },
+                "wealth": {
+                  "rating": "favorable",
+                  "weight": 2,
+                  "summary": "從太陽丘來看，你的理財直覺與蓄財底氣不錯，資源容易越聚越穩。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "apollo-mount-2",
@@ -1300,7 +3879,33 @@
                 "career",
                 "character"
               ],
-              "reading": "離宮肉墊適中，掌相取表達與做事能相配。想推介自己的成果時，可以先整理最能說明實際成效的一個例子。"
+              "reading": "離宮肉墊適中，掌相取表達與做事能相配。想推介自己的成果時，可以先整理最能說明實際成效的一個例子。",
+              "topicReadings": {
+                "social": {
+                  "rating": "steady",
+                  "weight": 3,
+                  "summary": "從太陽丘來看，你的人際互動自然不浮誇，重質不重量。",
+                  "advice": null
+                },
+                "talent": {
+                  "rating": "steady",
+                  "weight": 3,
+                  "summary": "從太陽丘來看，你的學習節奏踏實，肯花時間鑽研就能練出真功夫。",
+                  "advice": null
+                },
+                "career": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從太陽丘來看，你的事業節奏穩紮穩打，靠實力一步步累積口碑。",
+                  "advice": null
+                },
+                "wealth": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從太陽丘來看，你的財務屬於細水長流型，穩健規劃就能安心累積。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "apollo-mount-3",
@@ -1310,7 +3915,33 @@
                 "career",
                 "character"
               ],
-              "reading": "太陽丘凹薄在掌相常配較少主動展現。想讓合作夥伴看見付出時，可以用短短幾句交代完成的部分與下一步。"
+              "reading": "太陽丘凹薄在掌相常配較少主動展現。想讓合作夥伴看見付出時，可以用短短幾句交代完成的部分與下一步。",
+              "topicReadings": {
+                "social": {
+                  "rating": "caution",
+                  "weight": 3,
+                  "summary": "太陽丘顯示你在人際往來中容易吃悶虧，或因太直率產生小摩擦。",
+                  "advice": "合作前先把界線與分工講清楚，多一分傾聽就能減少誤會。"
+                },
+                "talent": {
+                  "rating": "caution",
+                  "weight": 3,
+                  "summary": "太陽丘顯示你學習時容易分心或急於求成，需要更有系統的方法。",
+                  "advice": "一次鎖定一項核心技能做小步練習，累積成就感會進步更快。"
+                },
+                "career": {
+                  "rating": "caution",
+                  "weight": 2,
+                  "summary": "太陽丘顯示職場步調較易遇到變動或獨自扛責的情況。",
+                  "advice": "遇到任務高峰時先排出優先順序，主動尋求協作分攤壓力。"
+                },
+                "wealth": {
+                  "rating": "caution",
+                  "weight": 2,
+                  "summary": "太陽丘提醒你現金流或大筆開銷容易出現波動，守財需要紀律。",
+                  "advice": "建立「先存後花」的固定儲蓄習慣，投資前先設好停損與預算。"
+                }
+              }
             },
             {
               "id": "apollo-mount-4",
@@ -1320,7 +3951,33 @@
                 "career",
                 "character"
               ],
-              "reading": "太陽丘有十字、雜紋時，舊說常聯想外界評價牽動心情。可以挑選熟悉工作內容的人請益，再決定哪些意見適合採用。"
+              "reading": "太陽丘有十字、雜紋時，舊說常聯想外界評價牽動心情。可以挑選熟悉工作內容的人請益，再決定哪些意見適合採用。",
+              "topicReadings": {
+                "social": {
+                  "rating": "caution",
+                  "weight": 3,
+                  "summary": "太陽丘顯示你在人際往來中容易吃悶虧，或因太直率產生小摩擦。",
+                  "advice": "合作前先把界線與分工講清楚，多一分傾聽就能減少誤會。"
+                },
+                "talent": {
+                  "rating": "caution",
+                  "weight": 3,
+                  "summary": "太陽丘顯示你學習時容易分心或急於求成，需要更有系統的方法。",
+                  "advice": "一次鎖定一項核心技能做小步練習，累積成就感會進步更快。"
+                },
+                "career": {
+                  "rating": "caution",
+                  "weight": 2,
+                  "summary": "太陽丘顯示職場步調較易遇到變動或獨自扛責的情況。",
+                  "advice": "遇到任務高峰時先排出優先順序，主動尋求協作分攤壓力。"
+                },
+                "wealth": {
+                  "rating": "caution",
+                  "weight": 2,
+                  "summary": "太陽丘提醒你現金流或大筆開銷容易出現波動，守財需要紀律。",
+                  "advice": "建立「先存後花」的固定儲蓄習慣，投資前先設好停損與預算。"
+                }
+              }
             }
           ],
           "refs": [
@@ -1330,7 +3987,37 @@
               "a": "左 A：金星丘、月丘與指下掌丘飽滿隆起、氣色紅潤",
               "b": "右 B：各掌丘平坦薄弱、掌心偏乾癟凹陷"
             }
-          ]
+          ],
+          "quickTopics": [
+            "social",
+            "talent"
+          ],
+          "autoMeasure": {
+            "status": "manual",
+            "skipWhenMeasured": false
+          },
+          "noviceQuestion": {
+            "prompt": "無名指下方這塊掌肉（太陽丘），像左邊飽滿微隆，還是右邊平坦偏薄？",
+            "mode": "ab",
+            "refIndex": 0,
+            "choices": [
+              {
+                "key": "left",
+                "label": "像左邊（飽滿隆起）",
+                "optionId": "apollo-mount-1"
+              },
+              {
+                "key": "mid",
+                "label": "兩者中間（平坦適中）",
+                "optionId": "apollo-mount-2"
+              },
+              {
+                "key": "right",
+                "label": "像右邊（凹陷或雜紋多）",
+                "optionId": "apollo-mount-3"
+              }
+            ]
+          }
         },
         {
           "id": "mercury-mount",
@@ -1347,7 +4034,33 @@
                 "career",
                 "wealth"
               ],
-              "reading": "水星丘隆起在西式掌相配善交涉、反應活絡。議定價格或期限時，可把談妥的條件重述一遍，讓對方有機會確認。"
+              "reading": "水星丘隆起在西式掌相配善交涉、反應活絡。議定價格或期限時，可把談妥的條件重述一遍，讓對方有機會確認。",
+              "topicReadings": {
+                "wealth": {
+                  "rating": "favorable",
+                  "weight": 3,
+                  "summary": "從水星丘來看，你的理財直覺與蓄財底氣不錯，資源容易越聚越穩。",
+                  "advice": null
+                },
+                "social": {
+                  "rating": "favorable",
+                  "weight": 3,
+                  "summary": "從水星丘來看，你親和力佳、容易結交志同道合的朋友與貴人。",
+                  "advice": null
+                },
+                "talent": {
+                  "rating": "favorable",
+                  "weight": 3,
+                  "summary": "從水星丘來看，你的領悟力與吸收力強，在專業或才藝上很有亮點。",
+                  "advice": null
+                },
+                "career": {
+                  "rating": "favorable",
+                  "weight": 2,
+                  "summary": "從水星丘來看，你在職場上有清晰方向與推動力，容易獲得重用。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "mercury-mount-2",
@@ -1357,7 +4070,33 @@
                 "career",
                 "wealth"
               ],
-              "reading": "水星丘適中多取說話和做事都講究分寸。合作前把需求與限制一併提出，有助於把掌相所說的溝通力落在日常。"
+              "reading": "水星丘適中多取說話和做事都講究分寸。合作前把需求與限制一併提出，有助於把掌相所說的溝通力落在日常。",
+              "topicReadings": {
+                "wealth": {
+                  "rating": "steady",
+                  "weight": 3,
+                  "summary": "從水星丘來看，你的財務屬於細水長流型，穩健規劃就能安心累積。",
+                  "advice": null
+                },
+                "social": {
+                  "rating": "steady",
+                  "weight": 3,
+                  "summary": "從水星丘來看，你的人際互動自然不浮誇，重質不重量。",
+                  "advice": null
+                },
+                "talent": {
+                  "rating": "steady",
+                  "weight": 3,
+                  "summary": "從水星丘來看，你的學習節奏踏實，肯花時間鑽研就能練出真功夫。",
+                  "advice": null
+                },
+                "career": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從水星丘來看，你的事業節奏穩紮穩打，靠實力一步步累積口碑。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "mercury-mount-3",
@@ -1367,7 +4106,33 @@
                 "career",
                 "wealth"
               ],
-              "reading": "坤宮較薄常被解作言語保留、喜歡靠實績交代。需要介紹服務時，可先準備常見問題及簡單案例，降低臨場負擔。"
+              "reading": "坤宮較薄常被解作言語保留、喜歡靠實績交代。需要介紹服務時，可先準備常見問題及簡單案例，降低臨場負擔。",
+              "topicReadings": {
+                "wealth": {
+                  "rating": "caution",
+                  "weight": 3,
+                  "summary": "水星丘提醒你現金流或大筆開銷容易出現波動，守財需要紀律。",
+                  "advice": "建立「先存後花」的固定儲蓄習慣，投資前先設好停損與預算。"
+                },
+                "social": {
+                  "rating": "caution",
+                  "weight": 3,
+                  "summary": "水星丘顯示你在人際往來中容易吃悶虧，或因太直率產生小摩擦。",
+                  "advice": "合作前先把界線與分工講清楚，多一分傾聽就能減少誤會。"
+                },
+                "talent": {
+                  "rating": "caution",
+                  "weight": 3,
+                  "summary": "水星丘顯示你學習時容易分心或急於求成，需要更有系統的方法。",
+                  "advice": "一次鎖定一項核心技能做小步練習，累積成就感會進步更快。"
+                },
+                "career": {
+                  "rating": "caution",
+                  "weight": 2,
+                  "summary": "水星丘顯示職場步調較易遇到變動或獨自扛責的情況。",
+                  "advice": "遇到任務高峰時先排出優先順序，主動尋求協作分攤壓力。"
+                }
+              }
             },
             {
               "id": "mercury-mount-4",
@@ -1377,7 +4142,33 @@
                 "career",
                 "wealth"
               ],
-              "reading": "水星丘雜紋多在傳統裡常配交易或溝通往來繁複。碰到口頭承諾多的情形，可以彙整每項期限與款項，再交由雙方確認。"
+              "reading": "水星丘雜紋多在傳統裡常配交易或溝通往來繁複。碰到口頭承諾多的情形，可以彙整每項期限與款項，再交由雙方確認。",
+              "topicReadings": {
+                "wealth": {
+                  "rating": "caution",
+                  "weight": 3,
+                  "summary": "水星丘提醒你現金流或大筆開銷容易出現波動，守財需要紀律。",
+                  "advice": "建立「先存後花」的固定儲蓄習慣，投資前先設好停損與預算。"
+                },
+                "social": {
+                  "rating": "caution",
+                  "weight": 3,
+                  "summary": "水星丘顯示你在人際往來中容易吃悶虧，或因太直率產生小摩擦。",
+                  "advice": "合作前先把界線與分工講清楚，多一分傾聽就能減少誤會。"
+                },
+                "talent": {
+                  "rating": "caution",
+                  "weight": 3,
+                  "summary": "水星丘顯示你學習時容易分心或急於求成，需要更有系統的方法。",
+                  "advice": "一次鎖定一項核心技能做小步練習，累積成就感會進步更快。"
+                },
+                "career": {
+                  "rating": "caution",
+                  "weight": 2,
+                  "summary": "水星丘顯示職場步調較易遇到變動或獨自扛責的情況。",
+                  "advice": "遇到任務高峰時先排出優先順序，主動尋求協作分攤壓力。"
+                }
+              }
             }
           ],
           "refs": [
@@ -1387,7 +4178,38 @@
               "a": "左 A：金星丘、月丘與指下掌丘飽滿隆起、氣色紅潤",
               "b": "右 B：各掌丘平坦薄弱、掌心偏乾癟凹陷"
             }
-          ]
+          ],
+          "quickTopics": [
+            "wealth",
+            "social",
+            "talent"
+          ],
+          "autoMeasure": {
+            "status": "manual",
+            "skipWhenMeasured": false
+          },
+          "noviceQuestion": {
+            "prompt": "小指下方這塊掌肉（水星丘），像左邊微隆有彈性，還是右邊凹陷或雜紋多？",
+            "mode": "ab",
+            "refIndex": 0,
+            "choices": [
+              {
+                "key": "left",
+                "label": "像左邊（飽滿隆起）",
+                "optionId": "mercury-mount-1"
+              },
+              {
+                "key": "mid",
+                "label": "兩者中間（平坦適中）",
+                "optionId": "mercury-mount-2"
+              },
+              {
+                "key": "right",
+                "label": "像右邊（凹陷或雜紋多）",
+                "optionId": "mercury-mount-3"
+              }
+            ]
+          }
         },
         {
           "id": "luna-mount",
@@ -1403,7 +4225,27 @@
               "topics": [
                 "character"
               ],
-              "reading": "月丘鼓起多取想像、感受和遠遊興趣。可透過旅行筆記或散步記錄保存印象，替豐富聯想找一個具體的出口。"
+              "reading": "月丘鼓起多取想像、感受和遠遊興趣。可透過旅行筆記或散步記錄保存印象，替豐富聯想找一個具體的出口。",
+              "topicReadings": {
+                "talent": {
+                  "rating": "favorable",
+                  "weight": 3,
+                  "summary": "從月丘來看，你的領悟力與吸收力強，在專業或才藝上很有亮點。",
+                  "advice": null
+                },
+                "personality": {
+                  "rating": "favorable",
+                  "weight": 2,
+                  "summary": "從月丘來看，你自帶沉穩自信的氣場，待人接物大方得體。",
+                  "advice": null
+                },
+                "social": {
+                  "rating": "favorable",
+                  "weight": 2,
+                  "summary": "從月丘來看，你親和力佳、容易結交志同道合的朋友與貴人。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "luna-mount-2",
@@ -1412,7 +4254,27 @@
               "topics": [
                 "character"
               ],
-              "reading": "乾宮平和在掌相裡常解作既能想像也能安住日常。靈感出現時，可以先記一句，等有空再把它發展成可實作的點子。"
+              "reading": "乾宮平和在掌相裡常解作既能想像也能安住日常。靈感出現時，可以先記一句，等有空再把它發展成可實作的點子。",
+              "topicReadings": {
+                "talent": {
+                  "rating": "steady",
+                  "weight": 3,
+                  "summary": "從月丘來看，你的學習節奏踏實，肯花時間鑽研就能練出真功夫。",
+                  "advice": null
+                },
+                "personality": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從月丘來看，你的性格平衡務實，懂得視情況調整步調。",
+                  "advice": null
+                },
+                "social": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從月丘來看，你的人際互動自然不浮誇，重質不重量。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "luna-mount-3",
@@ -1421,7 +4283,27 @@
               "topics": [
                 "character"
               ],
-              "reading": "月丘較薄常用來形容處理事務偏實際、習慣依已知經驗。若要開拓想法，可參觀陌生展覽或聽一位不同領域的人分享。"
+              "reading": "月丘較薄常用來形容處理事務偏實際、習慣依已知經驗。若要開拓想法，可參觀陌生展覽或聽一位不同領域的人分享。",
+              "topicReadings": {
+                "talent": {
+                  "rating": "caution",
+                  "weight": 3,
+                  "summary": "月丘顯示你學習時容易分心或急於求成，需要更有系統的方法。",
+                  "advice": "一次鎖定一項核心技能做小步練習，累積成就感會進步更快。"
+                },
+                "personality": {
+                  "rating": "caution",
+                  "weight": 2,
+                  "summary": "月丘顯示你內心承壓時容易急躁或想太多，情緒起伏較明顯。",
+                  "advice": "做重要決定前先深呼吸沉澱五分鐘，給自己一點緩衝空間。"
+                },
+                "social": {
+                  "rating": "caution",
+                  "weight": 2,
+                  "summary": "月丘顯示你在人際往來中容易吃悶虧，或因太直率產生小摩擦。",
+                  "advice": "合作前先把界線與分工講清楚，多一分傾聽就能減少誤會。"
+                }
+              }
             },
             {
               "id": "luna-mount-4",
@@ -1430,7 +4312,27 @@
               "topics": [
                 "character"
               ],
-              "reading": "月丘見雜紋，西式相法常用來談想像繁多、易受周遭氛圍牽動。若思緒塞滿，可先把能立刻處理的事寫下再逐一完成。"
+              "reading": "月丘見雜紋，西式相法常用來談想像繁多、易受周遭氛圍牽動。若思緒塞滿，可先把能立刻處理的事寫下再逐一完成。",
+              "topicReadings": {
+                "talent": {
+                  "rating": "caution",
+                  "weight": 3,
+                  "summary": "月丘顯示你學習時容易分心或急於求成，需要更有系統的方法。",
+                  "advice": "一次鎖定一項核心技能做小步練習，累積成就感會進步更快。"
+                },
+                "personality": {
+                  "rating": "caution",
+                  "weight": 2,
+                  "summary": "月丘顯示你內心承壓時容易急躁或想太多，情緒起伏較明顯。",
+                  "advice": "做重要決定前先深呼吸沉澱五分鐘，給自己一點緩衝空間。"
+                },
+                "social": {
+                  "rating": "caution",
+                  "weight": 2,
+                  "summary": "月丘顯示你在人際往來中容易吃悶虧，或因太直率產生小摩擦。",
+                  "advice": "合作前先把界線與分工講清楚，多一分傾聽就能減少誤會。"
+                }
+              }
             }
           ],
           "refs": [
@@ -1440,7 +4342,36 @@
               "a": "左 A：金星丘、月丘與指下掌丘飽滿隆起、氣色紅潤",
               "b": "右 B：各掌丘平坦薄弱、掌心偏乾癟凹陷"
             }
-          ]
+          ],
+          "quickTopics": [
+            "talent"
+          ],
+          "autoMeasure": {
+            "status": "manual",
+            "skipWhenMeasured": false
+          },
+          "noviceQuestion": {
+            "prompt": "手掌外側靠手腕這塊肉（月丘），像左邊圓潤飽滿，還是右邊扁平單薄？",
+            "mode": "ab",
+            "refIndex": 0,
+            "choices": [
+              {
+                "key": "left",
+                "label": "像左邊（圓潤飽滿）",
+                "optionId": "luna-mount-1"
+              },
+              {
+                "key": "mid",
+                "label": "兩者中間（平坦適中）",
+                "optionId": "luna-mount-2"
+              },
+              {
+                "key": "right",
+                "label": "像右邊（扁平或雜紋多）",
+                "optionId": "luna-mount-3"
+              }
+            ]
+          }
         },
         {
           "id": "mars-first",
@@ -1456,7 +4387,21 @@
               "topics": [
                 "character"
               ],
-              "reading": "第一火星丘豐隆在西式掌相配行動勇氣與迎難意願。遇到需要挺身處理的場合，可先確認安全範圍和能一起分擔的人。"
+              "reading": "第一火星丘豐隆在西式掌相配行動勇氣與迎難意願。遇到需要挺身處理的場合，可先確認安全範圍和能一起分擔的人。",
+              "topicReadings": {
+                "personality": {
+                  "rating": "favorable",
+                  "weight": 2,
+                  "summary": "從第一火星丘來看，你自帶沉穩自信的氣場，待人接物大方得體。",
+                  "advice": null
+                },
+                "career": {
+                  "rating": "favorable",
+                  "weight": 2,
+                  "summary": "從第一火星丘來看，你在職場上有清晰方向與推動力，容易獲得重用。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "mars-first-2",
@@ -1465,7 +4410,21 @@
               "topics": [
                 "character"
               ],
-              "reading": "震宮平和多取敢做也能審勢之意。碰到臨時任務，可先問清何時必須完成、誰能支援，再以穩定步調行動。"
+              "reading": "震宮平和多取敢做也能審勢之意。碰到臨時任務，可先問清何時必須完成、誰能支援，再以穩定步調行動。",
+              "topicReadings": {
+                "personality": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從第一火星丘來看，你的性格平衡務實，懂得視情況調整步調。",
+                  "advice": null
+                },
+                "career": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從第一火星丘來看，你的事業節奏穩紮穩打，靠實力一步步累積口碑。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "mars-first-3",
@@ -1474,7 +4433,21 @@
               "topics": [
                 "character"
               ],
-              "reading": "第一火星丘偏薄常被解作遇衝突先避鋒芒。需要據理爭取時，可先把具體要求寫下，再約一段平靜的對話時間。"
+              "reading": "第一火星丘偏薄常被解作遇衝突先避鋒芒。需要據理爭取時，可先把具體要求寫下，再約一段平靜的對話時間。",
+              "topicReadings": {
+                "personality": {
+                  "rating": "caution",
+                  "weight": 2,
+                  "summary": "第一火星丘顯示你內心承壓時容易急躁或想太多，情緒起伏較明顯。",
+                  "advice": "做重要決定前先深呼吸沉澱五分鐘，給自己一點緩衝空間。"
+                },
+                "career": {
+                  "rating": "caution",
+                  "weight": 2,
+                  "summary": "第一火星丘顯示職場步調較易遇到變動或獨自扛責的情況。",
+                  "advice": "遇到任務高峰時先排出優先順序，主動尋求協作分攤壓力。"
+                }
+              }
             },
             {
               "id": "mars-first-4",
@@ -1483,7 +4456,21 @@
               "topics": [
                 "character"
               ],
-              "reading": "震宮雜紋多，舊法常取反應急或臨時事件頻繁。當現場意見很多時，可以先用一句話確認眼前共同要解決的問題。"
+              "reading": "震宮雜紋多，舊法常取反應急或臨時事件頻繁。當現場意見很多時，可以先用一句話確認眼前共同要解決的問題。",
+              "topicReadings": {
+                "personality": {
+                  "rating": "caution",
+                  "weight": 2,
+                  "summary": "第一火星丘顯示你內心承壓時容易急躁或想太多，情緒起伏較明顯。",
+                  "advice": "做重要決定前先深呼吸沉澱五分鐘，給自己一點緩衝空間。"
+                },
+                "career": {
+                  "rating": "caution",
+                  "weight": 2,
+                  "summary": "第一火星丘顯示職場步調較易遇到變動或獨自扛責的情況。",
+                  "advice": "遇到任務高峰時先排出優先順序，主動尋求協作分攤壓力。"
+                }
+              }
             }
           ],
           "refs": [
@@ -1493,7 +4480,34 @@
               "a": "左 A：金星丘、月丘與指下掌丘飽滿隆起、氣色紅潤",
               "b": "右 B：各掌丘平坦薄弱、掌心偏乾癟凹陷"
             }
-          ]
+          ],
+          "quickTopics": [],
+          "autoMeasure": {
+            "status": "manual",
+            "skipWhenMeasured": false
+          },
+          "noviceQuestion": {
+            "prompt": "拇指與食指之間的虎口內側掌肉，偏厚實有力（左）還是偏薄弱（右）？",
+            "mode": "ab",
+            "refIndex": 0,
+            "choices": [
+              {
+                "key": "left",
+                "label": "像左邊（厚實有力）",
+                "optionId": "mars-first-1"
+              },
+              {
+                "key": "mid",
+                "label": "兩者中間（平坦適中）",
+                "optionId": "mars-first-2"
+              },
+              {
+                "key": "right",
+                "label": "像右邊（偏薄或雜紋多）",
+                "optionId": "mars-first-3"
+              }
+            ]
+          }
         },
         {
           "id": "mars-second",
@@ -1510,7 +4524,27 @@
                 "character",
                 "family"
               ],
-              "reading": "第二火星丘豐厚常取守得住立場、抵受壓力的象。遇到長期協作，可以定期檢查承諾是否仍在每個人能力範圍內。"
+              "reading": "第二火星丘豐厚常取守得住立場、抵受壓力的象。遇到長期協作，可以定期檢查承諾是否仍在每個人能力範圍內。",
+              "topicReadings": {
+                "late_life": {
+                  "rating": "favorable",
+                  "weight": 3,
+                  "summary": "從第二火星丘來看，你的中晚年根基厚實，越往後走越能享受累積的成果。",
+                  "advice": null
+                },
+                "personality": {
+                  "rating": "favorable",
+                  "weight": 2,
+                  "summary": "從第二火星丘來看，你自帶沉穩自信的氣場，待人接物大方得體。",
+                  "advice": null
+                },
+                "career": {
+                  "rating": "favorable",
+                  "weight": 2,
+                  "summary": "從第二火星丘來看，你在職場上有清晰方向與推動力，容易獲得重用。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "mars-second-2",
@@ -1520,7 +4554,27 @@
                 "character",
                 "family"
               ],
-              "reading": "兌宮適中在掌相裡多配能忍也能調整。若親友意見不同，可先保留可共行的一部分，待適當時機再討論其餘安排。"
+              "reading": "兌宮適中在掌相裡多配能忍也能調整。若親友意見不同，可先保留可共行的一部分，待適當時機再討論其餘安排。",
+              "topicReadings": {
+                "late_life": {
+                  "rating": "steady",
+                  "weight": 3,
+                  "summary": "從第二火星丘來看，你的後半生節奏安穩，生活自在有餘裕。",
+                  "advice": null
+                },
+                "personality": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從第二火星丘來看，你的性格平衡務實，懂得視情況調整步調。",
+                  "advice": null
+                },
+                "career": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從第二火星丘來看，你的事業節奏穩紮穩打，靠實力一步步累積口碑。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "mars-second-3",
@@ -1530,7 +4584,27 @@
                 "character",
                 "family"
               ],
-              "reading": "第二火星丘薄常被讀作不喜歡長時間應付緊張。面對持續爭執時，可約好暫停與再談的時間，讓雙方都能整理心情。"
+              "reading": "第二火星丘薄常被讀作不喜歡長時間應付緊張。面對持續爭執時，可約好暫停與再談的時間，讓雙方都能整理心情。",
+              "topicReadings": {
+                "late_life": {
+                  "rating": "caution",
+                  "weight": 3,
+                  "summary": "第二火星丘提醒你後半生安穩來自提早鋪路，現在的理財與健康習慣很關鍵。",
+                  "advice": "提早規劃退休財務與生活興趣，穩步累積就能越走越踏實。"
+                },
+                "personality": {
+                  "rating": "caution",
+                  "weight": 2,
+                  "summary": "第二火星丘顯示你內心承壓時容易急躁或想太多，情緒起伏較明顯。",
+                  "advice": "做重要決定前先深呼吸沉澱五分鐘，給自己一點緩衝空間。"
+                },
+                "career": {
+                  "rating": "caution",
+                  "weight": 2,
+                  "summary": "第二火星丘顯示職場步調較易遇到變動或獨自扛責的情況。",
+                  "advice": "遇到任務高峰時先排出優先順序，主動尋求協作分攤壓力。"
+                }
+              }
             },
             {
               "id": "mars-second-4",
@@ -1540,7 +4614,27 @@
                 "character",
                 "family"
               ],
-              "reading": "兌宮雜紋多在舊說常指拉扯久、耗費耐心。談判或家務協調時，可以設定每次只談一個主題，談過之後留下簡單紀錄。"
+              "reading": "兌宮雜紋多在舊說常指拉扯久、耗費耐心。談判或家務協調時，可以設定每次只談一個主題，談過之後留下簡單紀錄。",
+              "topicReadings": {
+                "late_life": {
+                  "rating": "caution",
+                  "weight": 3,
+                  "summary": "第二火星丘提醒你後半生安穩來自提早鋪路，現在的理財與健康習慣很關鍵。",
+                  "advice": "提早規劃退休財務與生活興趣，穩步累積就能越走越踏實。"
+                },
+                "personality": {
+                  "rating": "caution",
+                  "weight": 2,
+                  "summary": "第二火星丘顯示你內心承壓時容易急躁或想太多，情緒起伏較明顯。",
+                  "advice": "做重要決定前先深呼吸沉澱五分鐘，給自己一點緩衝空間。"
+                },
+                "career": {
+                  "rating": "caution",
+                  "weight": 2,
+                  "summary": "第二火星丘顯示職場步調較易遇到變動或獨自扛責的情況。",
+                  "advice": "遇到任務高峰時先排出優先順序，主動尋求協作分攤壓力。"
+                }
+              }
             }
           ],
           "refs": [
@@ -1550,7 +4644,36 @@
               "a": "左 A：金星丘、月丘與指下掌丘飽滿隆起、氣色紅潤",
               "b": "右 B：各掌丘平坦薄弱、掌心偏乾癟凹陷"
             }
-          ]
+          ],
+          "quickTopics": [
+            "late_life"
+          ],
+          "autoMeasure": {
+            "status": "manual",
+            "skipWhenMeasured": false
+          },
+          "noviceQuestion": {
+            "prompt": "手掌外側中段（小指下與月丘間），偏厚實有韌性（左）還是扁平凹陷（右）？",
+            "mode": "ab",
+            "refIndex": 0,
+            "choices": [
+              {
+                "key": "left",
+                "label": "像左邊（厚實有韌性）",
+                "optionId": "mars-second-1"
+              },
+              {
+                "key": "mid",
+                "label": "兩者中間（平坦適中）",
+                "optionId": "mars-second-2"
+              },
+              {
+                "key": "right",
+                "label": "像右邊（扁平或雜紋多）",
+                "optionId": "mars-second-3"
+              }
+            ]
+          }
         },
         {
           "id": "plain-mount",
@@ -1567,7 +4690,27 @@
                 "wealth",
                 "character"
               ],
-              "reading": "掌心明堂凹陷，在中式手相有「掌心藏水」的聚蓄取象。可藉此回顧自己的收支習慣，看看儲蓄目標和實際數字是否一致。"
+              "reading": "掌心明堂凹陷，在中式手相有「掌心藏水」的聚蓄取象。可藉此回顧自己的收支習慣，看看儲蓄目標和實際數字是否一致。",
+              "topicReadings": {
+                "wealth": {
+                  "rating": "favorable",
+                  "weight": 3,
+                  "summary": "掌心自然聚氣可蓄水，屬於懂得累積資源、留得住財的格局。",
+                  "advice": null
+                },
+                "late_life": {
+                  "rating": "favorable",
+                  "weight": 2,
+                  "summary": "中晚年資源越積越穩，生活底氣扎實。",
+                  "advice": null
+                },
+                "personality": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從掌心明堂來看，你的性格平衡務實，懂得視情況調整步調。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "plain-mount-2",
@@ -1577,7 +4720,27 @@
                 "wealth",
                 "character"
               ],
-              "reading": "掌心明堂平整在傳統多取收放平衡。若手邊資源有限，可以分清固定開銷、日常花用和想累積的部分，再調整各自比例。"
+              "reading": "掌心明堂平整在傳統多取收放平衡。若手邊資源有限，可以分清固定開銷、日常花用和想累積的部分，再調整各自比例。",
+              "topicReadings": {
+                "wealth": {
+                  "rating": "steady",
+                  "weight": 3,
+                  "summary": "從掌心明堂來看，你的財務屬於細水長流型，穩健規劃就能安心累積。",
+                  "advice": null
+                },
+                "late_life": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從掌心明堂來看，你的後半生節奏安穩，生活自在有餘裕。",
+                  "advice": null
+                },
+                "personality": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從掌心明堂來看，你的性格平衡務實，懂得視情況調整步調。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "plain-mount-3",
@@ -1587,7 +4750,27 @@
                 "wealth",
                 "character"
               ],
-              "reading": "掌心明堂隆起在中式相法常取外務多、資源流轉快。接下新事務時，宜先核對必需的時間、費用與可動用的餘裕。"
+              "reading": "掌心明堂隆起在中式相法常取外務多、資源流轉快。接下新事務時，宜先核對必需的時間、費用與可動用的餘裕。",
+              "topicReadings": {
+                "wealth": {
+                  "rating": "caution",
+                  "weight": 3,
+                  "summary": "掌心偏鼓較難久蓄，花錢爽快、留財需要靠制度輔助。",
+                  "advice": "把儲蓄與日常帳戶分開，每月固定存下一筆不動用。"
+                },
+                "late_life": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從掌心明堂來看，你的後半生節奏安穩，生活自在有餘裕。",
+                  "advice": null
+                },
+                "personality": {
+                  "rating": "steady",
+                  "weight": 2,
+                  "summary": "從掌心明堂來看，你的性格平衡務實，懂得視情況調整步調。",
+                  "advice": null
+                }
+              }
             },
             {
               "id": "plain-mount-4",
@@ -1597,7 +4780,27 @@
                 "wealth",
                 "character"
               ],
-              "reading": "明堂雜紋或十字常被解作事務交纏、資源往來頻繁。若同時處理多筆款項，可按到期日排序並留下查找方便的紀錄。"
+              "reading": "明堂雜紋或十字常被解作事務交纏、資源往來頻繁。若同時處理多筆款項，可按到期日排序並留下查找方便的紀錄。",
+              "topicReadings": {
+                "wealth": {
+                  "rating": "caution",
+                  "weight": 3,
+                  "summary": "掌心明堂提醒你現金流或大筆開銷容易出現波動，守財需要紀律。",
+                  "advice": "建立「先存後花」的固定儲蓄習慣，投資前先設好停損與預算。"
+                },
+                "late_life": {
+                  "rating": "caution",
+                  "weight": 2,
+                  "summary": "掌心明堂提醒你後半生安穩來自提早鋪路，現在的理財與健康習慣很關鍵。",
+                  "advice": "提早規劃退休財務與生活興趣，穩步累積就能越走越踏實。"
+                },
+                "personality": {
+                  "rating": "caution",
+                  "weight": 2,
+                  "summary": "掌心明堂顯示你內心承壓時容易急躁或想太多，情緒起伏較明顯。",
+                  "advice": "做重要決定前先深呼吸沉澱五分鐘，給自己一點緩衝空間。"
+                }
+              }
             }
           ],
           "refs": [
@@ -1607,7 +4810,36 @@
               "a": "左 A：金星丘、月丘與指下掌丘飽滿隆起、氣色紅潤",
               "b": "右 B：各掌丘平坦薄弱、掌心偏乾癟凹陷"
             }
-          ]
+          ],
+          "quickTopics": [
+            "wealth"
+          ],
+          "autoMeasure": {
+            "status": "manual",
+            "skipWhenMeasured": false
+          },
+          "noviceQuestion": {
+            "prompt": "手掌微微弓起時，掌心中央像左邊自然凹陷可蓄水，還是右邊鼓起平坦？",
+            "mode": "ab",
+            "refIndex": 0,
+            "choices": [
+              {
+                "key": "left",
+                "label": "像左邊（自然凹陷）",
+                "optionId": "plain-mount-1"
+              },
+              {
+                "key": "mid",
+                "label": "兩者中間（平坦適中）",
+                "optionId": "plain-mount-2"
+              },
+              {
+                "key": "right",
+                "label": "像右邊（鼓起或雜紋多）",
+                "optionId": "plain-mount-3"
+              }
+            ]
+          }
         }
       ]
     }

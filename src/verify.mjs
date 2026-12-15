@@ -1,5 +1,8 @@
 import assert from "node:assert/strict";
-import { DISCLAIMER, KB, TOPIC_NAMES, listParts, partsByRegion, readFeatures } from "./engine.mjs";
+import {
+  DISCLAIMER, KB, NOVICE_RATINGS, NOVICE_TOPICS, TOPIC_NAMES,
+  buildNoviceReport, getNoviceQuestions, listParts, partsByRegion, readFeatures,
+} from "./engine.mjs";
 import { esc, getAlignTemplatePoints, getPalmHand, renderXiangfa, xiangfaState } from "./ui.mjs";
 import faceGeometry from "./face-geometry.json";
 import palmGeometry from "./palm-geometry.json";
@@ -461,6 +464,204 @@ assert.equal(autoAlign("palm", synthLeftHand, getAlignTemplatePoints("palm", { p
   const ev = { target: { closest: (sel) => (sel.includes("[data-xf-hand]") ? btn : null), matches: () => false } };
   assert.equal(handleXiangfaClick(ev, s), true);
   assert.equal(getPalmHand(s), "left");
+}
+
+// ───────────────────────── 新手流程分類、問句、衝突合成與跳過驗證 ─────────────────────────
+{
+  const validRatings = ["favorable", "steady", "caution"];
+  const validAutoStatuses = ["auto", "partial", "expandable", "manual"];
+  const validModes = ["ab", "cards", "multi"];
+  const topicKeys = Object.keys(NOVICE_TOPICS);
+  assert.equal(topicKeys.length, 10);
+
+  for (const domain of ["palm", "face"]) {
+    const parts = listParts(domain);
+    const coreCountByTopic = Object.fromEntries(topicKeys.map((t) => [t, 0]));
+
+    for (const part of parts) {
+      const ctx = `${domain}/${part.id}`;
+      assert.ok(Array.isArray(part.quickTopics), `${ctx} 缺少 quickTopics`);
+      for (const t of part.quickTopics) {
+        assert.ok(Object.hasOwn(NOVICE_TOPICS, t), `${ctx} 非法 quickTopic: ${t}`);
+        coreCountByTopic[t]++;
+      }
+
+      assert.ok(part.autoMeasure && validAutoStatuses.includes(part.autoMeasure.status), `${ctx} autoMeasure 錯誤`);
+      assert.equal(typeof part.autoMeasure.skipWhenMeasured, "boolean", `${ctx} skipWhenMeasured 應為布林值`);
+
+      const q = part.noviceQuestion;
+      assert.ok(q && text(q.prompt) && validModes.includes(q.mode), `${ctx} noviceQuestion 格式錯誤`);
+      assert.ok(Array.isArray(q.choices) && q.choices.length >= 2, `${ctx} choices 過少`);
+      const optIds = new Set(part.options.map((o) => o.id));
+      for (const c of q.choices) {
+        assert.ok(text(c.key) && text(c.label) && optIds.has(c.optionId), `${ctx} choice ${c.key} 指向無效 optionId`);
+      }
+
+      for (const opt of part.options) {
+        const octx = `${ctx}/${opt.id}`;
+        assert.ok(opt.topicReadings && typeof opt.topicReadings === "object", `${octx} 缺少 topicReadings`);
+        const trEntries = Object.entries(opt.topicReadings);
+        assert.ok(trEntries.length > 0, `${octx} topicReadings 不得為空`);
+        for (const [topic, tr] of trEntries) {
+          assert.ok(Object.hasOwn(NOVICE_TOPICS, topic), `${octx} 非法主題 ${topic}`);
+          assert.ok(validRatings.includes(tr.rating), `${octx}/${topic} 非法評等 ${tr.rating}`);
+          assert.ok([1, 2, 3].includes(tr.weight), `${octx}/${topic} 非法權重 ${tr.weight}`);
+          assert.ok(text(tr.summary), `${octx}/${topic} 缺少白話短句`);
+          if (tr.rating === "caution") {
+            assert.ok(text(tr.advice), `${octx}/${topic} 留意評等必須附建議`);
+          }
+        }
+      }
+    }
+
+    // 確保 10 大主題在單看手相或單看面相時，快速看皆有 3～5 個核心部位
+    for (const [topic, count] of Object.entries(coreCountByTopic)) {
+      assert.ok(count >= 3 && count <= 5, `${domain}/${topic} 快速看核心數為 ${count}，應介於 3～5`);
+    }
+  }
+
+  // 驗證同特徵跨主題不同評等（斷掌：事業有利、感情留意）與健康線反轉（無紋有利）
+  const simian2 = listParts("palm").find((p) => p.id === "simian").options.find((o) => o.id === "simian-2");
+  assert.equal(simian2.topicReadings.career.rating, "favorable");
+  assert.equal(simian2.topicReadings.love.rating, "caution");
+  assert.ok(text(simian2.topicReadings.love.advice));
+
+  const healthNone = listParts("palm").find((p) => p.id === "health-course").options.find((o) => o.id === "health-course-3");
+  assert.equal(healthNone.topicReadings.health.rating, "favorable");
+
+  // 驗證拍照自動量測跳過問句
+  const qNoPhoto = getNoviceQuestions({ domains: ["face"], topics: ["wealth"], mode: "quick" });
+  assert.ok(qNoPhoto.questions.some((q) => q.partId === "property-palace"));
+  const qWithPhoto = getNoviceQuestions({
+    domains: ["face"],
+    topics: ["wealth"],
+    mode: "quick",
+    measured: { face: { "property-palace": "property-palace-1" } },
+  });
+  assert.ok(!qWithPhoto.questions.some((q) => q.partId === "property-palace"));
+  assert.equal(qWithPhoto.autoFilled.length, 1);
+
+  // 驗證衝突合成（感情：感情線有利 + 斷掌留意 → conflict=true 且附建議）
+  const conflictReport = buildNoviceReport({
+    domains: ["palm"],
+    topics: ["love"],
+    mode: "quick",
+    selections: {
+      palm: {
+        "heart-course": "heart-course-1",
+        "marriage-course": "marriage-course-1",
+        "venus-mount": "venus-mount-1",
+        "simian": "simian-2",
+      },
+    },
+  });
+  const loveRep = conflictReport.topicReports[0];
+  assert.equal(loveRep.conflict, true);
+  assert.equal(loveRep.conflictBadge, "有亮點・需微調");
+  assert.ok(loveRep.summary.includes("亮點與小提醒"));
+  assert.ok(text(loveRep.topAdvice));
+  assert.ok(conflictReport.highlights.length >= 3 && conflictReport.highlights.length <= 5);
+
+  // 驗證全跳過與部分跳過降級呈現（不當作平穩，且標示尚未判斷）
+  const skippedReport = buildNoviceReport({
+    domains: ["palm"],
+    topics: ["children", "wealth"],
+    mode: "quick",
+    selections: { palm: { "digit-gaps": "digit-gaps-1" } },
+    skipped: { palm: { "venus-mount": true, "wrist-course": true, "marriage-course": true } },
+  });
+  const childRep = skippedReport.topicReports.find((r) => r.topic === "children");
+  const wealthRep = skippedReport.topicReports.find((r) => r.topic === "wealth");
+  assert.equal(childRep.completeness, "empty");
+  assert.equal(childRep.rating, "unknown");
+  assert.equal(childRep.ratingLabel, NOVICE_RATINGS.unknown.label);
+  assert.ok(childRep.note.includes("淚堂"));
+  assert.equal(wealthRep.completeness, "partial");
+  assert.ok(wealthRep.summary.startsWith("就目前觀察到的項目來看"));
+  assert.ok(skippedReport.skippedItems.length >= 3);
+
+  // 驗證首頁與新手六步驟 UI 渲染＋互動狀態機＋「為什麼？」跳轉進階圖鑑
+  const uiState = {
+    ...xiangfaState,
+    appView: "home",
+    palm: {},
+    face: {},
+    novice: {
+      step: 1,
+      domains: ["palm"],
+      topics: ["love"],
+      mode: "quick",
+      qIndex: 0,
+      skipped: { palm: {}, face: {} },
+      returnToReport: false,
+    },
+  };
+  const homeHtml = renderXiangfa(uiState);
+  assert.ok(homeHtml.includes("看手面相（新手）") && homeHtml.includes("進階學習（圖鑑）"));
+
+  // 模擬點擊「開始看手面相」
+  const makeEvent = (attrs) => ({
+    target: {
+      closest: (sel) => {
+        for (const [key, val] of Object.entries(attrs)) {
+          if (sel.includes(`[${key}]`)) {
+            const dataset = {};
+            for (const [k, v] of Object.entries(attrs)) {
+              const camel = k.replace(/^data-/, "").replace(/-([a-z])/g, (_, c) => c.toUpperCase());
+              dataset[camel] = String(v);
+            }
+            return { dataset, getAttribute: () => null };
+          }
+        }
+        return null;
+      },
+      matches: () => false,
+    },
+  });
+
+  assert.equal(handleXiangfaClick(makeEvent({ "data-nv-start": "true" }), uiState), true);
+  assert.equal(uiState.appView, "novice");
+  assert.equal(uiState.novice.step, 1);
+
+  // 進入步驟 5 問答並驗證渲染進度條與對照圖
+  uiState.novice.domains = ["palm"];
+  uiState.novice.topics = ["love"];
+  uiState.novice.step = 5;
+  const qaHtml = renderXiangfa(uiState);
+  assert.ok(qaHtml.includes("第 1 / 4 題") && qaHtml.includes("看不出來，先跳過"));
+
+  // 模擬答第一題（heart-course-1）後自動進到第 2 題，接著跳過第二題
+  assert.equal(handleXiangfaClick(makeEvent({
+    "data-nv-answer": "heart-course-1",
+    "data-nv-q-domain": "palm",
+    "data-nv-q-part": "heart-course",
+    "data-nv-q-multi": "false",
+  }), uiState), true);
+  assert.equal(uiState.palm["heart-course"], "heart-course-1");
+  assert.equal(uiState.novice.qIndex, 1);
+
+  assert.equal(handleXiangfaClick(makeEvent({
+    "data-nv-skip": "true",
+    "data-nv-q-domain": "palm",
+    "data-nv-q-part": "simian",
+  }), uiState), true);
+  assert.equal(uiState.novice.skipped.palm.simian, true);
+
+  // 檢視步驟 6 結果報告：應包含總覽、白話總結、尚未判斷補答與「為什麼？」按鈕
+  uiState.novice.step = 6;
+  const reportHtml = renderXiangfa(uiState);
+  assert.ok(reportHtml.includes("你的手面相觀察報告") && reportHtml.includes("白話總結"));
+  assert.ok(reportHtml.includes("尚未判斷的部位") && reportHtml.includes("為什麼？"));
+
+  // 點選「為什麼？」跳轉到進階學習對應部位，且顯示「返回新手報告」
+  assert.equal(handleXiangfaClick(makeEvent({ "data-nv-why": "palm:heart-course" }), uiState), true);
+  assert.equal(uiState.appView, "atlas");
+  assert.equal(uiState.domain, "palm");
+  assert.equal(uiState.partRegion, "heart");
+  assert.equal(uiState.novice.returnToReport, true);
+  assert.ok(renderXiangfa(uiState).includes("返回新手報告"));
+
+  statistics.push("新手 10 大主題分類與六步驟介面驗證通過");
 }
 
 console.log(`手相面相驗證通過：${statistics.join("；")}。`);
