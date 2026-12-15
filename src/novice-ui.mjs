@@ -1,6 +1,8 @@
 import {
   KB, NOVICE_RATINGS, NOVICE_TOPICS, buildNoviceReport, getNoviceQuestions, listParts,
 } from "./engine.mjs";
+import faceGeometry from "./face-geometry.json";
+import palmGeometry from "./palm-geometry.json";
 
 const esc = (value) => String(value ?? "").replace(/[&<>"']/g, (ch) => ({
   "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
@@ -226,6 +228,158 @@ function renderStep4(state, nv) {
   </div>`;
 }
 
+const PALM_MINI_META = {
+  shape: { label: "五行手型", hint: "右上角高亮：整體手掌與手指輪廓" },
+  fingers: { label: "四指區", hint: "右上角高亮：四指長度與指縫區" },
+  thumb: { label: "大拇指", hint: "右上角高亮：左側大拇指粗細與角度" },
+  life: { label: "生命線", hint: "右上角高亮：環繞拇指根部之「生命線」" },
+  head: { label: "智慧線", hint: "右上角高亮：掌心中段橫向之「智慧線」" },
+  heart: { label: "感情線", hint: "右上角高亮：四指下方橫向之「感情線」" },
+  fate: { label: "事業線", hint: "右上角高亮：掌心中央縱向之「事業線」" },
+  sun: { label: "太陽線", hint: "右上角高亮：無名指下方縱向之「太陽線」" },
+  health: { label: "健康線", hint: "右上角高亮：掌底斜向小指根之「健康線」" },
+  marriage: { label: "婚姻線", hint: "右上角高亮：小指下方外側之「婚姻線」" },
+  girdle: { label: "金星帶", hint: "右上角高亮：感情線上方弧形之「金星帶」" },
+  wrist: { label: "手頸線", hint: "右上角高亮：手腕內側橫向之「手頸線」" },
+  venus: { label: "金星丘", hint: "右上角高亮：拇指根部隆起之「金星丘」" },
+  jupiter: { label: "木星丘", hint: "右上角高亮：食指正下方之「木星丘」" },
+  saturn: { label: "土星丘", hint: "右上角高亮：中指正下方之「土星丘」" },
+  apollo: { label: "太陽丘", hint: "右上角高亮：無名指下方之「太陽丘」" },
+  mercury: { label: "水星丘", hint: "右上角高亮：小指正下方之「水星丘」" },
+  luna: { label: "月丘", hint: "右上角高亮：掌底外側靠手腕之「月丘」" },
+  mars1: { label: "第一火星丘", hint: "右上角高亮：虎口內側之「第一火星丘」" },
+  mars2: { label: "第二火星丘", hint: "右上角高亮：小指與月丘間之「第二火星丘」" },
+  plain: { label: "掌心明堂", hint: "右上角高亮：手掌正中央之「明堂」" },
+};
+
+const FACE_MINI_META = {
+  upper: { label: "上停額區", hint: "右上角高亮：髮際至眉間之「上停」" },
+  middle: { label: "中停眉鼻", hint: "右上角高亮：眉間至鼻準之「中停」" },
+  lower: { label: "下停口頷", hint: "右上角高亮：鼻下至下巴之「下停」" },
+  ears: { label: "耳朵", hint: "右上角高亮：臉部兩側之「耳（采聽官）」" },
+  brows: { label: "眉毛", hint: "右上角高亮：雙眼上方之「眉（保壽官）」" },
+  eyes: { label: "雙眼", hint: "右上角高亮：眼眶與眼神之「眼（監察官）」" },
+  nose: { label: "鼻子", hint: "右上角高亮：臉部中央之「鼻（審辨官）」" },
+  mouth: { label: "口唇", hint: "右上角高亮：唇形與嘴角之「口（出納官）」" },
+  yintang: { label: "印堂", hint: "右上角高亮：兩眉正中央之「命宮（印堂）」" },
+  nosetip: { label: "鼻準", hint: "右上角高亮：鼻頭與鼻翼之「財帛宮」" },
+  tianzhai: { label: "田宅宮", hint: "右上角高亮：眉眼之間之「田宅宮」" },
+  leitang: { label: "淚堂", hint: "右上角高亮：下眼瞼臥蠶之「男女宮（淚堂）」" },
+  nupu: { label: "奴僕宮", hint: "右上角高亮：下巴兩側腮骨之「奴僕宮」" },
+  yuwei: { label: "魚尾奸門", hint: "右上角高亮：眼尾至太陽穴之「妻妾宮」" },
+  shangen: { label: "山根", hint: "右上角高亮：兩眼之間鼻樑根部之「疾厄宮」" },
+  yima: { label: "驛馬", hint: "右上角高亮：兩側額角之「遷移宮（驛馬）」" },
+  guanlu: { label: "官祿宮", hint: "右上角高亮：額頭正中央之「官祿宮」" },
+  tiancang: { label: "天倉", hint: "右上角高亮：眉尾上方之「福德宮（天倉）」" },
+  riyue: { label: "日月角", hint: "右上角高亮：額頭兩側上方之「父母宮」" },
+  "mole-forehead": { label: "額眉痣區", hint: "右上角高亮：額頭與眉周之「痣點位置」" },
+  "mole-eyes": { label: "眼周顴部", hint: "右上角高亮：眼周與顴骨之「痣點位置」" },
+  "mole-nose-mouth": { label: "鼻口痣區", hint: "右上角高亮：鼻唇周圍之「痣點位置」" },
+  "mole-ear-jaw": { label: "耳頷痣區", hint: "右上角高亮：耳部與下頜之「痣點位置」" },
+};
+
+const SYMMETRIC_PALACES = new Set(["tianzhai", "leitang", "nupu", "yuwei", "yima", "tiancang", "riyue"]);
+
+/** 產生題目頁右上角之手掌／面相定位小圖 SVG 與提示文字 */
+function renderQuestionMiniMap(q) {
+  if (q.domain === "palm") {
+    const g = palmGeometry.palmMale38;
+    const isSimian = q.partId === "simian";
+    const reg = q.region || "";
+    const meta = isSimian
+      ? { label: "斷掌紋", hint: "右上角高亮：橫貫掌心一條之「斷掌」" }
+      : (PALM_MINI_META[reg] || { label: "手相", hint: `右上角高亮：${q.partName}` });
+
+    const baseLines = ["life", "head", "heart"]
+      .filter((k) => !isSimian && k !== reg)
+      .map((k) => `<path d="${g.lines[k][0]}" fill="none" stroke="#4e5f7c" stroke-width="5.5" stroke-linecap="round" opacity="0.55" />`)
+      .join("");
+
+    let activeSvg = "";
+    let outlineStroke = "#4c5d7a";
+    let outlineCls = "";
+    if (isSimian) {
+      activeSvg = `<path d="M250 246 L72 260" fill="none" stroke="#f2cb79" stroke-width="13" stroke-linecap="round" class="nv-mm-active" />`;
+    } else if (g.lines[reg]) {
+      activeSvg = `<path d="${g.lines[reg][0]}" fill="none" stroke="#f2cb79" stroke-width="13" stroke-linecap="round" class="nv-mm-active" />`;
+    } else if (g.mounts[reg]) {
+      const [cx, cy, rx, ry] = g.mounts[reg];
+      activeSvg = `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="rgba(242,203,121,0.34)" stroke="#f2cb79" stroke-width="6.5" class="nv-mm-active" />`;
+    } else if (reg === "shape") {
+      outlineStroke = "#f2cb79";
+      outlineCls = ' class="nv-mm-active"';
+    } else if (reg === "fingers") {
+      activeSvg = `<rect x="74" y="14" width="174" height="176" rx="34" fill="rgba(242,203,121,0.22)" stroke="#f2cb79" stroke-width="6.5" class="nv-mm-active" />`;
+    } else if (reg === "thumb") {
+      activeSvg = `<ellipse cx="304" cy="252" rx="36" ry="68" transform="rotate(24 304 252)" fill="rgba(242,203,121,0.28)" stroke="#f2cb79" stroke-width="6.5" class="nv-mm-active" />`;
+    }
+
+    const svgHtml = `<svg viewBox="52 10 300 412" class="nv-mm-palm" aria-hidden="true">
+      <g transform="translate(404, 0) scale(-1, 1)">
+        <path d="${g.outline}" fill="#1d283b" stroke="${outlineStroke}" stroke-width="6.5" stroke-linejoin="round"${outlineCls} />
+        ${baseLines}
+        ${activeSvg}
+      </g>
+    </svg>`;
+    return { svgHtml, label: meta.label, hint: meta.hint };
+  }
+
+  // 面相定位小圖（使用 male38 向量輪廓）
+  const g = faceGeometry.male38;
+  const reg = q.region || "";
+  const isThirdsRatio = q.partId === "thirds-ratio";
+  const meta = isThirdsRatio
+    ? { label: "三停比例", hint: "右上角高亮：額頭・中臉・下巴三停分界" }
+    : (FACE_MINI_META[reg] || { label: "面相", hint: `右上角高亮：${q.partName}` });
+
+  const baseFeatures = ["ears", "brows", "eyes", "nose", "mouth"]
+    .filter((k) => k !== reg)
+    .map((k) => `<path d="${g.features[k][0]}" fill="none" stroke="#4e5f7c" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" opacity="0.58" />`)
+    .join("");
+
+  const [y1, y2] = g.dividers;
+  let activeSvg = "";
+  if (isThirdsRatio) {
+    activeSvg = `<g class="nv-mm-active">
+      <line x1="92" y1="${y1}" x2="274" y2="${y1}" stroke="#f2cb79" stroke-width="5.5" stroke-dasharray="10 6" />
+      <line x1="92" y1="${y2}" x2="274" y2="${y2}" stroke="#f2cb79" stroke-width="5.5" stroke-dasharray="10 6" />
+    </g>`;
+  } else if (reg === "upper" || reg === "middle" || reg === "lower") {
+    const bandY = reg === "upper" ? 80 : reg === "middle" ? y1 : y2;
+    const bandH = reg === "upper" ? (y1 - 80) : reg === "middle" ? (y2 - y1) : (332 - y2);
+    activeSvg = `<g clip-path="url(#nv-face-clip)" class="nv-mm-active">
+      <rect x="85" y="${bandY}" width="196" height="${bandH}" fill="rgba(242,203,121,0.34)" />
+      <line x1="85" y1="${bandY}" x2="281" y2="${bandY}" stroke="#f2cb79" stroke-width="4.5" />
+      <line x1="85" y1="${bandY + bandH}" x2="281" y2="${bandY + bandH}" stroke="#f2cb79" stroke-width="4.5" />
+    </g>`;
+  } else if (g.features[reg]) {
+    activeSvg = `<path d="${g.features[reg][0]}" fill="none" stroke="#f2cb79" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" class="nv-mm-active" />`;
+  } else if (g.palaces[reg]) {
+    const [cx, cy, rx, ry] = g.palaces[reg];
+    const mirror = SYMMETRIC_PALACES.has(reg)
+      ? `<ellipse cx="${(367 - cx).toFixed(1)}" cy="${cy}" rx="${rx}" ry="${ry}" fill="rgba(242,203,121,0.38)" stroke="#f2cb79" stroke-width="4.5" />`
+      : "";
+    activeSvg = `<g class="nv-mm-active">
+      <ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="rgba(242,203,121,0.38)" stroke="#f2cb79" stroke-width="4.5" />
+      ${mirror}
+    </g>`;
+  } else if (reg.startsWith("mole-")) {
+    const moleKey = reg.slice(5);
+    const pts = Object.values(g.moles[moleKey] || {});
+    activeSvg = `<g class="nv-mm-active">${pts.map(([x, y]) =>
+      `<circle cx="${x}" cy="${y}" r="6.5" fill="#f2cb79" stroke="#101826" stroke-width="2" />`
+    ).join("")}</g>`;
+  }
+
+  const svgHtml = `<svg viewBox="60 72 246 266" class="nv-mm-face" aria-hidden="true">
+    <defs><clipPath id="nv-face-clip"><path d="${g.outline}" /></clipPath></defs>
+    <path d="${g.outline}" fill="#1d283b" stroke="#4c5d7a" stroke-width="4.5" stroke-linejoin="round" />
+    ${baseFeatures}
+    ${activeSvg}
+  </svg>`;
+  return { svgHtml, label: meta.label, hint: meta.hint };
+}
+
 function renderStep5(state, nv) {
   const qSet = currentQuestionSet(state);
   const total = qSet.questions.length;
@@ -254,6 +408,8 @@ function renderStep5(state, nv) {
     </button>`;
   }).join("");
 
+  const mini = renderQuestionMiniMap(q);
+
   return `<div class="nv-card nv-qa-card">
     <div class="nv-progress-row">
       <span class="xf-step-badge">${esc(DOMAIN_LABELS[q.domain])} · 第 ${idx + 1} / ${total} 題</span>
@@ -262,8 +418,19 @@ function renderStep5(state, nv) {
     <div class="nv-progress-bar" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100">
       <div style="width:${pct}%"></div>
     </div>
-    <h3>${esc(q.partName)}</h3>
-    <p class="nv-prompt">${esc(q.prompt)}</p>
+    <div class="nv-qa-head">
+      <div class="nv-qa-head-text">
+        <div>
+          <h3>${esc(q.partName)}</h3>
+          <p class="nv-prompt">${esc(q.prompt)}</p>
+        </div>
+        <div class="nv-qa-hint"><span class="nv-qa-hint-dot" aria-hidden="true"></span><span>${esc(mini.hint)}</span></div>
+      </div>
+      <div class="nv-minimap" title="目前觀察位置：${esc(mini.label)}">
+        ${mini.svgHtml}
+        <span class="nv-minimap-label">${esc(mini.label)}</span>
+      </div>
+    </div>
     ${refHtml}
     <div class="nv-q-choices ${q.mode === "ab" ? "nv-q-ab" : "nv-q-cards"}">
       ${choicesHtml}

@@ -130,6 +130,7 @@ export function getNoviceQuestions({
         domain,
         partId: part.id,
         partName: part.name,
+        region: part.region || "",
         groupName: part.groupName,
         select: part.select,
         prompt: q.prompt || `觀察你的「${part.name}」，最接近哪一項？`,
