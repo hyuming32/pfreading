@@ -22,6 +22,8 @@ export function createNoviceState() {
     qIndex: 0,
     skipped: { palm: {}, face: {} },
     returnToReport: false,
+    unansweredOnly: false,
+    reportScope: "current",
   };
 }
 
@@ -30,7 +32,20 @@ export function ensureNovice(state) {
   state.novice.skipped ??= { palm: {}, face: {} };
   state.novice.skipped.palm ??= {};
   state.novice.skipped.face ??= {};
+  state.novice.unansweredOnly = Boolean(state.novice.unansweredOnly);
+  if (state.novice.reportScope !== "all") state.novice.reportScope = "current";
   return state.novice;
+}
+
+function isPartAnswered(state, domain, partId) {
+  const val = state[domain]?.[partId];
+  return Array.isArray(val) ? val.length > 0 : Boolean(val);
+}
+
+function countAnswered(state) {
+  const palm = Object.keys(state.palm || {}).filter((id) => isPartAnswered(state, "palm", id)).length;
+  const face = Object.keys(state.face || {}).filter((id) => isPartAnswered(state, "face", id)).length;
+  return { palm, face, total: palm + face };
 }
 
 /** 從 state.measure 抽出已量測建議選項 { palm: { partId: optionId }, face: { ... } } */
@@ -70,12 +85,26 @@ export function renderAppNav(state) {
 
 /** 首頁：雙入口卡片（👀 看手面相新手 / 📚 進階學習） */
 export function renderHomeView(state) {
+  const counts = countAnswered(state);
+  const resumeBanner = counts.total > 0 ? `<div class="nv-resume-banner">
+    <div class="nv-resume-info">
+      <strong>💾 偵測到本機觀察紀錄（已填手相 ${counts.palm} 項・面相 ${counts.face} 項）</strong>
+      <span class="muted">你的作答已自動記憶於此瀏覽器，可直接查看通盤報告或繼續補答。</span>
+    </div>
+    <div class="nv-resume-actions">
+      <button type="button" class="nv-btn-primary" data-nv-resume="report">🌐 查看通盤報告 →</button>
+      <button type="button" data-nv-resume="continue">繼續上次進度</button>
+      <button type="button" class="xf-mini-btn" data-nv-restart="true">清空紀錄</button>
+    </div>
+  </div>` : "";
+
   return `<section class="xf-panel nv-home" aria-label="首頁入口">
     ${renderAppNav(state)}
     <div class="nv-hero">
       <h2>想從哪一種方式開始？</h2>
-      <p class="muted">所有照片與選項都在你的瀏覽器本機運算，不會上傳任何個人資料。</p>
+      <p class="muted">所有照片與選項都在你的瀏覽器本機運算與記憶，不會上傳任何個人資料。</p>
     </div>
+    ${resumeBanner}
     <div class="nv-entry-grid">
       <article class="nv-entry-card nv-entry-primary">
         <div class="nv-entry-icon" aria-hidden="true">👀</div>
@@ -380,20 +409,40 @@ function renderQuestionMiniMap(q) {
   return { svgHtml, label: meta.label, hint: meta.hint };
 }
 
-function renderStep5(state, nv) {
-  const qSet = currentQuestionSet(state);
-  const total = qSet.questions.length;
-  if (!total) return renderStep6(state, nv);
+function activeStep5Questions(state, nv) {
+  const all = currentQuestionSet(state).questions;
+  const pending = all.filter((q) => !isPartAnswered(state, q.domain, q.partId));
+  const list = (nv.unansweredOnly && pending.length > 0) ? pending : all;
+  return { all, pending, list, answeredCount: all.length - pending.length };
+}
 
+function renderStep5(state, nv) {
+  const { all, pending, list, answeredCount } = activeStep5Questions(state, nv);
+  if (!all.length || (nv.unansweredOnly && !pending.length)) {
+    nv.unansweredOnly = false;
+    return renderStep6(state, nv);
+  }
+
+  const total = list.length;
   const idx = Math.max(0, Math.min(nv.qIndex, total - 1));
   nv.qIndex = idx;
-  const q = qSet.questions[idx];
+  const q = list[idx];
   const currentSel = state[q.domain]?.[q.partId];
   const selectedSet = new Set(Array.isArray(currentSel) ? currentSel : (currentSel ? [currentSel] : []));
   const isSkipped = Boolean(nv.skipped[q.domain]?.[q.partId]);
   const pct = Math.round(((idx + 1) / total) * 100);
   const ref = q.ref;
   const isMulti = q.mode === "multi" || q.select === "many";
+  const showFilterBar = answeredCount > 0 && pending.length > 0;
+  const filterBarHtml = showFilterBar ? `<div class="nv-qa-filter-row">
+    <span class="muted">目前進度：已作答 ${answeredCount} / ${all.length} 題（尚有 ${pending.length} 題未答）</span>
+    <span class="nv-mini-actions">
+      <button type="button" class="xf-mini-btn" data-nv-toggle-unanswered="true" aria-pressed="${esc(nv.unansweredOnly)}">
+        ${nv.unansweredOnly ? `顯示全部（${all.length} 題）` : `只補未答（${pending.length} 題）`}
+      </button>
+      <button type="button" class="xf-mini-btn" data-nv-step="6">直接看報告 →</button>
+    </span>
+  </div>` : "";
 
   const refHtml = ref ? `<div class="nv-ref-box">
     <img src="${esc(ref.src)}" alt="${esc(ref.title)}" loading="lazy">
@@ -412,12 +461,13 @@ function renderStep5(state, nv) {
 
   return `<div class="nv-card nv-qa-card">
     <div class="nv-progress-row">
-      <span class="xf-step-badge">${esc(DOMAIN_LABELS[q.domain])} · 第 ${idx + 1} / ${total} 題</span>
+      <span class="xf-step-badge">${esc(DOMAIN_LABELS[q.domain])} · ${nv.unansweredOnly ? "補答 " : ""}第 ${idx + 1} / ${total} 題</span>
       <span class="muted">對應主題：${esc(q.relevantTopics.map((t) => NOVICE_TOPICS[t]).join("、"))}</span>
     </div>
     <div class="nv-progress-bar" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100">
       <div style="width:${pct}%"></div>
     </div>
+    ${filterBarHtml}
     <div class="nv-qa-head">
       <div class="nv-qa-head-text">
         <div>
@@ -450,16 +500,49 @@ function renderStep5(state, nv) {
 }
 
 function renderStep6(state, nv) {
+  const isAllScope = nv.reportScope === "all";
+  const allTopicKeys = Object.keys(NOVICE_TOPICS);
+  const measured = extractMeasuredMap(state);
+  const counts = countAnswered(state);
+
   const report = buildNoviceReport({
-    domains: nv.domains,
-    topics: nv.topics,
-    mode: nv.mode,
+    domains: isAllScope ? ["palm", "face"] : nv.domains,
+    topics: isAllScope ? allTopicKeys : nv.topics,
+    mode: isAllScope ? "full" : nv.mode,
     selections: { palm: state.palm, face: state.face },
     skipped: nv.skipped,
-    measured: extractMeasuredMap(state),
+    measured,
   });
 
   const { answeredParts, totalTargetParts, autoMeasuredCount, skippedCount } = report.completeness;
+
+  // 擴充觀察快捷按鈕（保留已填答案，增量補答）
+  const expandBtns = [];
+  if (!nv.domains.includes("face")) {
+    expandBtns.push(`<button type="button" class="nv-expand-btn" data-nv-expand="add-face">＋ 加測面相（合併報告）</button>`);
+  }
+  if (!nv.domains.includes("palm")) {
+    expandBtns.push(`<button type="button" class="nv-expand-btn" data-nv-expand="add-palm">＋ 加測手相（合併報告）</button>`);
+  }
+  if (nv.topics.length < allTopicKeys.length) {
+    expandBtns.push(`<button type="button" class="nv-expand-btn" data-nv-expand="more-topics">＋ 加看其他主題</button>`);
+  }
+  if (nv.mode === "quick") {
+    expandBtns.push(`<button type="button" class="nv-expand-btn" data-nv-expand="upgrade-full">🔍 升級完整版（只補新題）</button>`);
+  }
+  const expandBarHtml = expandBtns.length ? `<div class="nv-expand-bar">
+    <span class="nv-expand-title">想看更多？既有回答都會保留：</span>
+    <div class="nv-expand-btns">${expandBtns.join("")}</div>
+  </div>` : "";
+
+  const scopeSwitchHtml = `<div class="nv-scope-switch" role="tablist" aria-label="報告檢視範圍">
+    <button type="button" role="tab" data-nv-report-scope="current" aria-selected="${esc(!isAllScope)}" aria-pressed="${esc(!isAllScope)}">
+      本次聚焦（${nv.domains.map((d) => DOMAIN_LABELS[d]).join("＋")}・${nv.topics.length} 主題）
+    </button>
+    <button type="button" role="tab" data-nv-report-scope="all" aria-selected="${esc(isAllScope)}" aria-pressed="${esc(isAllScope)}">
+      🌐 通盤總覽（整合已填手相 ${counts.palm}＋面相 ${counts.face} 項・全 10 主題）
+    </button>
+  </div>`;
 
   const overviewHtml = report.overview.map((o) => `
     <div class="nv-ov-pill nv-rating-${esc(o.rating)}">
@@ -519,16 +602,18 @@ function renderStep6(state, nv) {
 
   return `<div class="nv-report">
     <div class="nv-card">
+      ${scopeSwitchHtml}
       <div class="nv-head-row">
         <div>
-          <h3>⑥ 你的手面相觀察報告</h3>
-          <p class="muted">本次完成 ${answeredParts} / ${totalTargetParts} 項觀察${autoMeasuredCount ? `（含 ${autoMeasuredCount} 項照片自動量測）` : ""}${skippedCount ? `，略過 ${skippedCount} 項` : ""}。</p>
+          <h3>⑥ ${isAllScope ? "通盤手面相整合報告" : "你的手面相觀察報告"}</h3>
+          <p class="muted">${isAllScope ? "已整合本機所有已填寫的手相與面相觀察，" : ""}本次涵蓋 ${answeredParts} / ${totalTargetParts} 項觀察${autoMeasuredCount ? `（含 ${autoMeasuredCount} 項照片自動量測）` : ""}${skippedCount ? `，略過 ${skippedCount} 項` : ""}。</p>
         </div>
         <div class="nv-mini-actions">
           <button type="button" class="xf-mini-btn" data-nv-step="5">修改回答</button>
-          <button type="button" class="xf-mini-btn" data-nv-restart="true">重新測一次</button>
+          <button type="button" class="xf-mini-btn" data-nv-restart="true">🗑 清空紀錄重測</button>
         </div>
       </div>
+      ${expandBarHtml}
       <div class="nv-overview-grid">${overviewHtml}</div>
       <div class="nv-highlights">
         <h4>✨ 白話總結</h4>
@@ -588,11 +673,80 @@ export function handleNoviceClick(event, state) {
     return true;
   }
 
+  const resumeBtn = event.target.closest("[data-nv-resume]");
+  if (resumeBtn) {
+    const mode = resumeBtn.dataset.nvResume;
+    state.appView = "novice";
+    nv.returnToReport = false;
+    if (mode === "report") {
+      nv.reportScope = "all";
+      nv.step = 6;
+    } else if (nv.step < 1 || nv.step > 6) {
+      nv.step = 5;
+    }
+    return true;
+  }
+
   if (event.target.closest("[data-nv-restart]")) {
+    const counts = countAnswered(state);
+    if (counts.total > 0 && typeof window !== "undefined" && typeof window.confirm === "function") {
+      if (!window.confirm(`確定要清空已記憶的 ${counts.total} 項手面相觀察紀錄並重新開始嗎？`)) {
+        return false;
+      }
+    }
     state.palm = {};
     state.face = {};
     state.novice = createNoviceState();
     state.appView = "novice";
+    return true;
+  }
+
+  const reportScopeBtn = event.target.closest("[data-nv-report-scope]");
+  if (reportScopeBtn) {
+    nv.reportScope = reportScopeBtn.dataset.nvReportScope === "all" ? "all" : "current";
+    return true;
+  }
+
+  const expandBtn = event.target.closest("[data-nv-expand]");
+  if (expandBtn) {
+    const act = expandBtn.dataset.nvExpand;
+    if (act === "add-face") {
+      if (!nv.domains.includes("face")) nv.domains = [...nv.domains, "face"];
+      nv.unansweredOnly = true;
+      nv.qIndex = 0;
+      nv.reportScope = "current";
+      const { pending } = activeStep5Questions(state, nv);
+      nv.step = pending.length ? 5 : 6;
+      return true;
+    }
+    if (act === "add-palm") {
+      if (!nv.domains.includes("palm")) nv.domains = ["palm", ...nv.domains];
+      nv.unansweredOnly = true;
+      nv.qIndex = 0;
+      nv.reportScope = "current";
+      const { pending } = activeStep5Questions(state, nv);
+      nv.step = pending.length ? 5 : 6;
+      return true;
+    }
+    if (act === "more-topics") {
+      nv.unansweredOnly = true;
+      nv.step = 2;
+      return true;
+    }
+    if (act === "upgrade-full") {
+      nv.mode = "full";
+      nv.unansweredOnly = true;
+      nv.qIndex = 0;
+      nv.reportScope = "current";
+      const { pending } = activeStep5Questions(state, nv);
+      nv.step = pending.length ? 5 : 6;
+      return true;
+    }
+  }
+
+  if (event.target.closest("[data-nv-toggle-unanswered]")) {
+    nv.unansweredOnly = !nv.unansweredOnly;
+    nv.qIndex = 0;
     return true;
   }
 
@@ -647,9 +801,23 @@ export function handleNoviceClick(event, state) {
   }
 
   if (event.target.closest("[data-nv-begin-qa]")) {
-    const qSet = currentQuestionSet(state);
-    nv.qIndex = 0;
-    nv.step = qSet.questions.length ? 5 : 6;
+    const { all, pending } = activeStep5Questions(state, nv);
+    if (!all.length) {
+      nv.step = 6;
+      return true;
+    }
+    if (nv.unansweredOnly && !pending.length) {
+      nv.unansweredOnly = false;
+      nv.step = 6;
+      return true;
+    }
+    if (!nv.unansweredOnly && pending.length > 0 && pending.length < all.length) {
+      // 保留完整清單但自動定位到第一題尚未作答的題目
+      nv.qIndex = all.findIndex((q) => !isPartAnswered(state, q.domain, q.partId));
+    } else {
+      nv.qIndex = 0;
+    }
+    nv.step = 5;
     return true;
   }
 
@@ -667,10 +835,20 @@ export function handleNoviceClick(event, state) {
       return true;
     }
     state[domain][partId] = optId;
-    // 單選題點選後自動前進下一題（最後一題則直接進入報告）
-    const qSet = currentQuestionSet(state);
-    if (nv.qIndex < qSet.questions.length - 1) nv.qIndex++;
-    else nv.step = 6;
+    // 單選題點選後自動前進下一題（增量補答模式下，該題會自動移出待答清單）
+    const { pending, list } = activeStep5Questions(state, nv);
+    if (nv.unansweredOnly) {
+      if (!pending.length) {
+        nv.unansweredOnly = false;
+        nv.step = 6;
+      } else if (nv.qIndex >= pending.length) {
+        nv.qIndex = pending.length - 1;
+      }
+    } else if (nv.qIndex < list.length - 1) {
+      nv.qIndex++;
+    } else {
+      nv.step = 6;
+    }
     return true;
   }
 
@@ -679,9 +857,12 @@ export function handleNoviceClick(event, state) {
     const { nvQDomain: domain, nvQPart: partId } = skipBtn.dataset;
     delete state[domain][partId];
     nv.skipped[domain][partId] = true;
-    const qSet = currentQuestionSet(state);
-    if (nv.qIndex < qSet.questions.length - 1) nv.qIndex++;
-    else nv.step = 6;
+    const { list } = activeStep5Questions(state, nv);
+    if (nv.qIndex < list.length - 1) nv.qIndex++;
+    else {
+      nv.unansweredOnly = false;
+      nv.step = 6;
+    }
     return true;
   }
 
@@ -708,13 +889,22 @@ export function handleNoviceClick(event, state) {
     return true;
   }
 
-  // 報告中的「補答」→ 直接跳回該題
+  // 報告中的「補答」→ 自動納入範圍並直接跳回該題
   const reanswerBtn = event.target.closest("[data-nv-reanswer]");
   if (reanswerBtn) {
     const [domain, partId] = String(reanswerBtn.dataset.nvReanswer).split(":");
     delete nv.skipped[domain][partId];
-    const qSet = currentQuestionSet(state);
-    const targetIdx = qSet.questions.findIndex((q) => q.domain === domain && q.partId === partId);
+    if (!nv.domains.includes(domain)) nv.domains = [...nv.domains, domain];
+    nv.unansweredOnly = false;
+    let qSet = currentQuestionSet(state);
+    let targetIdx = qSet.questions.findIndex((q) => q.domain === domain && q.partId === partId);
+    if (targetIdx < 0) {
+      // 若該題屬於完整版或其他主題，自動擴充範圍確保能定位到該題
+      nv.mode = "full";
+      nv.topics = Object.keys(NOVICE_TOPICS);
+      qSet = currentQuestionSet(state);
+      targetIdx = qSet.questions.findIndex((q) => q.domain === domain && q.partId === partId);
+    }
     if (targetIdx >= 0) {
       nv.qIndex = targetIdx;
       nv.step = 5;

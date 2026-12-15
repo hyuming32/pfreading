@@ -4,10 +4,55 @@ import {
 } from "./ui.mjs";
 import { applyKeystone, ensurePhotoSize, openCamera, runAutoAlign, runMeasure } from "./capture.mjs";
 
+const STORAGE_KEY = "pfreading.v1.state";
+
+function loadSavedState(target) {
+  try {
+    const raw = window.localStorage?.getItem(STORAGE_KEY);
+    if (!raw) return;
+    const saved = JSON.parse(raw);
+    if (saved && typeof saved === "object") {
+      if (saved.palm && typeof saved.palm === "object") target.palm = saved.palm;
+      if (saved.face && typeof saved.face === "object") target.face = saved.face;
+      if (saved.palmHand === "left" || saved.palmHand === "right") target.palmHand = saved.palmHand;
+      if (saved.novice && typeof saved.novice === "object") {
+        target.novice = { ...target.novice, ...saved.novice };
+        target.novice.skipped = {
+          palm: { ...(saved.novice.skipped?.palm || {}) },
+          face: { ...(saved.novice.skipped?.face || {}) },
+        };
+      }
+    }
+  } catch { /* 無痕模式或儲存格式異常時忽略 */ }
+}
+
+function saveState(target) {
+  try {
+    const payload = {
+      palm: target.palm || {},
+      face: target.face || {},
+      palmHand: target.palmHand || "right",
+      novice: target.novice ? {
+        step: target.novice.step,
+        domains: target.novice.domains,
+        topics: target.novice.topics,
+        mode: target.novice.mode,
+        qIndex: target.novice.qIndex,
+        skipped: target.novice.skipped,
+        reportScope: target.novice.reportScope || "current",
+        unansweredOnly: Boolean(target.novice.unansweredOnly),
+      } : null,
+    };
+    window.localStorage?.setItem(STORAGE_KEY, JSON.stringify(payload));
+  } catch { /* 容量不足或禁用儲存時忽略 */ }
+}
+
 const state = xiangfaState;
+loadSavedState(state);
 state.appView = "home";
 const app = document.querySelector("#app");
 const render = () => {
+  saveState(state);
   mountXiangfa(app, state);
   ensurePhotoSize(state, "palm", render);
   ensurePhotoSize(state, "face", render);
