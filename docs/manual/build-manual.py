@@ -10,6 +10,122 @@ SITE = "https://pfreading.fun2young.com"
 IMG_BASE_BLOG = f"{SITE}/docs/manual/img/"
 
 # 每節：(id, 標題, [區塊...])；區塊為 ("p", html) / ("ul", [項目]) / ("ol", [項目]) / ("img", 檔名, 圖說) / ("tip", html) / ("table", [[...]])
+LEGENDS = {
+ "01-home.jpg": [
+  "功能切換列：首頁、新手模式、進階圖鑑，隨時可切換",
+  "「開始看手面相 →」：進入新手六步驟流程",
+  "「進入進階圖鑑 →」：直接進入完整圖鑑",
+  "隱私提醒：照片與選項只在本機運算與記憶"
+ ],
+ "02-scope.jpg": [
+  "步驟列：目前所在步驟以金色標示，走過的步驟可點回",
+  "只看手相",
+  "只看面相",
+  "兩個都看（推薦）：手面交叉印證",
+  "前往下一步：選主題"
+ ],
+ "03-topics.jpg": [
+  "10 大主題按鈕，金色為已選取，可複選",
+  "「全選 10 主題」／「只留預設 4 項」切換",
+  "前往下一步：選模式"
+ ],
+ "04-mode.jpg": [
+  "⚡ 快速看：只問關鍵題，並顯示題數",
+  "🔍 完整看：涵蓋所有相關部位，並顯示題數",
+  "前往下一步：取得資料"
+ ],
+ "05-photo.jpg": [
+  "📷 開啟相機拍照",
+  "📁 上傳照片（從相簿或電腦選取）",
+  "📐 自動量測：本機 AI 量測比例特徵",
+  "量測結果：顯示已自動量測的項目數",
+  "開始問答：題數已扣掉自動量測的項目"
+ ],
+ "06-q1.jpg": [
+  "題目名稱與觀察說明",
+  "觀察位置提示，與右上角定位小圖對應",
+  "真人對照圖與編號說明",
+  "答案按鈕：點選最接近自己的特徵",
+  "看不出來可先跳過，之後再補答",
+  "前往下一題"
+ ],
+ "07-q5.jpg": [
+  "作答進度列：「只補未答」與「直接看報告 →」",
+  "A／B 真人對照照片（左 A、右 B）",
+  "左右兩張照片的差異說明"
+ ],
+ "10-report-top.jpg": [
+  "「本次聚焦」分頁：只看這次選的主題",
+  "「🌐 通盤總覽」分頁：整合全部紀錄看 10 大主題",
+  "修改回答：回到問答頁",
+  "清空紀錄重測",
+  "擴充按鈕：加看主題、升級完整版、加測手相或面相",
+  "主題燈號總覽",
+  "✨ 白話總結"
+ ],
+ "11-topic-card.jpg": [
+  "主題燈號與標籤（如「有亮點・需微調」）",
+  "主題摘要：這個主題的白話結論",
+  "依據：部位與你選擇的特徵",
+  "該條依據的燈號",
+  "「為什麼？」：跳到圖鑑查看原始對照與解讀",
+  "✨ 小建議：可以馬上做的生活建議"
+ ],
+ "14-why-atlas.jpg": [
+  "「← 返回新手報告」：看完圖鑑後一鍵回到報告"
+ ],
+ "12-skipped.jpg": [
+  "補答按鈕：點一下直接跳回該題"
+ ],
+ "13-report-all.jpg": [
+  "「🌐 通盤總覽」分頁",
+  "10 大主題燈號總覽"
+ ],
+ "09-home-resume.jpg": [
+  "本機觀察紀錄提示（顯示已填手相、面相項目數）",
+  "🌐 查看通盤報告",
+  "繼續上次進度",
+  "清空紀錄"
+ ],
+ "15-atlas-palm.jpg": [
+  "手相／面相切換",
+  "清除選擇：清掉圖鑑中的所有勾選",
+  "右手／左手切換",
+  "底圖切換：男手、女手、線條示意",
+  "上傳照片對照（照片不會上傳）",
+  "圖上部位標籤：點一下跳到該部位",
+  "部位清單：依手型、指型、三大線、輔助線、掌丘分組"
+ ],
+ "16-atlas-detail.jpg": [
+  "觀察位置小圖：金色標出要看的地方",
+  "參考對照：真人 A／B 範例照片與說明",
+  "放大檢視：全螢幕看對照圖",
+  "特徵選項：點選觀察到的特徵",
+  "解讀：選取後立即顯示白話解讀與性質"
+ ],
+ "18-lightbox.jpg": [
+  "關閉（也可按 Esc）"
+ ],
+ "17-atlas-results.jpg": [
+  "依部位逐條解讀",
+  "依主題彙整（性格、事業、財運、感情婚姻、健康體力、家庭人際）"
+ ],
+ "19-atlas-face-align.jpg": [
+  "✨ 自動對齊：AI 自動把照片貼合圖鑑",
+  "✋ 拖曳移動照片",
+  "⇋ 左右翻轉",
+  "↺ 重設位置",
+  "微調滑桿：左右、上下、縮放、旋轉、梯形",
+  "✨ 本機自動量測"
+ ],
+ "20-measure.jpg": [
+  "量測照片：標出髮際、眉、鼻、下巴等三停分界線",
+  "量測數值與系統建議選項",
+  "髮際線微調滑桿",
+  "一鍵套用建議勾選"
+ ]
+}
+
 SECTIONS = [
     ("intro", "一、這是什麼工具？", [
         ("p", "「手相面相查詢」是一個免安裝的繁體中文網頁工具。你只要對照圖鑑，勾選自己觀察到的掌紋與臉部特徵，就能看到整理自《神相全編》《麻衣相法》《柳莊相法》等傳統相書的白話解讀。"),
@@ -178,9 +294,13 @@ def render(img_base, blog=False):
         "td": "border:1px solid #ddd;padding:7px 10px;text-align:left;",
         "th": "border:1px solid #ddd;padding:7px 10px;background:#f6efe3;text-align:left;",
         "li": "line-height:1.8;margin:.25em 0;",
+        "legend": "list-style:none;padding:10px 14px;margin:.6em 0 0;text-align:left;background:#f7f3ec;border-radius:8px;",
+        "legli": "line-height:1.7;margin:.3em 0;font-size:.95em;",
+        "num": "display:inline-block;width:22px;height:22px;line-height:22px;border-radius:50%;background:#ff3b30;color:#fff;text-align:center;font-weight:bold;font-size:13px;margin-right:8px;",
     }
     st = (lambda k: f' style="{S[k]}"') if blog else (lambda k: "")
     out = []
+    fig_no = 0
     for sid, title, blocks in SECTIONS:
         out.append(f'<section id="{sid}"><h2{st("h2")}>{title}</h2>')
         for b in blocks:
@@ -192,10 +312,17 @@ def render(img_base, blog=False):
             elif kind in ("ul", "ol"):
                 out.append(f"<{kind}>" + "".join(f"<li{st('li')}>{x}</li>" for x in b[1]) + f"</{kind}>")
             elif kind == "img":
-                out.append(f'<figure{st("fig")}><img src="{img_base}{b[1]}" alt="{b[2]}"{st("img")} loading="lazy"><figcaption{st("cap")}>{b[2]}</figcaption></figure>')
+                fig_no += 1
+                legend = LEGENDS.get(b[1], [])
+                leg = ""
+                if legend:
+                    items = "".join(f'<li{st("legli")}><span{st("num")} class="num">{k}</span>{t}</li>' for k, t in enumerate(legend, 1))
+                    leg = f'<ol class="legend"{st("legend")}>{items}</ol>'
+                out.append(f'<figure{st("fig")}><img src="{img_base}{b[1]}" alt="圖 {fig_no}：{b[2]}"{st("img")} loading="lazy"><figcaption{st("cap")}><b>圖 {fig_no}</b>　{b[2]}</figcaption>{leg}</figure>')
             elif kind == "img2":
+                fig_no += 1
                 w = ' style="width:46%;max-width:46%;height:auto;border:1px solid #ccc;border-radius:8px;margin:0 1%;"' if blog else ' class="half"'
-                out.append(f'<figure{st("fig")}><img src="{img_base}{b[1]}" alt="{b[3]}"{w} loading="lazy"><img src="{img_base}{b[2]}" alt="{b[3]}"{w} loading="lazy"><figcaption{st("cap")}>{b[3]}</figcaption></figure>')
+                out.append(f'<figure{st("fig")}><img src="{img_base}{b[1]}" alt="{b[3]}"{w} loading="lazy"><img src="{img_base}{b[2]}" alt="{b[3]}"{w} loading="lazy"><figcaption{st("cap")}><b>圖 {fig_no}</b>　{b[3]}</figcaption></figure>')
             elif kind == "tip":
                 out.append(f'<div class="tip"{st("tip")}>💡 {b[1]}</div>')
             elif kind == "table":
@@ -218,10 +345,15 @@ h2 { font-size: 16pt; color: #7a4b12; border-bottom: 2px solid #e8c48a; padding-
 section { break-before: page; }
 h3 { font-size: 12.5pt; color: #333; margin: 16px 0 6px; break-after: avoid; }
 p, li { line-height: 1.75; }
-figure { margin: 10px 0 14px; text-align: center; break-inside: avoid; }
-figure img { max-width: 100%; max-height: 118mm; border: 1px solid #bbb; border-radius: 6px; }
+figure { margin: 10px 0 14px; text-align: center; }
+figure img { break-after: avoid; }
+figure img { max-width: 100%; max-height: 105mm; border: 1px solid #bbb; border-radius: 6px; }
 figure img.half { width: 46%; max-height: 120mm; object-fit: contain; margin: 0 1%; }
-figcaption { font-size: 9.5pt; color: #666; margin-top: 4px; }
+figcaption { font-size: 10pt; color: #444; margin-top: 5px; }
+figcaption b { color: #7a4b12; }
+.legend { list-style: none; padding: 6px 12px; margin: 6px 0 0; text-align: left; background: #f7f3ec; border-radius: 6px; font-size: 10pt; }
+.legend li { line-height: 1.55; margin: 3px 0; }
+.legend .num { display: inline-block; width: 17px; height: 17px; line-height: 17px; border-radius: 50%; background: #ff3b30; color: #fff; text-align: center; font-weight: bold; font-size: 9pt; margin-right: 6px; }
 .tip { background: #fff6e5; border-left: 4px solid #e0a43a; padding: 8px 12px; border-radius: 4px; break-inside: avoid; }
 table { border-collapse: collapse; width: 100%; break-inside: avoid; }
 td, th { border: 1px solid #ccc; padding: 5px 8px; text-align: left; }
