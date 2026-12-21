@@ -1,6 +1,7 @@
 import {
   KB, NOVICE_RATINGS, NOVICE_TOPICS, buildNoviceReport, getNoviceQuestions, listParts,
 } from "./engine.mjs";
+import { measureFace, measureHand } from "./measure.mjs";
 import faceGeometry from "./face-geometry.json";
 import palmGeometry from "./palm-geometry.json";
 
@@ -48,11 +49,21 @@ function countAnswered(state) {
   return { palm, face, total: palm + face };
 }
 
+/** 由量測工作（capture.mjs runMeasure 的結果）即時算出建議；未完成時回傳 null */
+function measuredReport(state, domain) {
+  const job = state.measure?.[domain];
+  if (job?.status !== "done" || !job.landmarks?.length) return null;
+  const size = { width: job.width, height: job.height };
+  return domain === "face"
+    ? measureFace(job.landmarks, { ...size, hairlineY: job.hairlineY })
+    : measureHand(job.landmarks, { ...size, label: job.label });
+}
+
 /** 從 state.measure 抽出已量測建議選項 { palm: { partId: optionId }, face: { ... } } */
 export function extractMeasuredMap(state) {
   const out = { palm: {}, face: {} };
   for (const domain of ["palm", "face"]) {
-    const suggestions = state.measure?.[domain]?.report?.suggestions ?? [];
+    const suggestions = measuredReport(state, domain)?.suggestions ?? [];
     for (const { partId, optionId } of suggestions) {
       if (partId && optionId) out[domain][partId] = optionId;
     }
@@ -222,10 +233,11 @@ function renderStep4(state, nv) {
     const photo = typeof state.userPhoto === "object" ? state.userPhoto?.[domain] : null;
     const mState = state.measure?.[domain];
     const autoCount = Object.keys(measured[domain]).length;
-    const statusText = mState?.busy
+    const busy = mState?.status === "loading";
+    const statusText = busy
       ? "正在本機量測中，請稍候…"
-      : mState?.error
-        ? `量測失敗：${mState.error}`
+      : mState?.status === "error"
+        ? `量測失敗：${mState.message}`
         : autoCount > 0
           ? `✅ 已自動量測 ${autoCount} 項特徵（問答時將自動帶入並跳過）`
           : photo
@@ -240,7 +252,7 @@ function renderStep4(state, nv) {
       <div class="nv-photo-btns">
         <button type="button" class="xf-cam-btn" data-xf-camera="true" data-nv-photo-domain="${domain}">📷 開啟相機拍照</button>
         <label class="xf-file-label">📁 上傳照片<input type="file" accept="image/*" data-xf-upload="true" data-nv-photo-domain="${domain}"></label>
-        ${photo ? `<button type="button" class="xf-measure-btn" data-xf-measure="true" data-nv-photo-domain="${domain}" aria-disabled="${esc(Boolean(mState?.busy))}">📐 自動量測</button>` : ""}
+        ${photo ? `<button type="button" class="xf-measure-btn" data-xf-measure="true" data-nv-photo-domain="${domain}" aria-disabled="${esc(busy)}">📐 自動量測</button>` : ""}
       </div>
     </div>`;
   }).join("");
